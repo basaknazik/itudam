@@ -28292,6 +28292,28 @@
         "sinif": "-"
     },
     {
+        "crn": "14978",
+        "kod": "MAK 4005E",
+        "isim": "Mech.Model. in Nanoscale Sys.",
+        "hoca": "Mesut Kırca",
+        "mekan": "Physical (Face to face)",
+        "gun": "Friday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "14966",
+        "kod": "MAK 4006E",
+        "isim": "Alternative Fuels for IC Eng.",
+        "hoca": "Alper Tolga Çalık",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
+        "sinif": "Detail"
+    },
+    {
         "crn": "14961",
         "kod": "MAK 4007E",
         "isim": "Microsystem-MEMS Design",
@@ -28303,6 +28325,39 @@
         "sinif": "Detail"
     },
     {
+        "crn": "14974",
+        "kod": "MAK 4012",
+        "isim": "Mekanik Sistemlerin Sayısal Analizi",
+        "hoca": "Adil Yücel",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "14980",
+        "kod": "MAK 4015E",
+        "isim": "Materials Sel.in Dsgn and Mnfc",
+        "hoca": "Alaeddin Burak İrez",
+        "mekan": "Physical (Face to face)",
+        "gun": "Friday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "14976",
+        "kod": "MAK 4018E",
+        "isim": "Quality Control in Manufacturi",
+        "hoca": "-",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
         "crn": "14901",
         "kod": "MAK 401E",
         "isim": "Mechanical Engineering Lab. I",
@@ -28311,6 +28366,28 @@
         "gun": "-",
         "bas": null,
         "bit": null,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "14969",
+        "kod": "MAK 4021",
+        "isim": "Talaşlı İmalat",
+        "hoca": "Mustafa Bakkal",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 12.5,
+        "bit": 15.483333333333333,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "14973",
+        "kod": "MAK 4023",
+        "isim": "Transport Tekniği",
+        "hoca": "Cevat Erdem İmrak ,Adem Candaş",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
         "sinif": "Detail"
     },
     {
@@ -28325,12 +28402,56 @@
         "sinif": "Detail"
     },
     {
+        "crn": "14971",
+        "kod": "MAK 4029",
+        "isim": "İleri Akışkanlar Mekaniği",
+        "hoca": "Levent Ali Kavurmacıoğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 12.5,
+        "bit": 15.483333333333333,
+        "sinif": "Detail"
+    },
+    {
         "crn": "14959",
         "kod": "MAK 4032E",
         "isim": "Metal Forming",
         "hoca": "Canan Gamze Güleryüz Parasız",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "14972",
+        "kod": "MAK 4033E",
+        "isim": "Gas Dynamics",
+        "hoca": "İlyas Bedii Özdemir",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "14965",
+        "kod": "MAK 4034",
+        "isim": "Kaynaklı Tasarım ve İmalat",
+        "hoca": "Murat Vural",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "14967",
+        "kod": "MAK 4044E",
+        "isim": "Energy Management",
+        "hoca": "Ayşegül Abuşoğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "Friday",
         "bas": 14.5,
         "bit": 17.483333333333334,
         "sinif": "Detail"
@@ -28380,6 +28501,28 @@
         "sinif": "Detail"
     },
     {
+        "crn": "14979",
+        "kod": "MAK 4053E",
+        "isim": "Vehicle Technology",
+        "hoca": "Özgen Akalın",
+        "mekan": "Physical (Face to face)",
+        "gun": "Friday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "14975",
+        "kod": "MAK 4055E",
+        "isim": "Fuel Economy in Road Vehicles",
+        "hoca": "Osman Akın Kutlar ,Hikmet Arslan",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
         "crn": "14962",
         "kod": "MAK 4056",
         "isim": "Kontrol Sistemleri Tasarımı",
@@ -28388,6 +28531,17 @@
         "gun": "Monday",
         "bas": 14.5,
         "bit": 17.483333333333334,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "14968",
+        "kod": "MAK 4066",
+        "isim": "Şasi ve Karoseri Tasarımı",
+        "hoca": "Kubilay Yay",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 12.5,
+        "bit": 15.483333333333333,
         "sinif": "Detail"
     },
     {
@@ -28400,6 +28554,28 @@
         "bas": 14.5,
         "bit": 17.483333333333334,
         "sinif": "Detail"
+    },
+    {
+        "crn": "14970",
+        "kod": "MAK 4071E",
+        "isim": "Introduction to Robotics",
+        "hoca": "Zeki Yağız Bayraktaroğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 12.5,
+        "bit": 15.483333333333333,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "14977",
+        "kod": "MAK 4078",
+        "isim": "Makina Konstrüksiyonları Esas.",
+        "hoca": "Zeynep Parlar",
+        "mekan": "Physical (Face to face)",
+        "gun": "Friday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
+        "sinif": "-"
     },
     {
         "crn": "14902",
