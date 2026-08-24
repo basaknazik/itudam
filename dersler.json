@@ -3567,7 +3567,7 @@
         "crn": "11046",
         "kod": "CAB 151",
         "isim": "Kanun I",
-        "hoca": "Ayşegül Kostak Toksoy",
+        "hoca": "Hidayet Timur Sarıca",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 13.5,
@@ -7991,7 +7991,7 @@
         "isim": "Turkish Economy",
         "hoca": "Resul Aydemir",
         "mekan": "Physical (Face to face)",
-        "gun": "Wednesday",
+        "gun": "Thursday",
         "bas": 9.5,
         "bit": 12.483333333333333,
         "sinif": "-"
@@ -8002,7 +8002,7 @@
         "isim": "Time Series Econometrics",
         "hoca": "Bülent Güloğlu",
         "mekan": "Physical (Face to face)",
-        "gun": "Thursday",
+        "gun": "Wednesday",
         "bas": 9.5,
         "bit": 12.483333333333333,
         "sinif": "-"
@@ -8987,6 +8987,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15102",
+        "kod": "EHB 322E",
+        "isim": "Digital Electronic Circuits",
+        "hoca": "Sheıda Farajı",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 12.5,
+        "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "14260",
         "kod": "EHB 324E",
         "isim": "Logic Design Lab.",
@@ -9210,7 +9221,7 @@
         "crn": "14280",
         "kod": "EHB 420E",
         "isim": "Artificial Neural Networks",
-        "hoca": "Onur Ergen",
+        "hoca": "Onur Ergen ,Navid Ghorashian",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
         "bas": 14.0,
@@ -9232,7 +9243,7 @@
         "crn": "14282",
         "kod": "EHB 422",
         "isim": "Biyolojik İşar.Ol.&Alg.Yöntem.",
-        "hoca": "Zümray Ölmez",
+        "hoca": "Zümray Ölmez ,Tamer Ölmez",
         "mekan": "Physical (Face to face)",
         "gun": "Wednesday",
         "bas": 12.5,
@@ -9347,6 +9358,17 @@
         "gun": "Wednesday",
         "bas": 12.5,
         "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15104",
+        "kod": "EHB 472E",
+        "isim": "Image Processing Fundamentals",
+        "hoca": "Navid Ghorashian",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 8.5,
+        "bit": 11.483333333333333,
         "sinif": "-"
     },
     {
@@ -9685,7 +9707,7 @@
         "isim": "Int to Sci.&Eng.Comp. (Python)",
         "hoca": "Ali Sinan Çabuk",
         "mekan": "Physical (Face to face)",
-        "gun": "Wednesday",
+        "gun": "Thursday",
         "bas": 8.5,
         "bit": 10.483333333333333,
         "sinif": "-"
@@ -9696,7 +9718,7 @@
         "isim": "Int to Sci.&Eng.Comp. (Python)",
         "hoca": "Ali Sinan Çabuk",
         "mekan": "Physical (Face to face)",
-        "gun": "Wednesday",
+        "gun": "Thursday",
         "bas": 10.5,
         "bit": 12.483333333333333,
         "sinif": "-"
@@ -9716,7 +9738,7 @@
         "crn": "14652",
         "kod": "ELK 221",
         "isim": "Elektrik Mühen. Temelleri",
-        "hoca": "Fatma Gül Bağrıyanık",
+        "hoca": "Ali Saffet Altay",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 12.5,
@@ -9727,7 +9749,7 @@
         "crn": "14653",
         "kod": "ELK 221",
         "isim": "Elektrik Mühen. Temelleri",
-        "hoca": "Ali Saffet Altay",
+        "hoca": "Fatma Gül Bağrıyanık",
         "mekan": "Physical (Face to face)",
         "gun": "Tuesday",
         "bas": 8.5,
@@ -9960,7 +9982,7 @@
         "isim": "Engineering Drawing",
         "hoca": "Ali Sinan Çabuk",
         "mekan": "Physical (Face to face)",
-        "gun": "Thursday",
+        "gun": "Wednesday",
         "bas": 8.5,
         "bit": 10.483333333333333,
         "sinif": "-"
@@ -9971,7 +9993,7 @@
         "isim": "Engineering Drawing",
         "hoca": "Ali Sinan Çabuk",
         "mekan": "Physical (Face to face)",
-        "gun": "Thursday",
+        "gun": "Wednesday",
         "bas": 10.5,
         "bit": 12.483333333333333,
         "sinif": "-"
@@ -19627,7 +19649,7 @@
         "crn": "14488",
         "kod": "INS 101",
         "isim": "Teknik Resim",
-        "hoca": "Sibel Gürel",
+        "hoca": "Didem Dönmez",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
         "bas": 9.5,
@@ -19638,7 +19660,7 @@
         "crn": "14489",
         "kod": "INS 101",
         "isim": "Teknik Resim",
-        "hoca": "Haluk Emre Alçiçek",
+        "hoca": "Didem Dönmez",
         "mekan": "Physical (Face to face)",
         "gun": "Wednesday",
         "bas": 9.5,
@@ -19715,7 +19737,7 @@
         "crn": "14494",
         "kod": "INS 107E",
         "isim": "Int. to Prog. Lang. (Python)",
-        "hoca": "Fırat Doğu Akın",
+        "hoca": "Fırat Doğu Akın ,Merve Akbaş",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 14.5,
@@ -19737,7 +19759,7 @@
         "crn": "14496",
         "kod": "INS 107E",
         "isim": "Int. to Prog. Lang. (Python)",
-        "hoca": "Emre Gönülcü",
+        "hoca": "Harun Türkoğlu",
         "mekan": "Physical (Face to face)",
         "gun": "Thursday",
         "bas": 9.5,
@@ -20174,6 +20196,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15099",
+        "kod": "INS 301",
+        "isim": "Mühendislik Ekonomisi",
+        "hoca": "Harun Türkoğlu ,Fırat Doğu Akın",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 13.5,
+        "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "14525",
         "kod": "INS 301E",
         "isim": "Engineering Economics",
@@ -20223,9 +20256,9 @@
         "isim": "Karayolu Mühendisliği",
         "hoca": "Kemal Selçuk Öğüt",
         "mekan": "Physical (Face to face)",
-        "gun": "Wednesday",
-        "bas": 10.5,
-        "bit": 12.483333333333333,
+        "gun": "Tuesday",
+        "bas": 8.5,
+        "bit": 10.483333333333333,
         "sinif": "-"
     },
     {
@@ -20245,9 +20278,9 @@
         "isim": "Highway Engineering",
         "hoca": "Hüseyin Onur Tezcan",
         "mekan": "Physical (Face to face)",
-        "gun": "Wednesday",
-        "bas": 10.5,
-        "bit": 12.483333333333333,
+        "gun": "Tuesday",
+        "bas": 8.5,
+        "bit": 10.483333333333333,
         "sinif": "-"
     },
     {
@@ -20366,9 +20399,9 @@
         "isim": "Construction Management",
         "hoca": "Onur Behzat Tokdemir",
         "mekan": "Physical (Face to face)",
-        "gun": "Friday",
-        "bas": 9.5,
-        "bit": 12.483333333333333,
+        "gun": "Tuesday",
+        "bas": 13.5,
+        "bit": 16.483333333333334,
         "sinif": "Detail"
     },
     {
@@ -20639,7 +20672,7 @@
         "crn": "14563",
         "kod": "INS 336",
         "isim": "Yapı Statiği II",
-        "hoca": "Ahmet Güllü",
+        "hoca": "Emre Gönülcü",
         "mekan": "Physical (Face to face)",
         "gun": "Thursday",
         "bas": 10.5,
@@ -20650,7 +20683,7 @@
         "crn": "14563",
         "kod": "INS 336",
         "isim": "Yapı Statiği II",
-        "hoca": "Ahmet Güllü",
+        "hoca": "Emre Gönülcü",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
         "bas": 8.5,
@@ -20675,8 +20708,8 @@
         "hoca": "Nilay Çelik Muhtaroğlu",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
-        "bas": 10.5,
-        "bit": 12.483333333333333,
+        "bas": 8.5,
+        "bit": 10.483333333333333,
         "sinif": "-"
     },
     {
@@ -20697,8 +20730,8 @@
         "hoca": "Pınar Teymür",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
-        "bas": 10.5,
-        "bit": 12.483333333333333,
+        "bas": 8.5,
+        "bit": 10.483333333333333,
         "sinif": "-"
     },
     {
@@ -20762,9 +20795,9 @@
         "isim": "Betonarme I",
         "hoca": "Mustafa Gençoğlu",
         "mekan": "Physical (Face to face)",
-        "gun": "Wednesday",
-        "bas": 13.5,
-        "bit": 15.483333333333333,
+        "gun": "Tuesday",
+        "bas": 10.5,
+        "bit": 12.483333333333333,
         "sinif": "-"
     },
     {
@@ -20784,9 +20817,9 @@
         "isim": "Betonarme I",
         "hoca": "Yıldır Akkaya",
         "mekan": "Physical (Face to face)",
-        "gun": "Wednesday",
-        "bas": 13.5,
-        "bit": 15.483333333333333,
+        "gun": "Tuesday",
+        "bas": 10.5,
+        "bit": 12.483333333333333,
         "sinif": "-"
     },
     {
@@ -20828,9 +20861,9 @@
         "isim": "Reinforced Concrete I",
         "hoca": "Tuba Büyükkayıkcı",
         "mekan": "Physical (Face to face)",
-        "gun": "Wednesday",
-        "bas": 13.5,
-        "bit": 15.483333333333333,
+        "gun": "Tuesday",
+        "bas": 10.5,
+        "bit": 12.483333333333333,
         "sinif": "-"
     },
     {
@@ -20994,8 +21027,8 @@
         "hoca": "Tarkan Erdik",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
-        "bas": 13.5,
-        "bit": 16.483333333333334,
+        "bas": 14.5,
+        "bit": 17.483333333333334,
         "sinif": "-"
     },
     {
@@ -21335,8 +21368,8 @@
         "hoca": "Mehmet Cüneyd Demirel",
         "mekan": "Physical (Face to face)",
         "gun": "Wednesday",
-        "bas": 9.0,
-        "bit": 11.983333333333333,
+        "bas": 9.5,
+        "bit": 12.483333333333333,
         "sinif": "-"
     },
     {
@@ -22539,17 +22572,6 @@
         "sinif": "-"
     },
     {
-        "crn": "10380",
-        "kod": "ITB 202",
-        "isim": "Dünya Tarihi",
-        "hoca": "-",
-        "mekan": "Physical (Face to face)",
-        "gun": "Thursday",
-        "bas": 11.5,
-        "bit": 14.483333333333333,
-        "sinif": "-"
-    },
-    {
         "crn": "10382",
         "kod": "ITB 202",
         "isim": "Dünya Tarihi",
@@ -22897,6 +22919,17 @@
         "hoca": "-",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15101",
+        "kod": "ITB 221E",
+        "isim": "Anatolian Archaeology",
+        "hoca": "Bülent Arıkan",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
         "bas": 14.5,
         "bit": 17.483333333333334,
         "sinif": "-"
@@ -23565,7 +23598,7 @@
         "crn": "11430",
         "kod": "JEO 370",
         "isim": "Sondaj Tekniği",
-        "hoca": "Erkan Bozkurtoğlu",
+        "hoca": "Erkan Bozkurtoğlu ,Mehmet Korkut",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
         "bas": 14.0,
@@ -27019,11 +27052,11 @@
         "crn": "12885",
         "kod": "LAT 161",
         "isim": "English Composition",
-        "hoca": "Halime Ceren Göktaş",
+        "hoca": "-",
         "mekan": "Physical (Face to face)",
-        "gun": "Wednesday",
-        "bas": 9.5,
-        "bit": 12.483333333333333,
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -28517,9 +28550,9 @@
         "isim": "Quality Control in Manufacturi",
         "hoca": "Ali Gökşenli",
         "mekan": "Physical (Face to face)",
-        "gun": "Thursday",
-        "bas": 14.5,
-        "bit": 17.483333333333334,
+        "gun": "Monday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
         "sinif": "-"
     },
     {
@@ -28539,9 +28572,9 @@
         "isim": "Talaşlı İmalat",
         "hoca": "Mustafa Bakkal",
         "mekan": "Physical (Face to face)",
-        "gun": "Wednesday",
-        "bas": 12.5,
-        "bit": 15.483333333333333,
+        "gun": "Tuesday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
         "sinif": "Detail"
     },
     {
@@ -28550,9 +28583,9 @@
         "isim": "Transport Tekniği",
         "hoca": "Cevat Erdem İmrak ,Adem Candaş",
         "mekan": "Physical (Face to face)",
-        "gun": "Thursday",
-        "bas": 14.5,
-        "bit": 17.483333333333334,
+        "gun": "Tuesday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
         "sinif": "Detail"
     },
     {
@@ -28572,9 +28605,9 @@
         "isim": "İleri Akışkanlar Mekaniği",
         "hoca": "Levent Ali Kavurmacıoğlu",
         "mekan": "Physical (Face to face)",
-        "gun": "Wednesday",
-        "bas": 12.5,
-        "bit": 15.483333333333333,
+        "gun": "Thursday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
         "sinif": "Detail"
     },
     {
@@ -28594,9 +28627,9 @@
         "isim": "Gas Dynamics",
         "hoca": "İlyas Bedii Özdemir",
         "mekan": "Physical (Face to face)",
-        "gun": "Thursday",
-        "bas": 14.5,
-        "bit": 17.483333333333334,
+        "gun": "Tuesday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
         "sinif": "Detail"
     },
     {
@@ -28627,9 +28660,9 @@
         "isim": "Dynamic Systms Modelling & Sim",
         "hoca": "Zeki Yağız Bayraktaroğlu",
         "mekan": "Physical (Face to face)",
-        "gun": "Tuesday",
-        "bas": 14.5,
-        "bit": 17.483333333333334,
+        "gun": "Thursday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
         "sinif": "Detail"
     },
     {
@@ -28653,6 +28686,17 @@
         "bas": null,
         "bit": null,
         "sinif": "-"
+    },
+    {
+        "crn": "15088",
+        "kod": "MAK 4050E",
+        "isim": "Optimization of Thermal Syst.",
+        "hoca": "Seyhan Onbaşıoğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
+        "sinif": "Detail"
     },
     {
         "crn": "14960",
@@ -28693,9 +28737,9 @@
         "isim": "Kontrol Sistemleri Tasarımı",
         "hoca": "Merve Acer Kalafat",
         "mekan": "Physical (Face to face)",
-        "gun": "Monday",
-        "bas": 14.5,
-        "bit": 17.483333333333334,
+        "gun": "Tuesday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
         "sinif": "Detail"
     },
     {
@@ -28704,9 +28748,9 @@
         "isim": "Şasi ve Karoseri Tasarımı",
         "hoca": "Kubilay Yay",
         "mekan": "Physical (Face to face)",
-        "gun": "Wednesday",
-        "bas": 12.5,
-        "bit": 15.483333333333333,
+        "gun": "Thursday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
         "sinif": "Detail"
     },
     {
@@ -28726,9 +28770,9 @@
         "isim": "Introduction to Robotics",
         "hoca": "Zeki Yağız Bayraktaroğlu",
         "mekan": "Physical (Face to face)",
-        "gun": "Wednesday",
-        "bas": 12.5,
-        "bit": 15.483333333333333,
+        "gun": "Monday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
         "sinif": "Detail"
     },
     {
@@ -29877,6 +29921,28 @@
     },
     {
         "crn": "10246",
+        "kod": "MAT 104E",
+        "isim": "Mathematics II",
+        "hoca": "-",
+        "mekan": "Physical (Face to face)",
+        "gun": "Friday",
+        "bas": 14.5,
+        "bit": 16.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15098",
+        "kod": "MAT 104E",
+        "isim": "Mathematics II",
+        "hoca": "-",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 8.5,
+        "bit": 11.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15098",
         "kod": "MAT 104E",
         "isim": "Mathematics II",
         "hoca": "-",
@@ -37568,7 +37634,7 @@
         "crn": "13009",
         "kod": "PAZ 151",
         "isim": "Intro. to Physical Sciences",
-        "hoca": "-",
+        "hoca": "Emre Onur Kahya",
         "mekan": "Physical (Face to face)",
         "gun": "Tuesday",
         "bas": 13.5,
@@ -44148,7 +44214,7 @@
         "isim": "Aerospace Materials",
         "hoca": "-",
         "mekan": "Physical (Face to face)",
-        "gun": "Tuesday",
+        "gun": "Monday",
         "bas": 8.5,
         "bit": 11.483333333333333,
         "sinif": "-"
@@ -44682,6 +44748,17 @@
         "sinif": "Credit/Class Resc."
     },
     {
+        "crn": "15103",
+        "kod": "UZB 103E",
+        "isim": "Introduction to Astronautical  Engineering and Ethics",
+        "hoca": "Nuriye Leman Okşan Çetiner Yıldırım ,Alim Rüstem Aslan",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 14.5,
+        "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "11692",
         "kod": "UZB 112",
         "isim": "Bilgisayarla Teknik Resim",
@@ -45004,7 +45081,7 @@
         "crn": "12121",
         "kod": "VBA 113E",
         "isim": "Foundations of Algorithm and Programming",
-        "hoca": "Mehmet Güray Güler",
+        "hoca": "Muammer Altan Çakır",
         "mekan": "Physical (Face to face)",
         "gun": "Thursday",
         "bas": 9.5,
@@ -45092,7 +45169,7 @@
         "crn": "12136",
         "kod": "VBA 315E",
         "isim": "Machine Learning",
-        "hoca": "Mehmet Güray Güler",
+        "hoca": "Ömer Faruk Beyca",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
         "bas": 14.5,
