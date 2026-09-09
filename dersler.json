@@ -11,6 +11,39 @@
         "sinif": "Credit/Class Resc."
     },
     {
+        "crn": "15261",
+        "kod": "AKM 204",
+        "isim": "Akışkanlar Mekaniği",
+        "hoca": "Necati Erdem Ünal",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 12.5,
+        "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15402",
+        "kod": "AKM 204",
+        "isim": "Akışkanlar Mekaniği",
+        "hoca": "Hafzüllah Aksoy",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 12.5,
+        "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15404",
+        "kod": "AKM 204E",
+        "isim": "Fluid Mechanics",
+        "hoca": "Mehmet Melih Koşucu",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 12.5,
+        "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "11701",
         "kod": "AKM 219E",
         "isim": "Fluid Mechanics",
@@ -152,6 +185,28 @@
         "bas": null,
         "bit": null,
         "sinif": "Credit/Class Resc."
+    },
+    {
+        "crn": "15262",
+        "kod": "ARC 301E",
+        "isim": "Int.to Build. Inf. Model.(BIM)",
+        "hoca": "Sinem Kırkan",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 13.5,
+        "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15316",
+        "kod": "ARC 401E",
+        "isim": "Apply.Data Sci.&Mach. Learning",
+        "hoca": "Aslı Kanan",
+        "mekan": "Virtual (Online)",
+        "gun": "Thursday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
     },
     {
         "crn": "CRN",
@@ -1620,7 +1675,7 @@
         "crn": "11036",
         "kod": "BEN 107",
         "isim": "Art of Engineering",
-        "hoca": "Mehmet Güler",
+        "hoca": "Oğuz Haşlakoğlu",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
         "bas": 14.0,
@@ -2222,6 +2277,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15307",
+        "kod": "BIL 110E",
+        "isim": "Intr. to Prog. Language (C)",
+        "hoca": "Berfin Kalay Uzun",
+        "mekan": "Physical (Face to face)",
+        "gun": "Friday",
+        "bas": 8.5,
+        "bit": 11.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "12574",
         "kod": "BIL 112E",
         "isim": "Intr.to Prog.Language(FORTRAN)",
@@ -2249,9 +2315,9 @@
         "isim": "Intr.to Sci& Eng.Comp.(MATLAB)",
         "hoca": "Burçak Avcı",
         "mekan": "Physical (Face to face)",
-        "gun": "Tuesday",
-        "bas": 13.5,
-        "bit": 16.483333333333334,
+        "gun": "Monday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
         "sinif": "-"
     },
     {
@@ -2351,6 +2417,28 @@
         "gun": "Friday",
         "bas": 14.5,
         "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15197",
+        "kod": "BIL 113E",
+        "isim": "Intr.to Sci& Eng.Comp.(MATLAB)",
+        "hoca": "Ata Bilgili",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 11.5,
+        "bit": 14.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15198",
+        "kod": "BIL 113E",
+        "isim": "Intr.to Sci& Eng.Comp.(MATLAB)",
+        "hoca": "Ata Bilgili",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
         "sinif": "-"
     },
     {
@@ -2827,6 +2915,28 @@
         "sinif": "-"
     },
     {
+        "crn": "15305",
+        "kod": "BLG 322E",
+        "isim": "Computer Architecture",
+        "hoca": "Ayşe Yılmazer Metin",
+        "mekan": "Ek Sınav",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15287",
+        "kod": "BLG 336E",
+        "isim": "Analysis of Algorithms II",
+        "hoca": "Mehmet Baysan",
+        "mekan": "Ek Sınav",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "12554",
         "kod": "BLG 337E",
         "isim": "Principles of Computer Comm.",
@@ -2844,8 +2954,8 @@
         "hoca": "Mehmet Tahir Sandıkkaya",
         "mekan": "Physical (Face to face)",
         "gun": "Tuesday",
-        "bas": 8.5,
-        "bit": 11.483333333333333,
+        "bas": 9.5,
+        "bit": 12.483333333333333,
         "sinif": "-"
     },
     {
@@ -2926,6 +3036,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15288",
+        "kod": "BLG 354E",
+        "isim": "Signal&Systems for Comp.Eng.",
+        "hoca": "Yusuf Hüseyin Şahin",
+        "mekan": "Ek Sınav",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "14986",
         "kod": "BLG 355E",
         "isim": "Introduction to Quantum Computing",
@@ -2981,6 +3102,50 @@
         "sinif": "-"
     },
     {
+        "crn": "15286",
+        "kod": "BLG 443E",
+        "isim": "Discrete Event Simulation",
+        "hoca": "Sanem Kabadayı",
+        "mekan": "Ek Sınav",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15293",
+        "kod": "BLG 443E",
+        "isim": "Discrete Event Simulation",
+        "hoca": "Sanem Kabadayı",
+        "mekan": "Ek Sınav",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15284",
+        "kod": "BLG 444E",
+        "isim": "Computer Graphics",
+        "hoca": "Uluğ Bayazıt",
+        "mekan": "Ek Sınav",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15295",
+        "kod": "BLG 444E",
+        "isim": "Computer Graphics",
+        "hoca": "Uluğ Bayazıt",
+        "mekan": "Ek Sınav",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "12581",
         "kod": "BLG 448E",
         "isim": "Project Management in Eng.",
@@ -2989,6 +3154,39 @@
         "gun": "Thursday",
         "bas": 14.5,
         "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15283",
+        "kod": "BLG 449E",
+        "isim": "Prog.in Parallel&DistrubedSys.",
+        "hoca": "Deniz Turgay Altılar",
+        "mekan": "Ek Sınav",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15282",
+        "kod": "BLG 453E",
+        "isim": "Computer Vision",
+        "hoca": "Hazım Kemal Ekenel",
+        "mekan": "Ek Sınav",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15285",
+        "kod": "BLG 458E",
+        "isim": "Functional Programming",
+        "hoca": "Yusuf Hüseyin Şahin",
+        "mekan": "Ek Sınav",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -3033,6 +3231,17 @@
         "gun": "Wednesday",
         "bas": 8.5,
         "bit": 11.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15289",
+        "kod": "BLG 475E",
+        "isim": "Software Quality and Testing",
+        "hoca": "Ayşe Tosun Kühn",
+        "mekan": "Ek Sınav",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -3520,6 +3729,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15317",
+        "kod": "CAB 131",
+        "isim": "Keman I",
+        "hoca": "Ahmet Hakan Şensoy",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "10914",
         "kod": "CAB 133",
         "isim": "Viyolonsel I",
@@ -3927,6 +4147,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15390",
+        "kod": "CAB 178",
+        "isim": "Piyano II",
+        "hoca": "Devlet Devrim Öztaş",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "10922",
         "kod": "CAB 179",
         "isim": "Asmalı Davul I",
@@ -4147,6 +4378,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15334",
+        "kod": "CAB 244",
+        "isim": "Yrd.Çalgı Piyano IV",
+        "hoca": "Senka Simonovic",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "10863",
         "kod": "CAB 245",
         "isim": "Kanun III",
@@ -4177,6 +4419,17 @@
         "gun": "Monday",
         "bas": 15.5,
         "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15322",
+        "kod": "CAB 252",
+        "isim": "Kanun IV",
+        "hoca": "Serkan Mesut Halili",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -4328,7 +4581,7 @@
         "isim": "Piyano III",
         "hoca": "Sıtkı Kandemir Basmacıoğlu",
         "mekan": "Physical (Face to face)",
-        "gun": "Tuesday",
+        "gun": "Thursday",
         "bas": 13.5,
         "bit": 15.483333333333333,
         "sinif": "-"
@@ -4353,6 +4606,17 @@
         "gun": "Wednesday",
         "bas": 10.5,
         "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15315",
+        "kod": "CAB 279",
+        "isim": "Koltuk Davul I",
+        "hoca": "Salim Sınar",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 15.5,
+        "bit": 17.483333333333334,
         "sinif": "-"
     },
     {
@@ -4532,6 +4796,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15335",
+        "kod": "CAB 344",
+        "isim": "Yrd.Çalgı Piyano  VI",
+        "hoca": "Senka Simonovic",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "10865",
         "kod": "CAB 345",
         "isim": "Kanun V",
@@ -4562,6 +4837,17 @@
         "gun": "Tuesday",
         "bas": 15.5,
         "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15336",
+        "kod": "CAB 352",
+        "isim": "Kanun VI",
+        "hoca": "Ayşegül Kostak Toksoy",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -4785,6 +5071,28 @@
         "sinif": "-"
     },
     {
+        "crn": "15337",
+        "kod": "CAB 451",
+        "isim": "Kanun VII",
+        "hoca": "Serkan Mesut Halili",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15338",
+        "kod": "CAB 452",
+        "isim": "Kanun VIII",
+        "hoca": "Hidayet Timur Sarıca",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "10940",
         "kod": "CAB 457",
         "isim": "Bağlama VII",
@@ -4954,28 +5262,6 @@
         "kod": "CAB 731",
         "isim": "Toplu Uygulama I (Orkestra)",
         "hoca": "Barış Kerem Bahar ,Senka Simonovic",
-        "mekan": "Physical (Face to face)",
-        "gun": "Wednesday",
-        "bas": 10.5,
-        "bit": 12.483333333333333,
-        "sinif": "-"
-    },
-    {
-        "crn": "11272",
-        "kod": "CAB 733",
-        "isim": "Toplu Uygulama I (THM)",
-        "hoca": "Haydar Tanrıverdi",
-        "mekan": "Physical (Face to face)",
-        "gun": "Monday",
-        "bas": 10.5,
-        "bit": 12.483333333333333,
-        "sinif": "-"
-    },
-    {
-        "crn": "11272",
-        "kod": "CAB 733",
-        "isim": "Toplu Uygulama I (THM)",
-        "hoca": "Haydar Tanrıverdi",
         "mekan": "Physical (Face to face)",
         "gun": "Wednesday",
         "bas": 10.5,
@@ -5346,6 +5632,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15313",
+        "kod": "CAB 790",
+        "isim": "20-21yy Çkssli TrkMzği ÇlgıRep",
+        "hoca": "Ali Cihat Aşkın",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 10.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "11346",
         "kod": "CAB 791",
         "isim": "Bağlmda Çalp Söylme Gelneği I",
@@ -5467,28 +5764,6 @@
         "sinif": "-"
     },
     {
-        "crn": "13969",
-        "kod": "CEV 203",
-        "isim": "Çevre Mikrobiyolojisi",
-        "hoca": "Ebru Dülekgürgen",
-        "mekan": "Physical (Face to face)",
-        "gun": "Monday",
-        "bas": 8.5,
-        "bit": 11.483333333333333,
-        "sinif": "-"
-    },
-    {
-        "crn": "13969",
-        "kod": "CEV 203",
-        "isim": "Çevre Mikrobiyolojisi",
-        "hoca": "Ebru Dülekgürgen",
-        "mekan": "Physical (Face to face)",
-        "gun": "Tuesday",
-        "bas": 15.5,
-        "bit": 17.483333333333334,
-        "sinif": "-"
-    },
-    {
         "crn": "13968",
         "kod": "CEV 203E",
         "isim": "Environmental Microbiology",
@@ -5508,6 +5783,28 @@
         "gun": "Tuesday",
         "bas": 10.5,
         "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "13969",
+        "kod": "CEV 203E",
+        "isim": "Environmental Microbiology",
+        "hoca": "Ebru Dülekgürgen",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 8.5,
+        "bit": 11.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "13969",
+        "kod": "CEV 203E",
+        "isim": "Environmental Microbiology",
+        "hoca": "Ebru Dülekgürgen",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 15.5,
+        "bit": 17.483333333333334,
         "sinif": "-"
     },
     {
@@ -5783,6 +6080,17 @@
         "gun": "Monday",
         "bas": 9.5,
         "bit": 11.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15321",
+        "kod": "CEV 315E",
+        "isim": "Urban Planning",
+        "hoca": "Aysu Uzsayılır",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 13.5,
+        "bit": 15.483333333333333,
         "sinif": "-"
     },
     {
@@ -6573,8 +6881,8 @@
         "hoca": "Ayhan Menteş",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
-        "bas": 8.5,
-        "bit": 10.483333333333333,
+        "bas": 12.5,
+        "bit": 13.483333333333333,
         "sinif": "-"
     },
     {
@@ -6584,8 +6892,8 @@
         "hoca": "Ayhan Menteş",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
-        "bas": 8.5,
-        "bit": 10.483333333333333,
+        "bas": 14.0,
+        "bit": 16.983333333333334,
         "sinif": "-"
     },
     {
@@ -6655,17 +6963,6 @@
         "sinif": "-"
     },
     {
-        "crn": "11992",
-        "kod": "DEN 340E",
-        "isim": "Hydrostatics of Marine Vehic.",
-        "hoca": "Hakan Akyıldız",
-        "mekan": "Physical (Face to face)",
-        "gun": "Wednesday",
-        "bas": 11.5,
-        "bit": 13.483333333333333,
-        "sinif": "-"
-    },
-    {
         "crn": "11993",
         "kod": "DEN 340E",
         "isim": "Hydrostatics of Marine Vehic.",
@@ -6674,17 +6971,6 @@
         "gun": "Wednesday",
         "bas": 11.5,
         "bit": 13.483333333333333,
-        "sinif": "-"
-    },
-    {
-        "crn": "11994",
-        "kod": "DEN 341E",
-        "isim": "Ship Theory",
-        "hoca": "Hakan Akyıldız",
-        "mekan": "Physical (Face to face)",
-        "gun": "Wednesday",
-        "bas": 8.5,
-        "bit": 11.483333333333333,
         "sinif": "-"
     },
     {
@@ -6814,9 +7100,9 @@
         "isim": "Engineering Optimisation",
         "hoca": "Kadir Sarıöz",
         "mekan": "Physical (Face to face)",
-        "gun": "Tuesday",
-        "bas": 9.5,
-        "bit": 11.483333333333333,
+        "gun": "Monday",
+        "bas": 13.5,
+        "bit": 15.483333333333333,
         "sinif": "-"
     },
     {
@@ -6846,17 +7132,6 @@
         "kod": "DEN 482",
         "isim": "Bireysel Proje",
         "hoca": "Ayhan Menteş",
-        "mekan": "Physical (Face to face)",
-        "gun": "-",
-        "bas": null,
-        "bit": null,
-        "sinif": "Detail"
-    },
-    {
-        "crn": "12015",
-        "kod": "DEN 482",
-        "isim": "Bireysel Proje",
-        "hoca": "Hakan Akyıldız",
         "mekan": "Physical (Face to face)",
         "gun": "-",
         "bas": null,
@@ -7010,7 +7285,7 @@
         "crn": "12006",
         "kod": "DEN 4901E",
         "isim": "Shipbuilding&Ocean Eng.Desig.I",
-        "hoca": "Kadir Sarıöz ,Ebru Sarıöz ,Serdar Aytekin Köroğlu ,Deniz Bayraktar Bural",
+        "hoca": "Kadir Sarıöz ,Ömer Kemal Kınacı ,Ahmet Güneş ,Bülent Düz",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
         "bas": 9.5,
@@ -7021,7 +7296,7 @@
         "crn": "12006",
         "kod": "DEN 4901E",
         "isim": "Shipbuilding&Ocean Eng.Desig.I",
-        "hoca": "Kadir Sarıöz ,Ebru Sarıöz ,Serdar Aytekin Köroğlu ,Deniz Bayraktar Bural",
+        "hoca": "Kadir Sarıöz ,Ömer Kemal Kınacı ,Ahmet Güneş ,Bülent Düz",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
         "bas": 14.0,
@@ -7032,7 +7307,7 @@
         "crn": "12007",
         "kod": "DEN 4902E",
         "isim": "Shipbuilding&Ocean Eng.Dsg.II",
-        "hoca": "Ömer Kemal Kınacı ,Ceren Bilgin Güney ,Sevil Deniz Yakan Dündar ,Hakan Akyıldız",
+        "hoca": "Ceren Bilgin Güney ,Sevil Deniz Yakan Dündar ,Deniz Bayraktar Bural ,Serdar Aytekin Köroğlu",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
         "bas": 9.5,
@@ -7043,7 +7318,7 @@
         "crn": "12007",
         "kod": "DEN 4902E",
         "isim": "Shipbuilding&Ocean Eng.Dsg.II",
-        "hoca": "Ömer Kemal Kınacı ,Ceren Bilgin Güney ,Sevil Deniz Yakan Dündar ,Hakan Akyıldız",
+        "hoca": "Ceren Bilgin Güney ,Sevil Deniz Yakan Dündar ,Deniz Bayraktar Bural ,Serdar Aytekin Köroğlu",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
         "bas": 14.0,
@@ -7084,6 +7359,28 @@
         "sinif": "-"
     },
     {
+        "crn": "15184",
+        "kod": "DFH 113E",
+        "isim": "Maritime Safety I",
+        "hoca": "Hakan Çap ,Sinan Çakır",
+        "mekan": "Physical (Face to face)",
+        "gun": "Friday",
+        "bas": 8.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15185",
+        "kod": "DFH 113E",
+        "isim": "Maritime Safety I",
+        "hoca": "İsmail Kandemir ,Muhammed Fatih Gülen",
+        "mekan": "Physical (Face to face)",
+        "gun": "Friday",
+        "bas": 14.0,
+        "bit": 17.983333333333334,
+        "sinif": "-"
+    },
+    {
         "crn": "11200",
         "kod": "DFH 201E",
         "isim": "Basic Swimming Skills",
@@ -7106,6 +7403,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15200",
+        "kod": "DFH 201E",
+        "isim": "Basic Swimming Skills",
+        "hoca": "Hakan Çap",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 12.5,
+        "bit": 14.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "11186",
         "kod": "DFH 202E",
         "isim": "Ship Emergency Response",
@@ -7114,6 +7422,17 @@
         "gun": "Wednesday",
         "bas": 8.5,
         "bit": 10.483333333333333,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "15208",
+        "kod": "DFH 202E",
+        "isim": "Ship Emergency Response",
+        "hoca": "Ahmet Lutfi Tunçel",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 14.5,
+        "bit": 16.483333333333334,
         "sinif": "Detail"
     },
     {
@@ -7143,6 +7462,39 @@
         "kod": "DFH 203",
         "isim": "Temel Yüzme Becerisi",
         "hoca": "Hakan Çap",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 8.5,
+        "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15173",
+        "kod": "DFH 203E",
+        "isim": "Basic Swimming Skills",
+        "hoca": "Hakan Çap",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 8.5,
+        "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15174",
+        "kod": "DFH 203E",
+        "isim": "Basic Swimming Skills",
+        "hoca": "Hakan Çap",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 10.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15241",
+        "kod": "DFH 212E",
+        "isim": "Human Resources Management in Maritime",
+        "hoca": "Leyla Tavacıoğlu",
         "mekan": "Physical (Face to face)",
         "gun": "Wednesday",
         "bas": 8.5,
@@ -7180,6 +7532,17 @@
         "gun": "Wednesday",
         "bas": 13.5,
         "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15193",
+        "kod": "DFH 222E",
+        "isim": "Maritime English II",
+        "hoca": "Seda Çınar Alabay",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 8.5,
+        "bit": 10.483333333333333,
         "sinif": "-"
     },
     {
@@ -7249,6 +7612,28 @@
         "sinif": "-"
     },
     {
+        "crn": "15153",
+        "kod": "DFH 361E",
+        "isim": "Ship Supply Chain Management",
+        "hoca": "Cenk Ay",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 8.5,
+        "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15240",
+        "kod": "DFH 361E",
+        "isim": "Ship Supply Chain Management",
+        "hoca": "Selim Aksoy",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 8.5,
+        "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "11242",
         "kod": "DFH 422",
         "isim": "Deniz Kazaları&Emniyet Kültürü",
@@ -7299,8 +7684,30 @@
         "hoca": "Müjgan Özenir",
         "mekan": "Physical (Face to face)",
         "gun": "Thursday",
-        "bas": 8.5,
-        "bit": 10.483333333333333,
+        "bas": 13.5,
+        "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15150",
+        "kod": "DFH 497E",
+        "isim": "Org.Mngt &Behavior in Maritime",
+        "hoca": "Serdar Kum",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 11.5,
+        "bit": 13.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15150",
+        "kod": "DFH 497E",
+        "isim": "Org.Mngt &Behavior in Maritime",
+        "hoca": "Serdar Kum",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 18.5,
+        "bit": 19.483333333333334,
         "sinif": "-"
     },
     {
@@ -7414,6 +7821,28 @@
         "sinif": "-"
     },
     {
+        "crn": "15280",
+        "kod": "DNK 201E",
+        "isim": "Dynamics",
+        "hoca": "Tuğba Kuru",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 12.5,
+        "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15298",
+        "kod": "DNK 201E",
+        "isim": "Dynamics",
+        "hoca": "Oktay Eren Türeyen",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 10.5,
+        "bit": 13.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "CRN",
         "kod": "Course Code",
         "isim": "Course Title",
@@ -7447,6 +7876,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15175",
+        "kod": "DUI 103E",
+        "isim": "Seamanship",
+        "hoca": "Orhan Gönel",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 13.5,
+        "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
         "crn": "11129",
         "kod": "DUI 113E",
         "isim": "Int.toMarit.Trnsp.Mng.Eng.&Eth",
@@ -7455,6 +7895,17 @@
         "gun": "Tuesday",
         "bas": 12.5,
         "bit": 14.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15172",
+        "kod": "DUI 113E",
+        "isim": "Int.toMarit.Trnsp.Mng.Eng.&Eth",
+        "hoca": "Selim Aksoy",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 10.5,
+        "bit": 12.483333333333333,
         "sinif": "-"
     },
     {
@@ -7480,6 +7931,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15194",
+        "kod": "DUI 202E",
+        "isim": "Electronic Navigation",
+        "hoca": "Serdar Kum",
+        "mekan": "Physical (Face to face)",
+        "gun": "Friday",
+        "bas": 8.5,
+        "bit": 11.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "11163",
         "kod": "DUI 213E",
         "isim": "Ship Constrct.and Stability",
@@ -7499,6 +7961,17 @@
         "gun": "Friday",
         "bas": 9.5,
         "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15192",
+        "kod": "DUI 213E",
+        "isim": "Ship Constrct.and Stability",
+        "hoca": "Melek Ertogan",
+        "mekan": "Physical (Face to face)",
+        "gun": "Friday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
         "sinif": "-"
     },
     {
@@ -7535,10 +8008,21 @@
         "sinif": "-"
     },
     {
+        "crn": "15191",
+        "kod": "DUI 215E",
+        "isim": "Terrestrial Navigation",
+        "hoca": "Tuba Keçeci",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 10.5,
+        "bit": 13.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "11147",
         "kod": "DUI 231E",
         "isim": "Marine Communication",
-        "hoca": "Oğuzhan Gürel",
+        "hoca": "Alaaddin Yıldıray Ertaş",
         "mekan": "Physical (Face to face)",
         "gun": "Thursday",
         "bas": 8.5,
@@ -7549,11 +8033,22 @@
         "crn": "11148",
         "kod": "DUI 231E",
         "isim": "Marine Communication",
-        "hoca": "Oğuzhan Gürel",
+        "hoca": "Alaaddin Yıldıray Ertaş",
         "mekan": "Physical (Face to face)",
         "gun": "Thursday",
         "bas": 11.5,
         "bit": 13.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15189",
+        "kod": "DUI 231E",
+        "isim": "Marine Communication",
+        "hoca": "Alaaddin Yıldıray Ertaş",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 15.5,
+        "bit": 17.483333333333334,
         "sinif": "-"
     },
     {
@@ -7590,6 +8085,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15190",
+        "kod": "DUI 251E",
+        "isim": "Meteorology",
+        "hoca": "Ayşe Nak",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
         "crn": "11222",
         "kod": "DUI 305E",
         "isim": "Ship Hndl.and Manouvering",
@@ -7609,6 +8115,17 @@
         "gun": "Monday",
         "bas": 12.5,
         "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15217",
+        "kod": "DUI 305E",
+        "isim": "Ship Hndl.and Manouvering",
+        "hoca": "Cenk Ay",
+        "mekan": "Physical (Face to face)",
+        "gun": "Friday",
+        "bas": 8.5,
+        "bit": 11.483333333333333,
         "sinif": "-"
     },
     {
@@ -7634,6 +8151,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15215",
+        "kod": "DUI 311E",
+        "isim": "Celestial Navigation",
+        "hoca": "Orhan Gönel",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 12.5,
+        "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "11185",
         "kod": "DUI 321",
         "isim": "Deniz Hukuku I",
@@ -7653,6 +8181,17 @@
         "gun": "Friday",
         "bas": 10.5,
         "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15212",
+        "kod": "DUI 321E",
+        "isim": "Maritime Law I",
+        "hoca": "Arda Özkan",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 8.5,
+        "bit": 10.483333333333333,
         "sinif": "-"
     },
     {
@@ -7744,6 +8283,28 @@
         "sinif": "-"
     },
     {
+        "crn": "15213",
+        "kod": "DUI 341E",
+        "isim": "Maritime Practical Studies",
+        "hoca": "Serdar Kum",
+        "mekan": "Physical (Face to face)",
+        "gun": "Friday",
+        "bas": 14.0,
+        "bit": 17.983333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15214",
+        "kod": "DUI 341E",
+        "isim": "Maritime Practical Studies",
+        "hoca": "Yunus Emre Şenol",
+        "mekan": "Physical (Face to face)",
+        "gun": "Friday",
+        "bas": 14.0,
+        "bit": 17.983333333333334,
+        "sinif": "-"
+    },
+    {
         "crn": "11214",
         "kod": "DUI 361E",
         "isim": "Technical Ship Management",
@@ -7763,6 +8324,17 @@
         "gun": "Tuesday",
         "bas": 14.5,
         "bit": 16.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15216",
+        "kod": "DUI 361E",
+        "isim": "Technical Ship Management",
+        "hoca": "Gizem Çevik",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 9.5,
+        "bit": 11.483333333333333,
         "sinif": "-"
     },
     {
@@ -7788,6 +8360,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15211",
+        "kod": "DUI 371E",
+        "isim": "Watchkeeping II",
+        "hoca": "Selim Aksoy",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 10.5,
+        "bit": 13.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "11226",
         "kod": "DUI 385",
         "isim": "Gemi Operas. Çevresel Yönetim",
@@ -7810,6 +8393,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15218",
+        "kod": "DUI 385E",
+        "isim": "Environmental Management for Ship Operations",
+        "hoca": "Tanzer Satır",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 11.5,
+        "bit": 13.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "11249",
         "kod": "DUI 392E",
         "isim": "Long Term SeaTraining(6Months)",
@@ -7825,6 +8419,17 @@
         "kod": "DUI 393E",
         "isim": "Long Term SeaTraining(6Months)",
         "hoca": "Elif Bal Beşikçi",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15234",
+        "kod": "DUI 393E",
+        "isim": "Long Term SeaTraining(6Months)",
+        "hoca": "Selim Aksoy",
         "mekan": "Physical (Face to face)",
         "gun": "-",
         "bas": null,
@@ -7854,6 +8459,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15238",
+        "kod": "DUI 405E",
+        "isim": "Marine Engines",
+        "hoca": "Cumali Seçkin Mengeçin",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 10.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "11234",
         "kod": "DUI 407E",
         "isim": "Cargo Handl and Stowage",
@@ -7876,6 +8492,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15237",
+        "kod": "DUI 407E",
+        "isim": "Cargo Handl and Stowage",
+        "hoca": "Tanzer Satır",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 12.5,
+        "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "11231",
         "kod": "DUI 461E",
         "isim": "Ship Surveying Procedures",
@@ -7895,6 +8522,17 @@
         "gun": "Wednesday",
         "bas": 9.5,
         "bit": 11.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15236",
+        "kod": "DUI 461E",
+        "isim": "Ship Surveying Procedures",
+        "hoca": "Fırat Bolat",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 13.5,
+        "bit": 15.483333333333333,
         "sinif": "-"
     },
     {
@@ -7931,10 +8569,32 @@
         "sinif": "Detail"
     },
     {
+        "crn": "15239",
+        "kod": "DUI 4901E",
+        "isim": "MaritimeTrans.Mng.Eng.Design I",
+        "hoca": "Selim Aksoy",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "Detail"
+    },
+    {
         "crn": "11247",
         "kod": "DUI 4902",
         "isim": "Deniz Ulaş.&İşlet.Müh. Tas. II",
         "hoca": "Yunus Emre Şenol",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15252",
+        "kod": "DUI 4902E",
+        "isim": "MaritimeTrans.Mng.Eng.DesignII",
+        "hoca": "Selim Aksoy",
         "mekan": "Physical (Face to face)",
         "gun": "-",
         "bas": null,
@@ -8671,11 +9331,11 @@
         "crn": "14440",
         "kod": "EEF 271E",
         "isim": "Probability and Statistics",
-        "hoca": "Zehra Elif Batman",
+        "hoca": "-",
         "mekan": "Physical (Face to face)",
-        "gun": "Tuesday",
-        "bas": 8.5,
-        "bit": 11.483333333333333,
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -9113,9 +9773,9 @@
         "isim": "Digital Signal Processing",
         "hoca": "-",
         "mekan": "Physical (Face to face)",
-        "gun": "-",
-        "bas": null,
-        "bit": null,
+        "gun": "Friday",
+        "bas": 8.5,
+        "bit": 11.483333333333333,
         "sinif": "-"
     },
     {
@@ -9531,9 +10191,20 @@
         "isim": "Introduction to Optimization",
         "hoca": "Mehmet Nuri Akıncı",
         "mekan": "Physical (Face to face)",
-        "gun": "Thursday",
+        "gun": "Tuesday",
         "bas": 12.5,
         "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15412",
+        "kod": "EHB 477E",
+        "isim": "Fundm.of Electrmgn.Compt.",
+        "hoca": "Mehmet Nuri Akıncı",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 8.5,
+        "bit": 11.483333333333333,
         "sinif": "-"
     },
     {
@@ -11236,7 +11907,7 @@
         "isim": "Consumer Behavior",
         "hoca": "Naz Gürpınar",
         "mekan": "Physical (Face to face)",
-        "gun": "Monday",
+        "gun": "Friday",
         "bas": 9.5,
         "bit": 12.483333333333333,
         "sinif": "-"
@@ -12031,6 +12702,17 @@
         "gun": "Monday",
         "bas": 14.5,
         "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15182",
+        "kod": "FIZ 101E",
+        "isim": "Physics I",
+        "hoca": "Banu Tansel Büyükçelebi",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 12.5,
+        "bit": 15.483333333333333,
         "sinif": "-"
     },
     {
@@ -13156,6 +13838,28 @@
         "sinif": "-"
     },
     {
+        "crn": "15181",
+        "kod": "FIZ 101EL",
+        "isim": "Physics I Laboratory",
+        "hoca": "Banu Tansel Büyükçelebi",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 8.5,
+        "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15183",
+        "kod": "FIZ 101EL",
+        "isim": "Physics I Laboratory",
+        "hoca": "Banu Tansel Büyükçelebi",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 10.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "10486",
         "kod": "FIZ 102E",
         "isim": "Physics II",
@@ -13745,8 +14449,8 @@
         "hoca": "Murat Erdem",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
-        "bas": 10.5,
-        "bit": 12.483333333333333,
+        "bas": 14.5,
+        "bit": 16.483333333333334,
         "sinif": "-"
     },
     {
@@ -14270,7 +14974,7 @@
         "crn": "12037",
         "kod": "GEM 205",
         "isim": "Malzeme ve Imal Usulleri",
-        "hoca": "Mete Kayıhan",
+        "hoca": "Murat Tosun",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 10.5,
@@ -14366,6 +15070,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15301",
+        "kod": "GEM 321E",
+        "isim": "Ship Theory",
+        "hoca": "Erdem Üçer",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 9.5,
+        "bit": 13.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "12042",
         "kod": "GEM 322",
         "isim": "Gemi Mukavemeti",
@@ -14421,6 +15136,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15302",
+        "kod": "GEM 327E",
+        "isim": "Ship Hydrodynamics(Resistance)",
+        "hoca": "Şakir Bal",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 10.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "12045",
         "kod": "GEM 329",
         "isim": "Deniz ve İş Hukuku",
@@ -14440,6 +15166,17 @@
         "gun": "Thursday",
         "bas": 8.5,
         "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15304",
+        "kod": "GEM 331E",
+        "isim": "Shipping Economics",
+        "hoca": "Erdem Üçer",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 13.5,
+        "bit": 15.483333333333333,
         "sinif": "-"
     },
     {
@@ -14476,6 +15213,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15373",
+        "kod": "GEM 409E",
+        "isim": "Ship Vibration",
+        "hoca": "Ahmet Ergin",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 13.5,
+        "bit": 16.483333333333334,
+        "sinif": "-"
+    },
+    {
         "crn": "12050",
         "kod": "GEM 421",
         "isim": "Gemi Hareket ve Manevraları",
@@ -14517,6 +15265,17 @@
         "gun": "Wednesday",
         "bas": 8.5,
         "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15306",
+        "kod": "GEM 421E",
+        "isim": "Ship Motions and Maneuvering",
+        "hoca": "Şakir Bal",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 9.0,
+        "bit": 12.983333333333333,
         "sinif": "-"
     },
     {
@@ -14561,6 +15320,39 @@
         "gun": "Tuesday",
         "bas": 15.5,
         "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15374",
+        "kod": "GEM 445E",
+        "isim": "Marine Piping Systems",
+        "hoca": "Osman Azmi Özsoysal",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 10.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15375",
+        "kod": "GEM 451E",
+        "isim": "Automatic Control of Ships",
+        "hoca": "Ali Sinan Çabuk",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 13.5,
+        "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15375",
+        "kod": "GEM 451E",
+        "isim": "Automatic Control of Ships",
+        "hoca": "Ali Sinan Çabuk",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 17.5,
+        "bit": 18.483333333333334,
         "sinif": "-"
     },
     {
@@ -14718,17 +15510,6 @@
         "sinif": "-"
     },
     {
-        "crn": "12072",
-        "kod": "GEM 482",
-        "isim": "Bireysel Bitirme Projesi",
-        "hoca": "İsmail Yalçın",
-        "mekan": "Physical (Face to face)",
-        "gun": "-",
-        "bas": null,
-        "bit": null,
-        "sinif": "-"
-    },
-    {
         "crn": "12073",
         "kod": "GEM 482",
         "isim": "Bireysel Bitirme Projesi",
@@ -14831,7 +15612,7 @@
         "crn": "12052",
         "kod": "GEM 4901",
         "isim": "Gemi İnş.&Gemi Mak. Müh.Tas.I",
-        "hoca": "Gökhan Tansel Tayyar ,Erdem Üçer ,Emin Korkut ,Oğuz Salim Söğüt ,İsmail Yalçın ,Devrim Bülent Danışman",
+        "hoca": "Gökhan Tansel Tayyar ,Erdem Üçer ,Emin Korkut ,Oğuz Salim Söğüt ,Devrim Bülent Danışman",
         "mekan": "Physical (Face to face)",
         "gun": "Wednesday",
         "bas": 10.5,
@@ -14842,7 +15623,29 @@
         "crn": "12052",
         "kod": "GEM 4901",
         "isim": "Gemi İnş.&Gemi Mak. Müh.Tas.I",
-        "hoca": "Gökhan Tansel Tayyar ,Erdem Üçer ,Emin Korkut ,Oğuz Salim Söğüt ,İsmail Yalçın ,Devrim Bülent Danışman",
+        "hoca": "Gökhan Tansel Tayyar ,Erdem Üçer ,Emin Korkut ,Oğuz Salim Söğüt ,Devrim Bülent Danışman",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 10.5,
+        "bit": 13.483333333333333,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "15303",
+        "kod": "GEM 4901E",
+        "isim": "Naval Architecture & Marine Engeneering Design I",
+        "hoca": "Murat Durmaz",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 10.5,
+        "bit": 13.483333333333333,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "15303",
+        "kod": "GEM 4901E",
+        "isim": "Naval Architecture & Marine Engeneering Design I",
+        "hoca": "Murat Durmaz",
         "mekan": "Physical (Face to face)",
         "gun": "Thursday",
         "bas": 10.5,
@@ -15469,7 +16272,7 @@
         "crn": "13603",
         "kod": "GEO 321",
         "isim": "Özel Ölçme Uygulamaları",
-        "hoca": "Reha Metin Alkan",
+        "hoca": "Reha Metin Alkan ,Mert Bezcioğlu",
         "mekan": "Physical (Face to face)",
         "gun": "Wednesday",
         "bas": 10.5,
@@ -15719,17 +16522,6 @@
         "sinif": "-"
     },
     {
-        "crn": "13629",
-        "kod": "GEO 476",
-        "isim": "Geo. Müh. Proje Planlama Yön.",
-        "hoca": "-",
-        "mekan": "Physical (Face to face)",
-        "gun": "-",
-        "bas": null,
-        "bit": null,
-        "sinif": "-"
-    },
-    {
         "crn": "13516",
         "kod": "GEO 478",
         "isim": "Kamulaştırma Tekniği",
@@ -15747,8 +16539,8 @@
         "hoca": "Himmet Karaman",
         "mekan": "Physical (Face to face)",
         "gun": "Tuesday",
-        "bas": 14.5,
-        "bit": 16.483333333333334,
+        "bas": 15.5,
+        "bit": 17.483333333333334,
         "sinif": "-"
     },
     {
@@ -16132,8 +16924,19 @@
         "hoca": "Hakan Demirel",
         "mekan": "Physical (Face to face)",
         "gun": "Tuesday",
-        "bas": 9.5,
-        "bit": 11.483333333333333,
+        "bas": 11.5,
+        "bit": 13.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15186",
+        "kod": "GMI 114E",
+        "isim": "Materials Scie.&Manufact.Mth.",
+        "hoca": "Yasin Arslanoğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 13.5,
+        "bit": 15.483333333333333,
         "sinif": "-"
     },
     {
@@ -16145,6 +16948,17 @@
         "gun": "Monday",
         "bas": 8.5,
         "bit": 11.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15187",
+        "kod": "GMI 118E",
+        "isim": "Introduction to Marine Engineering and Ethics",
+        "hoca": "Merve Gül Çıvgın",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 12.5,
+        "bit": 15.483333333333333,
         "sinif": "-"
     },
     {
@@ -16170,6 +16984,28 @@
         "sinif": "-"
     },
     {
+        "crn": "15204",
+        "kod": "GMI 206E",
+        "isim": "Mechanical Workshop",
+        "hoca": "Çağlar Karatuğ",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 8.5,
+        "bit": 11.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15367",
+        "kod": "GMI 223",
+        "isim": "Makine Elemanları",
+        "hoca": "Hakan Demirel",
+        "mekan": "Ek Sınav",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11294",
         "kod": "GMI 254",
         "isim": "Gemi Yardımcı Makineleri I",
@@ -16178,6 +17014,39 @@
         "gun": "Tuesday",
         "bas": 8.5,
         "bit": 11.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15207",
+        "kod": "GMI 254E",
+        "isim": "Marine Auxiliary Machinery I",
+        "hoca": "Kemal Demirel",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 13.5,
+        "bit": 16.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15369",
+        "kod": "GMI 255",
+        "isim": "Gemi Elektrotekniği I",
+        "hoca": "Tayfun Uyanık",
+        "mekan": "Ek Sınav",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15368",
+        "kod": "GMI 261E",
+        "isim": "Fluid Mechanics",
+        "hoca": "Ata Bilgili",
+        "mekan": "Ek Sınav",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -16203,14 +17072,14 @@
         "sinif": "-"
     },
     {
-        "crn": "11246",
+        "crn": "15246",
         "kod": "GMI 270E",
         "isim": "Maritime English II",
         "hoca": "Müjgan Özenir",
         "mekan": "Physical (Face to face)",
-        "gun": "Wednesday",
-        "bas": 13.5,
-        "bit": 15.483333333333333,
+        "gun": "Tuesday",
+        "bas": 15.5,
+        "bit": 17.483333333333334,
         "sinif": "-"
     },
     {
@@ -16236,6 +17105,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15220",
+        "kod": "GMI 301E",
+        "isim": "Maritime Law",
+        "hoca": "Arda Özkan",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 10.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "11169",
         "kod": "GMI 313",
         "isim": "Gemi Buhar Kazanları & Operas.",
@@ -16258,6 +17138,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15221",
+        "kod": "GMI 313E",
+        "isim": "Marine Boilers and Operation",
+        "hoca": "Cumali Seçkin Mengeçin",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 13.5,
+        "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "11166",
         "kod": "GMI 320",
         "isim": "Gemi İnşaatı ve Stabilite",
@@ -16266,6 +17157,17 @@
         "gun": "Thursday",
         "bas": 10.5,
         "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15206",
+        "kod": "GMI 320E",
+        "isim": "Naval Architecture&Stability",
+        "hoca": "Melek Ertogan",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 15.5,
+        "bit": 17.483333333333334,
         "sinif": "-"
     },
     {
@@ -16291,6 +17193,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15223",
+        "kod": "GMI 324E",
+        "isim": "Ship Machinery Operation and Maintenance",
+        "hoca": "Samet Biçen",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 15.5,
+        "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
         "crn": "11184",
         "kod": "GMI 333",
         "isim": "Gemi Dizel Makineleri II",
@@ -16310,6 +17223,17 @@
         "gun": "Wednesday",
         "bas": 11.5,
         "bit": 13.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15222",
+        "kod": "GMI 333E",
+        "isim": "Marine Diesel Engines II",
+        "hoca": "Cumali Seçkin Mengeçin",
+        "mekan": "Physical (Face to face)",
+        "gun": "Friday",
+        "bas": 10.5,
+        "bit": 12.483333333333333,
         "sinif": "-"
     },
     {
@@ -16335,6 +17259,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15219",
+        "kod": "GMI 341E",
+        "isim": "Automatic Control Systems",
+        "hoca": "Tayfun Uyanık",
+        "mekan": "Physical (Face to face)",
+        "gun": "Friday",
+        "bas": 14.0,
+        "bit": 16.983333333333334,
+        "sinif": "-"
+    },
+    {
         "crn": "11842",
         "kod": "GMI 342E",
         "isim": "Maritime Rules & Regulations",
@@ -16346,6 +17281,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15224",
+        "kod": "GMI 342E",
+        "isim": "Maritime Rules & Regulations",
+        "hoca": "Fırat Bolat",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 11.5,
+        "bit": 13.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "11176",
         "kod": "GMI 352",
         "isim": "Isı Geçişi",
@@ -16354,6 +17300,17 @@
         "gun": "Tuesday",
         "bas": 14.5,
         "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15225",
+        "kod": "GMI 352E",
+        "isim": "Heat Transfer",
+        "hoca": "Yalçın Durmuşoğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 8.5,
+        "bit": 11.483333333333333,
         "sinif": "-"
     },
     {
@@ -16412,10 +17369,43 @@
         "sinif": "-"
     },
     {
+        "crn": "15226",
+        "kod": "GMI 384E",
+        "isim": "Engine Room Simulator (ERS) I",
+        "hoca": "Kemal Demirel",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15227",
+        "kod": "GMI 384E",
+        "isim": "Engine Room Simulator (ERS) I",
+        "hoca": "Kemal Demirel",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 11.5,
+        "bit": 14.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "14952",
         "kod": "GMI 393E",
         "isim": "Long Term Sea Training (6 ay)",
         "hoca": "İsmail Çiçek",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15233",
+        "kod": "GMI 393E",
+        "isim": "Long Term Sea Training (6 ay)",
+        "hoca": "Cumali Seçkin Mengeçin",
         "mekan": "Physical (Face to face)",
         "gun": "-",
         "bas": null,
@@ -16445,6 +17435,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15242",
+        "kod": "GMI 454E",
+        "isim": "Marine Auxiliary Machinery II",
+        "hoca": "Kemal Demirel",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 10.5,
+        "bit": 13.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "11158",
         "kod": "GMI 457",
         "isim": "Gemi Elektrotekniği",
@@ -16464,6 +17465,28 @@
         "gun": "Thursday",
         "bas": 11.5,
         "bit": 13.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15243",
+        "kod": "GMI 457E",
+        "isim": "Marine Electrotechnics",
+        "hoca": "Tayfun Uyanık",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 14.5,
+        "bit": 16.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15370",
+        "kod": "GMI 461",
+        "isim": "Buhar & Gaz Türbinleri Operas.",
+        "hoca": "Yalçın Durmuşoğlu",
+        "mekan": "Ek Sınav",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -16500,6 +17523,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15244",
+        "kod": "GMI 473E",
+        "isim": "Marine Diesel Engines III",
+        "hoca": "Yalçın Durmuşoğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 8.5,
+        "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "11840",
         "kod": "GMI 474E",
         "isim": "Quality&Safety Management Sys.",
@@ -16508,6 +17542,28 @@
         "gun": "Wednesday",
         "bas": 8.5,
         "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15247",
+        "kod": "GMI 474E",
+        "isim": "Quality&Safety Management Sys.",
+        "hoca": "İsmail Kandemir",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 10.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15248",
+        "kod": "GMI 476E",
+        "isim": "Deck Machinery",
+        "hoca": "Cumali Seçkin Mengeçin",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 12.5,
+        "bit": 14.483333333333333,
         "sinif": "-"
     },
     {
@@ -16530,6 +17586,28 @@
         "gun": "Thursday",
         "bas": 13.5,
         "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15371",
+        "kod": "GMI 481E",
+        "isim": "Marine Insurance",
+        "hoca": "-",
+        "mekan": "Ek Sınav",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15372",
+        "kod": "GMI 484E",
+        "isim": "Engine Room Simulator (ERS) II",
+        "hoca": "Samet Biçen",
+        "mekan": "Ek Sınav",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -16566,10 +17644,32 @@
         "sinif": "Detail"
     },
     {
+        "crn": "15245",
+        "kod": "GMI 4901E",
+        "isim": "Marine Engineering Design I",
+        "hoca": "Selim Aksoy",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "Detail"
+    },
+    {
         "crn": "11320",
         "kod": "GMI 4902",
         "isim": "Gemi Mak. İşl. Müh.Tasarımı II",
         "hoca": "Çağlar Karatuğ",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15251",
+        "kod": "GMI 4902E",
+        "isim": "Marine Engineering Design II",
+        "hoca": "Selim Aksoy",
         "mekan": "Physical (Face to face)",
         "gun": "-",
         "bas": null,
@@ -18271,6 +19371,50 @@
         "sinif": "-"
     },
     {
+        "crn": "15263",
+        "kod": "ING 100",
+        "isim": "EAP Through Global Goals",
+        "hoca": "Sonia Jahangirian",
+        "mekan": "Virtual (Online)",
+        "gun": "Monday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15264",
+        "kod": "ING 100",
+        "isim": "EAP Through Global Goals",
+        "hoca": "Çağrı Lord",
+        "mekan": "Virtual (Online)",
+        "gun": "Tuesday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15265",
+        "kod": "ING 100",
+        "isim": "EAP Through Global Goals",
+        "hoca": "Çağla Tokyay",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15266",
+        "kod": "ING 100",
+        "isim": "EAP Through Global Goals",
+        "hoca": "Sonia Jahangirian",
+        "mekan": "Virtual (Online)",
+        "gun": "Friday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "10658",
         "kod": "ING 103CO",
         "isim": "Profess.Communic.for Engineers",
@@ -18950,6 +20094,28 @@
         "gun": "Tuesday",
         "bas": 13.5,
         "bit": 16.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15267",
+        "kod": "ING 112A",
+        "isim": "Basics of Academic Writing",
+        "hoca": "Çağla Tokyay",
+        "mekan": "Virtual (Online)",
+        "gun": "Monday",
+        "bas": 11.5,
+        "bit": 14.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15268",
+        "kod": "ING 112A",
+        "isim": "Basics of Academic Writing",
+        "hoca": "Çağrı Lord",
+        "mekan": "Virtual (Online)",
+        "gun": "Thursday",
+        "bas": 12.5,
+        "bit": 15.483333333333333,
         "sinif": "-"
     },
     {
@@ -19852,6 +21018,50 @@
         "gun": "Tuesday",
         "bas": 13.5,
         "bit": 16.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15269",
+        "kod": "ING 201A",
+        "isim": "Essentials of Res.Paper Writ.",
+        "hoca": "Çağrı Lord",
+        "mekan": "Virtual (Online)",
+        "gun": "Monday",
+        "bas": 10.5,
+        "bit": 13.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15272",
+        "kod": "ING 201A",
+        "isim": "Essentials of Res.Paper Writ.",
+        "hoca": "Çağla Tokyay",
+        "mekan": "Virtual (Online)",
+        "gun": "Tuesday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15273",
+        "kod": "ING 201A",
+        "isim": "Essentials of Res.Paper Writ.",
+        "hoca": "Çağrı Lord",
+        "mekan": "Virtual (Online)",
+        "gun": "Wednesday",
+        "bas": 12.5,
+        "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15274",
+        "kod": "ING 201A",
+        "isim": "Essentials of Res.Paper Writ.",
+        "hoca": "Çağrı Lord",
+        "mekan": "Virtual (Online)",
+        "gun": "Friday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
         "sinif": "-"
     },
     {
@@ -20983,8 +22193,8 @@
         "hoca": "Nilay Çelik Muhtaroğlu",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
-        "bas": 8.5,
-        "bit": 10.483333333333333,
+        "bas": 10.5,
+        "bit": 12.483333333333333,
         "sinif": "-"
     },
     {
@@ -21005,8 +22215,8 @@
         "hoca": "Pınar Teymür",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
-        "bas": 8.5,
-        "bit": 10.483333333333333,
+        "bas": 10.5,
+        "bit": 12.483333333333333,
         "sinif": "-"
     },
     {
@@ -21148,8 +22358,8 @@
         "hoca": "Tuba Büyükkayıkcı",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
-        "bas": 10.5,
-        "bit": 12.483333333333333,
+        "bas": 8.5,
+        "bit": 10.483333333333333,
         "sinif": "-"
     },
     {
@@ -21527,14 +22737,25 @@
         "sinif": "-"
     },
     {
+        "crn": "15377",
+        "kod": "INS 403E",
+        "isim": "Earthworks",
+        "hoca": "Sabahat Topuz Kiremitçi",
+        "mekan": "Ek Sınav",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "14609",
         "kod": "INS 4047E",
         "isim": "Structural Analysis and Design",
         "hoca": "Cem Demir",
         "mekan": "Physical (Face to face)",
         "gun": "Thursday",
-        "bas": 13.5,
-        "bit": 16.483333333333334,
+        "bas": 9.5,
+        "bit": 12.483333333333333,
         "sinif": "-"
     },
     {
@@ -21912,6 +23133,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15413",
+        "kod": "ISE 304",
+        "isim": "SW Engineering",
+        "hoca": "-",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 12.5,
+        "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "14630",
         "kod": "ISE 308",
         "isim": "Artifical Intell. & Expert Sys",
@@ -21929,8 +23161,8 @@
         "hoca": "Ali Çakmak",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
-        "bas": 9.0,
-        "bit": 11.983333333333333,
+        "bas": 13.5,
+        "bit": 15.483333333333333,
         "sinif": "-"
     },
     {
@@ -21940,8 +23172,8 @@
         "hoca": "Ali Çakmak",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
-        "bas": 13.5,
-        "bit": 15.483333333333333,
+        "bas": 8.5,
+        "bit": 11.483333333333333,
         "sinif": "-"
     },
     {
@@ -21965,6 +23197,39 @@
         "bas": null,
         "bit": null,
         "sinif": "Credit/Class Resc."
+    },
+    {
+        "crn": "15168",
+        "kod": "ISH 202E",
+        "isim": "Introduction to Heat Transfer",
+        "hoca": "Merve Yüce",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15171",
+        "kod": "ISH 301E",
+        "isim": "Fundamentals of Env.Sci & Eng.",
+        "hoca": "Serdar Doğruel ,Elif Pehlivanoğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15170",
+        "kod": "ISH 303E",
+        "isim": "Food Processing Techniques",
+        "hoca": "Gülay Özkan ,Dilara Devecioğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
     },
     {
         "crn": "CRN",
@@ -22847,6 +24112,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15166",
+        "kod": "ITB 151E",
+        "isim": "Human Resources and Management",
+        "hoca": "Leyla Tavacıoğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 8.5,
+        "bit": 11.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "10382",
         "kod": "ITB 202",
         "isim": "Dünya Tarihi",
@@ -23040,8 +24316,8 @@
         "hoca": "-",
         "mekan": "Physical (Face to face)",
         "gun": "Thursday",
-        "bas": 14.5,
-        "bit": 17.483333333333334,
+        "bas": 11.5,
+        "bit": 14.483333333333333,
         "sinif": "-"
     },
     {
@@ -23240,6 +24516,17 @@
         "gun": "Thursday",
         "bas": 14.5,
         "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15376",
+        "kod": "ITB 222E",
+        "isim": "City and Society",
+        "hoca": "-",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 11.5,
+        "bit": 14.483333333333333,
         "sinif": "-"
     },
     {
@@ -23917,7 +25204,7 @@
         "crn": "11433",
         "kod": "JEO 393",
         "isim": "Maden Hukuku",
-        "hoca": "-",
+        "hoca": "Süleyman Cem Boz",
         "mekan": "Physical (Face to face)",
         "gun": "Tuesday",
         "bas": 15.5,
@@ -24060,7 +25347,7 @@
         "crn": "11436",
         "kod": "JEO 481",
         "isim": "Uygulamalı Mineraloji",
-        "hoca": "Bala Ekinci Şans",
+        "hoca": "Bala Ekinci Şans ,Şenel Özdamar",
         "mekan": "Physical (Face to face)",
         "gun": "Wednesday",
         "bas": 8.5,
@@ -24640,6 +25927,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15179",
+        "kod": "KIM 101E",
+        "isim": "General Chemistry I",
+        "hoca": "Emrah Şık",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 15.5,
+        "bit": 18.483333333333334,
+        "sinif": "-"
+    },
+    {
         "crn": "10278",
         "kod": "KIM 101EL",
         "isim": "General Chemistry I Lab",
@@ -25113,6 +26411,28 @@
         "sinif": "-"
     },
     {
+        "crn": "15177",
+        "kod": "KIM 101EL",
+        "isim": "General Chemistry I Lab",
+        "hoca": "Yasin Arslanoğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 8.5,
+        "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15178",
+        "kod": "KIM 101EL",
+        "isim": "General Chemistry I Lab",
+        "hoca": "Yasin Arslanoğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 10.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "10763",
         "kod": "KIM 104",
         "isim": "Organik Kimya",
@@ -25498,6 +26818,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15407",
+        "kod": "KIM 212L",
+        "isim": "Enstrumental Analitik Yön.Lab.",
+        "hoca": "Aslı Baysal",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "10845",
         "kod": "KIM 219E",
         "isim": "Comp.Applications in Chemistry",
@@ -25506,6 +26837,17 @@
         "gun": "Wednesday",
         "bas": 8.5,
         "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15403",
+        "kod": "KIM 222E",
+        "isim": "Instrumental Analysis Methods Laboratory",
+        "hoca": "Aslı Baysal",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -25523,11 +26865,11 @@
         "crn": "10847",
         "kod": "KIM 223",
         "isim": "Anorganik Kimya I",
-        "hoca": "Zehra Bayır",
+        "hoca": "-",
         "mekan": "Physical (Face to face)",
-        "gun": "Thursday",
-        "bas": 8.5,
-        "bit": 11.483333333333333,
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -25740,6 +27082,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15406",
+        "kod": "KIM 319E",
+        "isim": "Cosmetic Chemistry",
+        "hoca": "Ayşe Özdemir",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "10869",
         "kod": "KIM 323E",
         "isim": "Natural Products Chemistry",
@@ -25776,7 +27129,7 @@
         "crn": "10874",
         "kod": "KIM 422",
         "isim": "Endüstriyel Kimya",
-        "hoca": "Bünyamin Karagöz",
+        "hoca": "Erdem Yavuz",
         "mekan": "Physical (Face to face)",
         "gun": "Wednesday",
         "bas": 8.5,
@@ -25806,6 +27159,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15401",
+        "kod": "KIM 431",
+        "isim": "Organik Reaksiyonlar",
+        "hoca": "Ufuk Saim Günay",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "10877",
         "kod": "KIM 435",
         "isim": "Çevre Kimyası I",
@@ -25825,6 +27189,17 @@
         "gun": "Friday",
         "bas": 8.5,
         "bit": 11.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15405",
+        "kod": "KIM 452",
+        "isim": "Koordinasyon Kimyası",
+        "hoca": "Hacer Yasemin Yenilmez",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -25858,6 +27233,28 @@
         "gun": "Tuesday",
         "bas": 8.5,
         "bit": 11.483333333333333,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "15409",
+        "kod": "KIM 481",
+        "isim": "Endüstriyel Polimerler",
+        "hoca": "Demet Çolak",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "15408",
+        "kod": "KIM 482",
+        "isim": "Organik Reaksiyonlar",
+        "hoca": "Ufuk Saim Günay",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "Detail"
     },
     {
@@ -26370,7 +27767,7 @@
         "crn": "10957",
         "kod": "KMM 4901",
         "isim": "Kimya Mühendisliği Tasarımı I",
-        "hoca": "Devrim Barış Kaymak",
+        "hoca": "Devrim Barış Kaymak ,Sinan Kutluay ,Hüseyin Enis Karahan",
         "mekan": "Physical (Face to face)",
         "gun": "Wednesday",
         "bas": 12.5,
@@ -26381,7 +27778,7 @@
         "crn": "10957",
         "kod": "KMM 4901",
         "isim": "Kimya Mühendisliği Tasarımı I",
-        "hoca": "Devrim Barış Kaymak",
+        "hoca": "Devrim Barış Kaymak ,Sinan Kutluay ,Hüseyin Enis Karahan",
         "mekan": "Physical (Face to face)",
         "gun": "Thursday",
         "bas": 10.5,
@@ -26444,6 +27841,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15329",
+        "kod": "KMP 114",
+        "isim": "Klasik Armoni II",
+        "hoca": "Mehmet Özkan",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11591",
         "kod": "KMP 115",
         "isim": "Müzik Formları I",
@@ -26485,6 +27893,17 @@
         "gun": "Friday",
         "bas": 8.5,
         "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15339",
+        "kod": "KMP 198",
+        "isim": "Konturpuan-Füg II",
+        "hoca": "Ayhan Gunca",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -26532,6 +27951,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15332",
+        "kod": "KMP 204",
+        "isim": "Türk Müziği Literatürü II",
+        "hoca": "Şirin Karadeniz",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11594",
         "kod": "KMP 205",
         "isim": "Kontrpuan- Füg I",
@@ -26554,6 +27984,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15347",
+        "kod": "KMP 294",
+        "isim": "Armoni II",
+        "hoca": "Recep Gül",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11580",
         "kod": "KMP 301",
         "isim": "Kompozisyon V",
@@ -26573,6 +28014,17 @@
         "gun": "Thursday",
         "bas": 8.5,
         "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15330",
+        "kod": "KMP 302",
+        "isim": "Kompozisyon VI",
+        "hoca": "Oğuzhan Balcı",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -26609,6 +28061,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15333",
+        "kod": "KMP 312",
+        "isim": "Türk Makam Müzğnde Kompzsyn",
+        "hoca": "Neşe Yeşim Altınel Çoban",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "15137",
         "kod": "KMP 321",
         "isim": "Batı Müziği Literatürü I",
@@ -26639,6 +28102,17 @@
         "gun": "Tuesday",
         "bas": 9.5,
         "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15353",
+        "kod": "KMP 362",
+        "isim": "Türk MzğndeFrmBlg.ve Çzmlme II",
+        "hoca": "Eray Cömert",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -26683,6 +28157,17 @@
         "gun": "Thursday",
         "bas": 13.5,
         "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15331",
+        "kod": "KMP 402",
+        "isim": "Kompozisyon VIII",
+        "hoca": "Oğuzhan Balcı",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -26733,11 +28218,11 @@
         "crn": "15138",
         "kod": "KMP 421",
         "isim": "Batı Müziği Literatürü III",
-        "hoca": "Mehmet Özkan",
+        "hoca": "Gizem Alever Sancaktar",
         "mekan": "Physical (Face to face)",
-        "gun": "Wednesday",
-        "bas": 10.5,
-        "bit": 12.483333333333333,
+        "gun": "Friday",
+        "bas": 16.0,
+        "bit": 17.983333333333334,
         "sinif": "-"
     },
     {
@@ -26856,9 +28341,9 @@
         "isim": "Programming Techniq.in Control",
         "hoca": "-",
         "mekan": "Virtual (Online)",
-        "gun": "Friday",
-        "bas": 10.5,
-        "bit": 12.483333333333333,
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -27008,22 +28493,11 @@
         "crn": "12712",
         "kod": "KON 319",
         "isim": "Kontrol Sistemlerinin Analizi",
-        "hoca": "Kemal Uçak",
+        "hoca": "-",
         "mekan": "Physical (Face to face)",
-        "gun": "Monday",
-        "bas": 8.5,
-        "bit": 11.483333333333333,
-        "sinif": "-"
-    },
-    {
-        "crn": "12712",
-        "kod": "KON 319",
-        "isim": "Kontrol Sistemlerinin Analizi",
-        "hoca": "Kemal Uçak",
-        "mekan": "Physical (Face to face)",
-        "gun": "Friday",
-        "bas": 8.5,
-        "bit": 10.483333333333333,
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -27066,8 +28540,8 @@
         "hoca": "Osman Kaan Erol",
         "mekan": "Physical (Face to face)",
         "gun": "Thursday",
-        "bas": 13.5,
-        "bit": 16.483333333333334,
+        "bas": 8.5,
+        "bit": 11.483333333333333,
         "sinif": "-"
     },
     {
@@ -27192,14 +28666,25 @@
         "sinif": "Detail"
     },
     {
-        "crn": "13112",
-        "kod": "KON 425E",
-        "isim": "Process Control",
+        "crn": "15411",
+        "kod": "KON 425",
+        "isim": "Süreç Kontrolü",
         "hoca": "İlhan Kocaarslan",
         "mekan": "Physical (Face to face)",
         "gun": "Wednesday",
         "bas": 8.5,
         "bit": 11.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "13112",
+        "kod": "KON 425E",
+        "isim": "Process Control",
+        "hoca": "-",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -27379,17 +28864,6 @@
         "sinif": "-"
     },
     {
-        "crn": "12885",
-        "kod": "LAT 161",
-        "isim": "English Composition",
-        "hoca": "-",
-        "mekan": "Physical (Face to face)",
-        "gun": "-",
-        "bas": null,
-        "bit": null,
-        "sinif": "-"
-    },
-    {
         "crn": "12961",
         "kod": "LAT 161",
         "isim": "English Composition",
@@ -27503,7 +28977,7 @@
         "crn": "11469",
         "kod": "MAD 254E",
         "isim": "Strngth of Mat.for Mining Eng.",
-        "hoca": "-",
+        "hoca": "Bahar Ayhan",
         "mekan": "Physical (Face to face)",
         "gun": "Wednesday",
         "bas": 13.5,
@@ -29023,9 +30497,9 @@
         "isim": "Mak. Müh. Yenilikçi Tas. Yönt.",
         "hoca": "Vedat Temiz ,İbrahim Mehmet Palabıyık ,Zeynep Parlar",
         "mekan": "Physical (Face to face)",
-        "gun": "-",
-        "bas": null,
-        "bit": null,
+        "gun": "Thursday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
         "sinif": "-"
     },
     {
@@ -29133,7 +30607,7 @@
         "isim": "Mekanik Sistemlerin Matematik Modellemesi",
         "hoca": "İsmail Yalçın Uralcan ,Akif Yavuz",
         "mekan": "Physical (Face to face)",
-        "gun": "Tuesday",
+        "gun": "Wednesday",
         "bas": 9.5,
         "bit": 12.483333333333333,
         "sinif": "-"
@@ -29257,6 +30731,28 @@
         "gun": "Wednesday",
         "bas": 8.5,
         "bit": 11.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15275",
+        "kod": "MAL 201E",
+        "isim": "Materials Science",
+        "hoca": "Hakan Nuri Atahan",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 13.5,
+        "bit": 16.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15276",
+        "kod": "MAL 201E",
+        "isim": "Materials Science",
+        "hoca": "Hasan Nuri Türkmenoğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
         "sinif": "-"
     },
     {
@@ -29901,7 +31397,7 @@
         "crn": "10227",
         "kod": "MAT 103E",
         "isim": "Mathematics I",
-        "hoca": "-",
+        "hoca": "Seher Melike Aydoğan",
         "mekan": "Physical (Face to face)",
         "gun": "Tuesday",
         "bas": 14.5,
@@ -29912,7 +31408,7 @@
         "crn": "10227",
         "kod": "MAT 103E",
         "isim": "Mathematics I",
-        "hoca": "-",
+        "hoca": "Seher Melike Aydoğan",
         "mekan": "Physical (Face to face)",
         "gun": "Thursday",
         "bas": 13.5,
@@ -30005,6 +31501,28 @@
         "gun": "Thursday",
         "bas": 13.5,
         "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15176",
+        "kod": "MAT 103E",
+        "isim": "Mathematics I",
+        "hoca": "Sabire Cömert",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 8.5,
+        "bit": 11.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15176",
+        "kod": "MAT 103E",
+        "isim": "Mathematics I",
+        "hoca": "Sabire Cömert",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 8.5,
+        "bit": 10.483333333333333,
         "sinif": "-"
     },
     {
@@ -30262,28 +31780,6 @@
     },
     {
         "crn": "10246",
-        "kod": "MAT 104E",
-        "isim": "Mathematics II",
-        "hoca": "-",
-        "mekan": "Physical (Face to face)",
-        "gun": "Friday",
-        "bas": 14.5,
-        "bit": 16.483333333333334,
-        "sinif": "-"
-    },
-    {
-        "crn": "15098",
-        "kod": "MAT 104E",
-        "isim": "Mathematics II",
-        "hoca": "-",
-        "mekan": "Physical (Face to face)",
-        "gun": "Thursday",
-        "bas": 8.5,
-        "bit": 11.483333333333333,
-        "sinif": "-"
-    },
-    {
-        "crn": "15098",
         "kod": "MAT 104E",
         "isim": "Mathematics II",
         "hoca": "-",
@@ -30495,22 +31991,11 @@
         "crn": "12272",
         "kod": "MAT 202",
         "isim": "Sayısal Yöntemler",
-        "hoca": "İsmail Yalçın",
+        "hoca": "Cihad Delen",
         "mekan": "Physical (Face to face)",
-        "gun": "Tuesday",
-        "bas": 12.5,
-        "bit": 14.483333333333333,
-        "sinif": "-"
-    },
-    {
-        "crn": "12272",
-        "kod": "MAT 202",
-        "isim": "Sayısal Yöntemler",
-        "hoca": "İsmail Yalçın",
-        "mekan": "Physical (Face to face)",
-        "gun": "Thursday",
-        "bas": 9.5,
-        "bit": 10.483333333333333,
+        "gun": "Friday",
+        "bas": 14.0,
+        "bit": 16.983333333333334,
         "sinif": "-"
     },
     {
@@ -30533,6 +32018,17 @@
         "gun": "Wednesday",
         "bas": 12.5,
         "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15300",
+        "kod": "MAT 202E",
+        "isim": "Numerical Methods",
+        "hoca": "Özcan Kalenderli",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 9.0,
+        "bit": 11.983333333333333,
         "sinif": "-"
     },
     {
@@ -30674,6 +32170,28 @@
         "hoca": "Hande Sezgin",
         "mekan": "Physical (Face to face)",
         "gun": "Thursday",
+        "bas": 8.5,
+        "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15195",
+        "kod": "MAT 210E",
+        "isim": "Engineering Mathematics",
+        "hoca": "Sabire Cömert",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 11.5,
+        "bit": 13.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15195",
+        "kod": "MAT 210E",
+        "isim": "Engineering Mathematics",
+        "hoca": "Sabire Cömert",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
         "bas": 8.5,
         "bit": 10.483333333333333,
         "sinif": "-"
@@ -30849,9 +32367,9 @@
         "isim": "Matematik III",
         "hoca": "-",
         "mekan": "Physical (Face to face)",
-        "gun": "Thursday",
-        "bas": 8.5,
-        "bit": 11.483333333333333,
+        "gun": "Tuesday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
         "sinif": "-"
     },
     {
@@ -30995,17 +32513,6 @@
         "gun": "Thursday",
         "bas": 9.5,
         "bit": 12.483333333333333,
-        "sinif": "-"
-    },
-    {
-        "crn": "13792",
-        "kod": "MAT 386E",
-        "isim": "Computational Data Science",
-        "hoca": "Burcu Tunga",
-        "mekan": "Virtual (Online)",
-        "gun": "Friday",
-        "bas": 14.0,
-        "bit": 17.983333333333334,
         "sinif": "-"
     },
     {
@@ -31163,6 +32670,17 @@
         "sinif": "Credit/Class Resc."
     },
     {
+        "crn": "15309",
+        "kod": "MEK 205",
+        "isim": "Mühendislik Mekaniği",
+        "hoca": "Erol Demirkan",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 13.5,
+        "bit": 16.483333333333334,
+        "sinif": "-"
+    },
+    {
         "crn": "12595",
         "kod": "MEK 205E",
         "isim": "Engineering Mechanics",
@@ -31201,9 +32719,20 @@
         "isim": "Engineering Mechanics",
         "hoca": "Ali Kılıç ,Şule Selçuk",
         "mekan": "Physical (Face to face)",
-        "gun": "Friday",
-        "bas": 14.5,
-        "bit": 17.483333333333334,
+        "gun": "Monday",
+        "bas": 13.5,
+        "bit": 16.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15199",
+        "kod": "MEK 205E",
+        "isim": "Engineering Mechanics",
+        "hoca": "Banu Tansel Büyükçelebi",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 17.5,
+        "bit": 20.483333333333334,
         "sinif": "-"
     },
     {
@@ -31216,6 +32745,50 @@
         "bas": null,
         "bit": null,
         "sinif": "Credit/Class Resc."
+    },
+    {
+        "crn": "15209",
+        "kod": "MEN 211",
+        "isim": "Workshop Training-I",
+        "hoca": "Cumali Seçkin Mengeçin",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15231",
+        "kod": "MEN 302",
+        "isim": "Onboard Training",
+        "hoca": "Cumali Seçkin Mengeçin",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15229",
+        "kod": "MEN 331",
+        "isim": "Workshop Training-II",
+        "hoca": "Cumali Seçkin Mengeçin",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "15249",
+        "kod": "MEN 402",
+        "isim": "Graduation Design Project",
+        "hoca": "Cumali Seçkin Mengeçin",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "Detail"
     },
     {
         "crn": "CRN",
@@ -31477,8 +33050,8 @@
         "hoca": "Muhammet Kürşat Kazmanlı",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
-        "bas": 10.5,
-        "bit": 12.483333333333333,
+        "bas": 11.5,
+        "bit": 13.483333333333333,
         "sinif": "-"
     },
     {
@@ -31488,8 +33061,8 @@
         "hoca": "Cem Örnek",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
-        "bas": 10.5,
-        "bit": 12.483333333333333,
+        "bas": 11.5,
+        "bit": 13.483333333333333,
         "sinif": "-"
     },
     {
@@ -31501,6 +33074,17 @@
         "gun": "Friday",
         "bas": 8.5,
         "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15319",
+        "kod": "MET 445E",
+        "isim": "Introduction to Density Functional Theory (DFT) and Application",
+        "hoca": "Cem Örnek",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 9.0,
+        "bit": 11.983333333333333,
         "sinif": "-"
     },
     {
@@ -32406,9 +33990,20 @@
         "sinif": "-"
     },
     {
-        "crn": "13981",
-        "kod": "MIM 213",
-        "isim": "Yapısal Analiz ve Tasarım II",
+        "crn": "13980",
+        "kod": "MIM 213E",
+        "isim": "Structural Analysis& Design II",
+        "hoca": "Haluk Sesigür ,Cenk Üstündağ",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 8.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15180",
+        "kod": "MIM 231",
+        "isim": "Yapı Malzemesi",
         "hoca": "Seden Acun Özgünler ,Seda Erdem",
         "mekan": "Physical (Face to face)",
         "gun": "Tuesday",
@@ -32417,24 +34012,13 @@
         "sinif": "-"
     },
     {
-        "crn": "13981",
-        "kod": "MIM 213",
-        "isim": "Yapısal Analiz ve Tasarım II",
+        "crn": "15180",
+        "kod": "MIM 231",
+        "isim": "Yapı Malzemesi",
         "hoca": "Seden Acun Özgünler ,Seda Erdem",
         "mekan": "Physical (Face to face)",
         "gun": "Thursday",
         "bas": 10.5,
-        "bit": 12.483333333333333,
-        "sinif": "-"
-    },
-    {
-        "crn": "13980",
-        "kod": "MIM 213E",
-        "isim": "Structural Analysis& Design II",
-        "hoca": "Haluk Sesigür ,Cenk Üstündağ",
-        "mekan": "Physical (Face to face)",
-        "gun": "Wednesday",
-        "bas": 8.5,
         "bit": 12.483333333333333,
         "sinif": "-"
     },
@@ -33418,6 +35002,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15318",
+        "kod": "MIM 4011",
+        "isim": "Fotoğraf",
+        "hoca": "Aras Neftçi",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 13.5,
+        "bit": 16.483333333333334,
+        "sinif": "-"
+    },
+    {
         "crn": "14169",
         "kod": "MIM 4012",
         "isim": "Özürlüler ve Yaş.İçin Çev.Tas",
@@ -33470,6 +35065,17 @@
         "gun": "Friday",
         "bas": 14.0,
         "bit": 16.983333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15320",
+        "kod": "MIM 4031E",
+        "isim": "Architect Sinan",
+        "hoca": "-",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 13.5,
+        "bit": 15.483333333333333,
         "sinif": "-"
     },
     {
@@ -34216,8 +35822,8 @@
         "hoca": "Tarık Serhat Bozkurt",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
-        "bas": 14.0,
-        "bit": 17.983333333333334,
+        "bas": 8.5,
+        "bit": 12.483333333333333,
         "sinif": "-"
     },
     {
@@ -34351,6 +35957,204 @@
         "bas": null,
         "bit": null,
         "sinif": "Credit/Class Resc."
+    },
+    {
+        "crn": "15147",
+        "kod": "MMD 102E",
+        "isim": "Ethics for Maritime Business",
+        "hoca": "Burak Zincir",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 8.5,
+        "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15148",
+        "kod": "MMD 203E",
+        "isim": "Research Methods",
+        "hoca": "Pelin Bolat",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 15.5,
+        "bit": 18.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15149",
+        "kod": "MMD 207E",
+        "isim": "Marine Tourism",
+        "hoca": "Muhsin Kadıoğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 13.5,
+        "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15151",
+        "kod": "MMD 209E",
+        "isim": "Transportation Planning&Mng.",
+        "hoca": "Pelin Bolat",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 15.5,
+        "bit": 18.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15152",
+        "kod": "MMD 213E",
+        "isim": "Maritime Policy",
+        "hoca": "Muhsin Kadıoğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 8.5,
+        "bit": 11.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15159",
+        "kod": "MMD 303E",
+        "isim": "Practical Training",
+        "hoca": "İbrahim Tuğrul Ardıç",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15155",
+        "kod": "MMD 311E",
+        "isim": "Maritime Organiz.&Conv.",
+        "hoca": "Fırat Bolat",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 15.5,
+        "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15155",
+        "kod": "MMD 311E",
+        "isim": "Maritime Organiz.&Conv.",
+        "hoca": "Fırat Bolat",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 20.5,
+        "bit": 21.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15156",
+        "kod": "MMD 319E",
+        "isim": "Yachting and Marina Management",
+        "hoca": "Banu Tansel Büyükçelebi",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 17.5,
+        "bit": 20.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15157",
+        "kod": "MMD 321E",
+        "isim": "Quality Management in Maritime",
+        "hoca": "İsmail Kandemir",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 10.5,
+        "bit": 13.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15158",
+        "kod": "MMD 328E",
+        "isim": "Hazardous Material Transport.",
+        "hoca": "Elif Bal Beşikçi",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 10.5,
+        "bit": 13.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15163",
+        "kod": "MMD 401E",
+        "isim": "Shipp.Lines&Freight Forwarding",
+        "hoca": "Murat Karaman",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 10.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15162",
+        "kod": "MMD 403E",
+        "isim": "Custom Operations",
+        "hoca": "Murat Karaman",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 12.5,
+        "bit": 14.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15167",
+        "kod": "MMD 408E",
+        "isim": "Graduation Project",
+        "hoca": "Selim Aksoy",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "15160",
+        "kod": "MMD 411E",
+        "isim": "Maritime Business Oper. Manag.",
+        "hoca": "Ahmet Lutfi Tunçel",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 12.5,
+        "bit": 14.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15161",
+        "kod": "MMD 413E",
+        "isim": "Purchasing&Inventory Manag.",
+        "hoca": "Emir Ejder",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 8.5,
+        "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15164",
+        "kod": "MMD 421E",
+        "isim": "Port Security Management",
+        "hoca": "Pelin Bolat",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 12.5,
+        "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15165",
+        "kod": "MMD 424E",
+        "isim": "Shipping Law",
+        "hoca": "Arda Özkan",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
+        "sinif": "-"
     },
     {
         "crn": "CRN",
@@ -35071,7 +36875,7 @@
         "crn": "14853",
         "kod": "MTH 106",
         "isim": "Calculus II",
-        "hoca": "Füsun Zengin",
+        "hoca": "Sezgin Altay Demirbağ",
         "mekan": "Physical (Face to face)",
         "gun": "Tuesday",
         "bas": 8.5,
@@ -35082,7 +36886,7 @@
         "crn": "14854",
         "kod": "MTH 107",
         "isim": "Calculus I",
-        "hoca": "Burak Yıldıran Stodolsky",
+        "hoca": "Füsun Zengin",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 14.5,
@@ -35093,7 +36897,7 @@
         "crn": "14854",
         "kod": "MTH 107",
         "isim": "Calculus I",
-        "hoca": "Burak Yıldıran Stodolsky",
+        "hoca": "Füsun Zengin",
         "mekan": "Physical (Face to face)",
         "gun": "Tuesday",
         "bas": 8.5,
@@ -35115,7 +36919,7 @@
         "crn": "14855",
         "kod": "MTH 123",
         "isim": "Calculus",
-        "hoca": "Sezgin Altay Demirbağ",
+        "hoca": "Seher Melike Aydoğan",
         "mekan": "Physical (Face to face)",
         "gun": "Tuesday",
         "bas": 8.5,
@@ -35156,6 +36960,39 @@
         "sinif": "-"
     },
     {
+        "crn": "15410",
+        "kod": "MTH 405",
+        "isim": "Uçuş Kontrol Sistemleri",
+        "hoca": "İlker Üstoğlu",
+        "mekan": "Virtual (Online)",
+        "gun": "Wednesday",
+        "bas": 8.5,
+        "bit": 11.483333333333333,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "15324",
+        "kod": "MTH 407",
+        "isim": "Otomatik Hedef İzleme Temelleri",
+        "hoca": "Ahmet Kırış",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 9.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15325",
+        "kod": "MTH 416",
+        "isim": "Görsel Veri Analizine Giriş",
+        "hoca": "Burcu Tunga",
+        "mekan": "Virtual (Online)",
+        "gun": "Friday",
+        "bas": 14.0,
+        "bit": 16.983333333333334,
+        "sinif": "-"
+    },
+    {
         "crn": "CRN",
         "kod": "Course Code",
         "isim": "Course Title",
@@ -35176,6 +37013,50 @@
         "bas": null,
         "bit": null,
         "sinif": "Credit/Class Resc."
+    },
+    {
+        "crn": "15210",
+        "kod": "MTM 211",
+        "isim": "Onboard Training-I",
+        "hoca": "Selim Aksoy",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15232",
+        "kod": "MTM 302",
+        "isim": "Onboard Training-III",
+        "hoca": "Selim Aksoy",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15230",
+        "kod": "MTM 341",
+        "isim": "Onboard Training-II",
+        "hoca": "Selim Aksoy",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "15250",
+        "kod": "MTM 402",
+        "isim": "Graduation Design Project",
+        "hoca": "Selim Aksoy",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "Detail"
     },
     {
         "crn": "CRN",
@@ -35423,7 +37304,7 @@
         "crn": "11769",
         "kod": "MTO 357E",
         "isim": "Physics of Upper Atmosphere",
-        "hoca": "Zerefşan Kaymaz",
+        "hoca": "Zerefşan Kaymaz ,Emine Ceren Eyigüler",
         "mekan": "Physical (Face to face)",
         "gun": "Thursday",
         "bas": 14.5,
@@ -35893,6 +37774,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15354",
+        "kod": "MTR 102",
+        "isim": "Makam Teorisi II",
+        "hoca": "Elif Ahıs Yunusoğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11361",
         "kod": "MTR 103",
         "isim": "Müzik Teorisi I",
@@ -35959,6 +37851,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15356",
+        "kod": "MTR 104",
+        "isim": "Müzik Teorisi II",
+        "hoca": "Ayşecan Olgun",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11382",
         "kod": "MTR 105",
         "isim": "Ritim Uygulama I",
@@ -35989,6 +37892,17 @@
         "gun": "Friday",
         "bas": 8.5,
         "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15385",
+        "kod": "MTR 122",
+        "isim": "Makam Teorisi II",
+        "hoca": "Ali İhsan Alemli",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -36157,6 +38071,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15328",
+        "kod": "MTR 202",
+        "isim": "Makam Teorisi IV",
+        "hoca": "Ali İhsan Alemli",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "14928",
         "kod": "MTR 203",
         "isim": "Müzik Teorisi III",
@@ -36220,6 +38145,17 @@
         "gun": "Thursday",
         "bas": 13.5,
         "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15357",
+        "kod": "MTR 204",
+        "isim": "Müzik Teorisi IV",
+        "hoca": "Ufuk Biçak",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -36250,9 +38186,9 @@
         "isim": "Makam Teorisi III",
         "hoca": "Ahmet Serhat Turunç",
         "mekan": "Physical (Face to face)",
-        "gun": "Monday",
-        "bas": 8.5,
-        "bit": 10.483333333333333,
+        "gun": "Tuesday",
+        "bas": 15.5,
+        "bit": 17.483333333333334,
         "sinif": "-"
     },
     {
@@ -36261,9 +38197,20 @@
         "isim": "Makam Teorisi III",
         "hoca": "Ahmet Serhat Turunç",
         "mekan": "Physical (Face to face)",
-        "gun": "Tuesday",
-        "bas": 15.5,
-        "bit": 17.483333333333334,
+        "gun": "Friday",
+        "bas": 14.0,
+        "bit": 15.983333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15386",
+        "kod": "MTR 222",
+        "isim": "Makam Teorisi IV",
+        "hoca": "Ahmet Serhat Turunç",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -36286,6 +38233,17 @@
         "gun": "Friday",
         "bas": 10.5,
         "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15387",
+        "kod": "MTR 224",
+        "isim": "Müzik Teorisi IV",
+        "hoca": "Orkun Zafer Özgelen",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -36374,6 +38332,17 @@
         "gun": "Thursday",
         "bas": 10.5,
         "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15340",
+        "kod": "MTR 302",
+        "isim": "İleri Makam Teorisi II",
+        "hoca": "Nurullah Kanık",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -36443,6 +38412,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15396",
+        "kod": "MTR 318",
+        "isim": "Müzikte Metin Çözümlemeleri II",
+        "hoca": "Celal Volkan Kaya",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11381",
         "kod": "MTR 321",
         "isim": "Müzikte Metin Çözümlemeleri I",
@@ -36476,6 +38456,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15341",
+        "kod": "MTR 402",
+        "isim": "İleri Makam Teorisi IV",
+        "hoca": "Nurullah Kanık",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11393",
         "kod": "MTR 403",
         "isim": "İleri Müzik Teorisi III",
@@ -36498,6 +38489,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15342",
+        "kod": "MTR 404",
+        "isim": "İleri Müzik Teorisi IV",
+        "hoca": "Ufuk Biçak",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11395",
         "kod": "MTR 405",
         "isim": "Dikte ve Deşifre I",
@@ -36506,6 +38508,17 @@
         "gun": "Tuesday",
         "bas": 13.5,
         "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15343",
+        "kod": "MTR 406",
+        "isim": "Dikte ve Deşifre II",
+        "hoca": "Metin Eke",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -36520,6 +38533,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15344",
+        "kod": "MTR 408",
+        "isim": "Eser Çözümleme II",
+        "hoca": "Neşe Yeşim Altınel Çoban",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11355",
         "kod": "MTR 431",
         "isim": "Dikte Deşifre I",
@@ -36528,6 +38552,17 @@
         "gun": "Monday",
         "bas": 8.5,
         "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15388",
+        "kod": "MTR 432",
+        "isim": "Dikte Deşifre II",
+        "hoca": "Cem Ekmen",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -36625,19 +38660,8 @@
         "hoca": "Nurettin Cenk Turgay",
         "mekan": "Physical (Face to face)",
         "gun": "Wednesday",
-        "bas": 11.5,
-        "bit": 15.483333333333333,
-        "sinif": "-"
-    },
-    {
-        "crn": "13807",
-        "kod": "MTT 201E",
-        "isim": "Graph Theory",
-        "hoca": "Burak Yıldıran Stodolsky",
-        "mekan": "Physical (Face to face)",
-        "gun": "Monday",
-        "bas": 8.5,
-        "bit": 11.483333333333333,
+        "bas": 17.5,
+        "bit": 21.483333333333334,
         "sinif": "-"
     },
     {
@@ -36646,20 +38670,20 @@
         "isim": "Number Theory",
         "hoca": "Ergün Yaraneri",
         "mekan": "Physical (Face to face)",
-        "gun": "Tuesday",
-        "bas": 14.5,
-        "bit": 17.483333333333334,
+        "gun": "Monday",
+        "bas": 17.5,
+        "bit": 20.483333333333334,
         "sinif": "-"
     },
     {
         "crn": "13815",
         "kod": "MTT 403",
         "isim": "Fonksiyonel Analiz",
-        "hoca": "Seher Melike Aydoğan",
+        "hoca": "Fuat Ergezen",
         "mekan": "Physical (Face to face)",
-        "gun": "Thursday",
-        "bas": 8.5,
-        "bit": 11.483333333333333,
+        "gun": "Tuesday",
+        "bas": 17.5,
+        "bit": 20.483333333333334,
         "sinif": "-"
     },
     {
@@ -36941,7 +38965,7 @@
         "crn": "11606",
         "kod": "MUT 311",
         "isim": "Gitar Yapımı",
-        "hoca": "Mehmet Ali Sezen",
+        "hoca": "Mehmet Haşim Açanal ,Mehmet Ali Sezen",
         "mekan": "Physical (Face to face)",
         "gun": "-",
         "bas": null,
@@ -37114,6 +39138,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15389",
+        "kod": "MUT 412",
+        "isim": "Kanun Yapımı II",
+        "hoca": "Şafak Köksal",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11635",
         "kod": "MUT 441",
         "isim": "Mastering",
@@ -37144,6 +39179,17 @@
         "gun": "Tuesday",
         "bas": 13.5,
         "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15196",
+        "kod": "MUT 461",
+        "isim": "Canlı Ses Donatımı",
+        "hoca": "Gökhan Deneç",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 15.5,
+        "bit": 17.483333333333334,
         "sinif": "-"
     },
     {
@@ -37301,6 +39347,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15391",
+        "kod": "MUZ 122",
+        "isim": "Müzik Tarihi II",
+        "hoca": "Ozan Baysal",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11499",
         "kod": "MUZ 201",
         "isim": "Müzik Tarihi III",
@@ -37339,7 +39396,7 @@
         "isim": "Etnomüzikolojiye Giriş",
         "hoca": "Zeynep Gonca İncedere",
         "mekan": "Physical (Face to face)",
-        "gun": "Thursday",
+        "gun": "Monday",
         "bas": 15.5,
         "bit": 17.483333333333334,
         "sinif": "-"
@@ -37411,6 +39468,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15345",
+        "kod": "MUZ 322",
+        "isim": "Alan Araştırma Metodları",
+        "hoca": "Eray Cömert",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11505",
         "kod": "MUZ 341",
         "isim": "Seminer I",
@@ -37419,6 +39487,17 @@
         "gun": "Thursday",
         "bas": 15.5,
         "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15358",
+        "kod": "MUZ 342",
+        "isim": "Seminer II",
+        "hoca": "Faruk Çalışkan",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -37463,6 +39542,17 @@
         "gun": "Wednesday",
         "bas": 8.5,
         "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15323",
+        "kod": "MUZ 380",
+        "isim": "Dini Müzik II",
+        "hoca": "İdris Melih Berse",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -37532,6 +39622,28 @@
         "sinif": "-"
     },
     {
+        "crn": "15359",
+        "kod": "MUZ 442",
+        "isim": "Seminer IV",
+        "hoca": "Eylül Doğan",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15392",
+        "kod": "MUZ 446",
+        "isim": "Dünya Vokal Kültürleri",
+        "hoca": "Burcu Yıldız Ataş",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11507",
         "kod": "MUZ 447",
         "isim": "19. Yüzyıl Osmanlı Müziği",
@@ -37573,6 +39685,17 @@
         "gun": "Friday",
         "bas": 14.0,
         "bit": 15.983333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15378",
+        "kod": "MUZ 476",
+        "isim": "Türk Halk Müziği Bilgileri  II",
+        "hoca": "Süleyman Şenel",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -37871,6 +39994,83 @@
         "bas": null,
         "bit": null,
         "sinif": "Credit/Class Resc."
+    },
+    {
+        "crn": "15297",
+        "kod": "NAE 101E",
+        "isim": "Int.to Nav.Arch.&Mar.Eng.&Eth.",
+        "hoca": "Cihad Delen",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 15.5,
+        "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15290",
+        "kod": "NAE 201",
+        "isim": "Practical Training-I",
+        "hoca": "Murat Durmaz",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15299",
+        "kod": "NAE 203",
+        "isim": "Strength of Materials I",
+        "hoca": "İbrahim Tuğrul Ardıç",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15291",
+        "kod": "NAE 301",
+        "isim": "Practical Training-II",
+        "hoca": "Murat Durmaz",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "15296",
+        "kod": "NAE 401",
+        "isim": "Practical Training-III",
+        "hoca": "Murat Durmaz",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "15294",
+        "kod": "NAE 402",
+        "isim": "Graduation Design Project",
+        "hoca": "Murat Durmaz",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "Detail"
+    },
+    {
+        "crn": "15292",
+        "kod": "NAE 411",
+        "isim": "Ship Design Project I",
+        "hoca": "İbrahim Tuğrul Ardıç",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 10.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
     },
     {
         "crn": "CRN",
@@ -38384,9 +40584,9 @@
         "isim": "Urban Furniture and Space",
         "hoca": "Gülşen Aytaç",
         "mekan": "Physical (Face to face)",
-        "gun": "Tuesday",
-        "bas": 13.5,
-        "bit": 15.483333333333333,
+        "gun": "Thursday",
+        "bas": 10.5,
+        "bit": 12.483333333333333,
         "sinif": "-"
     },
     {
@@ -38959,6 +41159,17 @@
         "gun": "Thursday",
         "bas": 9.5,
         "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15310",
+        "kod": "RES 107E",
+        "isim": "Technical Drawing",
+        "hoca": "Enise Pekgenç",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 13.5,
+        "bit": 16.483333333333334,
         "sinif": "-"
     },
     {
@@ -40425,6 +42636,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15393",
+        "kod": "SES 222",
+        "isim": "Koro II (Kredisiz)",
+        "hoca": "Fidan Kurt Kasapbaşı ,Ulaş Saka",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11528",
         "kod": "SES 231",
         "isim": "Ağız ve Hançere Teknikleri I",
@@ -40444,6 +42666,17 @@
         "gun": "Thursday",
         "bas": 15.5,
         "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15397",
+        "kod": "SES 232",
+        "isim": "Ağız ve Hançere Teknikleri II",
+        "hoca": "Deniz Güneş",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -40488,6 +42721,17 @@
         "gun": "Thursday",
         "bas": 15.5,
         "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15326",
+        "kod": "SES 281",
+        "isim": "15.-17.Yüzyıl Türk Müziği Rep.",
+        "hoca": "Sinem Özdemir Göçeri",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -40554,6 +42798,17 @@
         "gun": "Thursday",
         "bas": 15.5,
         "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15398",
+        "kod": "SES 308",
+        "isim": "Yöre Ağızları II",
+        "hoca": "Seval Eroğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -40642,6 +42897,17 @@
         "gun": "Thursday",
         "bas": 8.5,
         "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15394",
+        "kod": "SES 322",
+        "isim": "Koro IV(Kredisiz)",
+        "hoca": "Fidan Kurt Kasapbaşı ,Ulaş Saka",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -40887,6 +43153,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15395",
+        "kod": "SES 422",
+        "isim": "Koro VI (Kredisiz)",
+        "hoca": "Fidan Kurt Kasapbaşı ,Ulaş Saka",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11533",
         "kod": "SES 423",
         "isim": "Yrd. Repertuvar  I (TSM)",
@@ -40909,6 +43186,28 @@
         "sinif": "-"
     },
     {
+        "crn": "15327",
+        "kod": "SES 425",
+        "isim": "Yrd. Repertuvar  I (THM)",
+        "hoca": "Seval Eroğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15146",
+        "kod": "SES 427",
+        "isim": "Sahne Bilgisi ve Jest Mimik",
+        "hoca": "Kemal Akdoğan",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 8.5,
+        "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "11543",
         "kod": "SES 433",
         "isim": "Yrd. Repertuvar III (THM)",
@@ -40928,6 +43227,17 @@
         "gun": "Thursday",
         "bas": 10.5,
         "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15399",
+        "kod": "SES 436",
+        "isim": "Yrd. Repertuvar IV (TSM)",
+        "hoca": "Gülşah Sönmez",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -41231,7 +43541,7 @@
         "crn": "10708",
         "kod": "SNT 103",
         "isim": "Desen",
-        "hoca": "Ömer Emre Yavuz",
+        "hoca": "-",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
         "bas": 14.0,
@@ -41767,6 +44077,61 @@
         "sinif": "Credit/Class Resc."
     },
     {
+        "crn": "15281",
+        "kod": "STA 201E",
+        "isim": "Statics",
+        "hoca": "Sedat Kömürcü",
+        "mekan": "Physical (Face to face)",
+        "gun": "Friday",
+        "bas": 14.0,
+        "bit": 16.983333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15311",
+        "kod": "STA 201E",
+        "isim": "Statics",
+        "hoca": "Sedat Kömürcü",
+        "mekan": "Physical (Face to face)",
+        "gun": "Friday",
+        "bas": 8.5,
+        "bit": 11.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15259",
+        "kod": "STA 204",
+        "isim": "Statik ve Mukavemet",
+        "hoca": "Tuğba Kuru",
+        "mekan": "Physical (Face to face)",
+        "gun": "Friday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15260",
+        "kod": "STA 204E",
+        "isim": "Statics&Strength of Materials",
+        "hoca": "Pınar Teymür",
+        "mekan": "Physical (Face to face)",
+        "gun": "Friday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15312",
+        "kod": "STA 204E",
+        "isim": "Statics&Strength of Materials",
+        "hoca": "Sedat Kömürcü",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 8.5,
+        "bit": 11.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "CRN",
         "kod": "Course Code",
         "isim": "Course Title",
@@ -41880,7 +44245,7 @@
         "crn": "12279",
         "kod": "TEK 113E",
         "isim": "Intr.to Textile Eng. & Ethics",
-        "hoca": "Nazan Okur ,Handan Palak",
+        "hoca": "Nazan Okur ,Handan Palak Erginsoy",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 14.5,
@@ -41935,7 +44300,7 @@
         "crn": "12760",
         "kod": "TEK 233E",
         "isim": "Introduction to Yarn Spinning",
-        "hoca": "Fatma Banu Nergis",
+        "hoca": "Fatma Banu Nergis ,Yeşim Beceren",
         "mekan": "Physical (Face to face)",
         "gun": "Wednesday",
         "bas": 8.5,
@@ -42122,7 +44487,7 @@
         "crn": "12882",
         "kod": "TEK 461E",
         "isim": "Yarn Production Calculations",
-        "hoca": "Fatma Banu Nergis",
+        "hoca": "Fatma Banu Nergis ,Yeşim Beceren",
         "mekan": "Physical (Face to face)",
         "gun": "Tuesday",
         "bas": 8.5,
@@ -42147,8 +44512,8 @@
         "hoca": "Canan Sarıçam",
         "mekan": "Physical (Face to face)",
         "gun": "Wednesday",
-        "bas": 13.5,
-        "bit": 15.483333333333333,
+        "bas": 11.5,
+        "bit": 13.483333333333333,
         "sinif": "-"
     },
     {
@@ -42345,8 +44710,8 @@
         "hoca": "Hanife Tuba Okutucu Özyurt",
         "mekan": "Physical (Face to face)",
         "gun": "Friday",
-        "bas": 9.5,
-        "bit": 12.483333333333333,
+        "bas": 8.5,
+        "bit": 11.483333333333333,
         "sinif": "-"
     },
     {
@@ -43010,6 +45375,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15169",
+        "kod": "TES 113E",
+        "isim": "Basic Design and Visual Arts",
+        "hoca": "Mehmet Güler",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 8.5,
+        "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "CRN",
         "kod": "Course Code",
         "isim": "Course Title",
@@ -43131,6 +45507,28 @@
         "sinif": "-"
     },
     {
+        "crn": "15145",
+        "kod": "THO 117",
+        "isim": "Kondisyon Ve Esneme I (Krdsz)",
+        "hoca": "Funda Bozkurt Saygı",
+        "mekan": "Physical (Face to face)",
+        "gun": "Wednesday",
+        "bas": 13.5,
+        "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15145",
+        "kod": "THO 117",
+        "isim": "Kondisyon Ve Esneme I (Krdsz)",
+        "hoca": "Funda Bozkurt Saygı",
+        "mekan": "Physical (Face to face)",
+        "gun": "Thursday",
+        "bas": 13.5,
+        "bit": 15.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "11651",
         "kod": "THO 201",
         "isim": "Oyun Ritim Bilgisi III",
@@ -43148,8 +45546,8 @@
         "hoca": "Salim Sınar",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
-        "bas": 15.5,
-        "bit": 17.483333333333334,
+        "bas": 8.5,
+        "bit": 10.483333333333333,
         "sinif": "-"
     },
     {
@@ -43164,6 +45562,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15365",
+        "kod": "THO 204",
+        "isim": "Türk Halk Oyunları II",
+        "hoca": "Salim Sınar",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11650",
         "kod": "THO 205",
         "isim": "Oyunda Yöresel Tavırlar I",
@@ -43252,6 +45661,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15379",
+        "kod": "THO 306",
+        "isim": "Oyunda Yöresel Tavırlar IV",
+        "hoca": "Aydın Balcı",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11661",
         "kod": "THO 307",
         "isim": "Oyun Repertuvarı III",
@@ -43271,6 +45691,17 @@
         "gun": "Friday",
         "bas": 8.5,
         "bit": 10.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15380",
+        "kod": "THO 308",
+        "isim": "Oyun Repertuvarı IV",
+        "hoca": "Serdar Bombacı",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -43296,6 +45727,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15381",
+        "kod": "THO 312",
+        "isim": "Oyun Analizi II",
+        "hoca": "Eyüp Uzunkaya",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11663",
         "kod": "THO 313",
         "isim": "Koreoloji I",
@@ -43318,25 +45760,14 @@
         "sinif": "-"
     },
     {
-        "crn": "11653",
-        "kod": "THO 317",
-        "isim": "Sahne Projesi I (Kredisiz)",
-        "hoca": "Funda Bozkurt Saygı",
+        "crn": "15382",
+        "kod": "THO 314",
+        "isim": "Koreoloji II",
+        "hoca": "Eyüp Uzunkaya",
         "mekan": "Physical (Face to face)",
-        "gun": "Thursday",
-        "bas": 13.5,
-        "bit": 15.483333333333333,
-        "sinif": "-"
-    },
-    {
-        "crn": "11653",
-        "kod": "THO 317",
-        "isim": "Sahne Projesi I (Kredisiz)",
-        "hoca": "Funda Bozkurt Saygı",
-        "mekan": "Physical (Face to face)",
-        "gun": "Thursday",
-        "bas": 15.5,
-        "bit": 17.483333333333334,
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -43439,6 +45870,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15383",
+        "kod": "THO 412",
+        "isim": "Geleneksel Giyim Kuşam II",
+        "hoca": "İlknur Bektaş",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11675",
         "kod": "THO 413",
         "isim": "Jest-Mimik",
@@ -43502,6 +45944,17 @@
         "gun": "Thursday",
         "bas": 15.5,
         "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15384",
+        "kod": "THO 418",
+        "isim": "Sahne Projesi IV (Kredisiz)",
+        "hoca": "İlknur Bektaş",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -44358,8 +46811,19 @@
         "hoca": "-",
         "mekan": "Physical (Face to face)",
         "gun": "Tuesday",
-        "bas": 11.5,
-        "bit": 13.483333333333333,
+        "bas": 9.5,
+        "bit": 11.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15188",
+        "kod": "TUR 121",
+        "isim": "Türk Dili I",
+        "hoca": "Sinan Çakır",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 13.5,
+        "bit": 15.483333333333333,
         "sinif": "-"
     },
     {
@@ -44528,6 +46992,17 @@
         "sinif": "Credit/Class Resc."
     },
     {
+        "crn": "15400",
+        "kod": "UCK 103E",
+        "isim": "Introduction to Aeronautical Engineering and Ethics",
+        "hoca": "Zahit Mecitoğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "Tuesday",
+        "bas": 13.5,
+        "bit": 14.483333333333333,
+        "sinif": "-"
+    },
+    {
         "crn": "11700",
         "kod": "UCK 203E",
         "isim": "Circuits, Signals and Systems",
@@ -44558,6 +47033,17 @@
         "gun": "Friday",
         "bas": 9.5,
         "bit": 12.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15360",
+        "kod": "UCK 212",
+        "isim": "Termodinamik",
+        "hoca": "Mete Budaklı",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -44671,6 +47157,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15352",
+        "kod": "UCK 337E",
+        "isim": "Introduction to Optimization",
+        "hoca": "Aydın Mısırlıoğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11725",
         "kod": "UCK 348E",
         "isim": "Computer Applic.in Engineering",
@@ -44682,10 +47179,54 @@
         "sinif": "-"
     },
     {
+        "crn": "15348",
+        "kod": "UCK 353E",
+        "isim": "Aerospace Materials",
+        "hoca": "Samet Çeri",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15362",
+        "kod": "UCK 358E",
+        "isim": "Int.to Artificial Intelligence",
+        "hoca": "Barış Başpınar",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15361",
+        "kod": "UCK 361E",
+        "isim": "Design of Machine Elements",
+        "hoca": "Halit Süleyman Türkmen",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15349",
+        "kod": "UCK 362E",
+        "isim": "Automatic Control",
+        "hoca": "Emre Koyuncu",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11722",
         "kod": "UCK 364E",
         "isim": "Design of Machine Elements",
-        "hoca": "Halit Süleyman Türkmen",
+        "hoca": "Onur Tunçer",
         "mekan": "Physical (Face to face)",
         "gun": "Tuesday",
         "bas": 8.5,
@@ -44726,6 +47267,28 @@
         "sinif": "-"
     },
     {
+        "crn": "15202",
+        "kod": "UCK 423E",
+        "isim": "Princip. of Aircraft Design I",
+        "hoca": "Halit Süleyman Türkmen",
+        "mekan": "Physical (Face to face)",
+        "gun": "Monday",
+        "bas": 14.5,
+        "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15346",
+        "kod": "UCK 424E",
+        "isim": "Princip. of Aircraft Design II",
+        "hoca": "Tahir Soyugüzel",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11734",
         "kod": "UCK 427E",
         "isim": "Combustion",
@@ -44737,6 +47300,28 @@
         "sinif": "-"
     },
     {
+        "crn": "15351",
+        "kod": "UCK 432",
+        "isim": "Uçak Tasarımı",
+        "hoca": "Tahir Soyugüzel",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
+        "crn": "15355",
+        "kod": "UCK 435E",
+        "isim": "Design of Aerospace Structures",
+        "hoca": "Zahit Mecitoğlu",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11738",
         "kod": "UCK 441E",
         "isim": "Flight Stability and Control",
@@ -44745,6 +47330,17 @@
         "gun": "Friday",
         "bas": 8.5,
         "bit": 11.483333333333333,
+        "sinif": "-"
+    },
+    {
+        "crn": "15350",
+        "kod": "UCK 451E",
+        "isim": "Principles of Aircraft Design",
+        "hoca": "Tahir Soyugüzel",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -44850,7 +47446,7 @@
         "crn": "12525",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "Ali Çakmak",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -44861,7 +47457,7 @@
         "crn": "12526",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "Ata Bilgili",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -44872,7 +47468,7 @@
         "crn": "12527",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "Burcu Güneş",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -44883,7 +47479,7 @@
         "crn": "12528",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "Canan Sarıçam",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -44894,7 +47490,7 @@
         "crn": "12529",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "Cevza Candan",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -44905,7 +47501,7 @@
         "crn": "12530",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "Deniz Turgay Altılar",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -44916,7 +47512,7 @@
         "crn": "12531",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "Elif Karaosmanoğlu",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -44927,7 +47523,7 @@
         "crn": "12532",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "Esra Çapanoğlu Güven",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -44938,7 +47534,7 @@
         "crn": "12533",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "Esra Ece Bayat",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -44949,7 +47545,7 @@
         "crn": "12534",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "Hatice Funda Karbancıoğlu Güler",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -44960,7 +47556,7 @@
         "crn": "12535",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "İpek Akın Karadayı",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -44971,7 +47567,7 @@
         "crn": "12536",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "İsmail Yalçın Uralcan",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -44982,7 +47578,7 @@
         "crn": "12537",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "Mehmet Özger",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -44993,7 +47589,7 @@
         "crn": "12538",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "Melek Mümine Erol Taygun",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -45004,7 +47600,7 @@
         "crn": "12539",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "Meryem Birgül Çolakoğlu",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -45015,7 +47611,7 @@
         "crn": "12540",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "Mustafa Erden Yıldızdağ",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -45026,7 +47622,7 @@
         "crn": "12541",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "Özge Bozkurt",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -45037,7 +47633,7 @@
         "crn": "12542",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "Şeyda Serdar Asan",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -45048,7 +47644,7 @@
         "crn": "12543",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "Tuba Yılmaz Abdolsaheb",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -45059,7 +47655,7 @@
         "crn": "12544",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "Tanzer Satır",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -45070,18 +47666,7 @@
         "crn": "12545",
         "kod": "ULP 101",
         "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
-        "mekan": "Physical (Face to face)",
-        "gun": "Monday",
-        "bas": 18.5,
-        "bit": 20.483333333333334,
-        "sinif": "-"
-    },
-    {
-        "crn": "12546",
-        "kod": "ULP 101",
-        "isim": "NewBeg.Fresh.Sem.&Serv to L. I",
-        "hoca": "-",
+        "hoca": "Yüksel Çakır",
         "mekan": "Physical (Face to face)",
         "gun": "Monday",
         "bas": 18.5,
@@ -45309,6 +47894,17 @@
         "sinif": "-"
     },
     {
+        "crn": "15363",
+        "kod": "UZB 416E",
+        "isim": "Spacecraft Systems Design II",
+        "hoca": "Alim Rüstem Aslan",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
+        "sinif": "-"
+    },
+    {
         "crn": "11731",
         "kod": "UZB 419E",
         "isim": "Spacecraft Systems Design I",
@@ -45361,6 +47957,17 @@
         "gun": "Friday",
         "bas": 14.5,
         "bit": 17.483333333333334,
+        "sinif": "-"
+    },
+    {
+        "crn": "15364",
+        "kod": "UZB 489E",
+        "isim": "Electric Propulsion",
+        "hoca": "Bülent Tutkun",
+        "mekan": "Physical (Face to face)",
+        "gun": "-",
+        "bas": null,
+        "bit": null,
         "sinif": "-"
     },
     {
@@ -45705,8 +48312,8 @@
         "sinif": "-"
     },
     {
-        "crn": "12327",
-        "kod": "YZV 311E",
+        "crn": "15203",
+        "kod": "YZV 312E",
         "isim": "Data Mining",
         "hoca": "Tuğçe Bilen",
         "mekan": "Physical (Face to face)",
@@ -45732,7 +48339,7 @@
         "isim": "Robotics",
         "hoca": "Sanem Sarıel Uzer",
         "mekan": "Physical (Face to face)",
-        "gun": "Wednesday",
+        "gun": "Tuesday",
         "bas": 9.5,
         "bit": 12.483333333333333,
         "sinif": "-"
@@ -45743,7 +48350,7 @@
         "isim": "Big Data Analytics",
         "hoca": "Cihan Topal",
         "mekan": "Physical (Face to face)",
-        "gun": "Thursday",
+        "gun": "Tuesday",
         "bas": 14.5,
         "bit": 17.483333333333334,
         "sinif": "-"
@@ -45809,9 +48416,9 @@
         "isim": "AI &Data Engineering Design I",
         "hoca": "Berna Kiraz",
         "mekan": "Physical (Face to face)",
-        "gun": "-",
-        "bas": null,
-        "bit": null,
+        "gun": "Wednesday",
+        "bas": 13.5,
+        "bit": 15.483333333333333,
         "sinif": "Detail"
     },
     {
