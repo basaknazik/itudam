@@ -102,6 +102,36 @@
         #loading { display: none; text-align: center; padding: 10px; font-size: 12px; color: var(--blue); }
         
         #cloud-sync { font-size:10px; color:#666; margin-left:5px; }
+        .btn-lang { width: auto; margin: 0; padding: 3px 7px; background: transparent; border: 1px solid #444; color: #aaa; border-radius: 4px; font-size: 10px; font-family: 'JetBrains Mono'; }
+        .btn-lang:hover { border-color: var(--blue); color: var(--blue); }
+
+        /* ---- Mobil ---- */
+        #mobile-nav, #node-sheet { display: none; }
+        @media (max-width: 768px) {
+            #app { flex-direction: column; height: calc(100% - 58px); }
+            .resizer-v, .resizer-h { display: none; }
+            #sidebar { width: 100% !important; height: 100%; }
+            #main { height: 100%; }
+            #network { height: 100% !important; }
+            #schedule { padding: 8px; }
+            .grid { min-width: 0; grid-template-columns: 34px repeat(5, minmax(0, 1fr)); }
+            .g-head { font-size: 10px; padding: 5px 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            .box { font-size: 9px; padding: 2px; word-break: break-word; }
+            body.view-list #main { display: none; }
+            body.view-map #sidebar, body.view-program #sidebar { display: none; }
+            body.view-map #schedule { display: none; }
+            body.view-program #network { display: none; }
+            input, select { font-size: 16px; }  /* iOS'ta odaklanınca zoom yapmasın */
+            #footer { display: none; }          /* CRN yer imi masaüstü tarayıcı içindir */
+            #mobile-nav { display: flex; position: fixed; left: 0; right: 0; bottom: 0; height: 58px; background: #181818; border-top: 1px solid var(--border); z-index: 200; padding-bottom: env(safe-area-inset-bottom); }
+            .mnav-btn { flex: 1; width: auto; margin: 0; padding: 6px 0; background: transparent; border-radius: 0; color: #777; font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; position: relative; }
+            .mnav-btn .ic { font-size: 18px; }
+            .mnav-btn.active { color: var(--blue); }
+            .mnav-badge { position: absolute; top: 4px; left: calc(50% + 6px); min-width: 16px; height: 16px; line-height: 16px; padding: 0 4px; border-radius: 8px; background: var(--green); color: white; font-size: 10px; }
+            .mnav-badge:empty { display: none; }
+            #node-sheet.open { display: block; position: fixed; left: 10px; right: 10px; bottom: 68px; z-index: 300; background: #252526; border: 1px solid #444; border-left: 3px solid var(--blue); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.7); overflow: hidden; }
+            div.vis-tooltip { display: none !important; }
+        }
     </style>
 </head>
 <body>
@@ -113,68 +143,69 @@
             <span id="user-name">👤 Misafir</span>
             <button id="btn-google-login" class="btn-login-bar" style="display:none">
                 <svg width="12" height="12" viewBox="0 0 24 24"><path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27c3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12.5S6.42 23 12.1 23c5.83 0 8.84-4.15 8.84-11.9z"/></svg>
-                Giriş Yap
+                <span data-i18n="login">Giriş Yap</span>
             </button>
-            <span id="logout-btn" onclick="appLogout()" style="display:none">Çıkış</span>
+            <button id="btn-lang" class="btn-lang" onclick="toggleLang()" title="Dil / Language">EN</button>
+            <span id="logout-btn" onclick="appLogout()" style="display:none" data-i18n="logout">Çıkış</span>
         </div>
 
         <div class="header">
             <div class="title">
-                Hoşgeldin <span id="cloud-sync">☁️</span>
+                <span data-i18n="welcome">Hoşgeldin</span> <span id="cloud-sync">☁️</span>
                 <span class="db-stat" id="db-stat">...</span>
             </div>
             
             <div class="tabs">
-                <div class="tab active" onclick="setMode('search')">🔍 Ara</div>
-                <div class="tab" onclick="setMode('filter')">⚡ Akıllı Filtre</div>
+                <div class="tab active" onclick="setMode('search')" data-i18n="tabSearch">🔍 Ara</div>
+                <div class="tab" onclick="setMode('filter')" data-i18n="tabFilter">⚡ Akıllı Filtre</div>
             </div>
 
             <div id="panel-search" class="panel active">
-                <input type="text" id="inp-search" placeholder="Ders Kodu, CRN veya Adı..." autocomplete="off">
+                <input type="text" id="inp-search" placeholder="Ders Kodu, CRN veya Adı..." data-i18n-ph="searchPh" autocomplete="off">
             </div>
 
             <div id="panel-filter" class="panel">
-                <select id="sel-subj"><option value="ALL">Tümü</option></select>
-                <label class="checkbox-row"><input type="checkbox" id="chk-clean" checked> Sadece Çakışmayanlar</label>
+                <select id="sel-subj"><option value="ALL" data-i18n="all">Tümü</option></select>
+                <label class="checkbox-row"><input type="checkbox" id="chk-clean" checked> <span data-i18n="noConflict">Sadece Çakışmayanlar</span></label>
 
-                <label class="checkbox-row"><input type="checkbox" id="chk-days"> 📅 Gün Seç</label>
+                <label class="checkbox-row"><input type="checkbox" id="chk-days"> <span data-i18n="pickDays">📅 Gün Seç</span></label>
                 <div id="day-picker" class="day-picker">
-                    <label class="day-chip"><input type="checkbox" value="Pazartesi"><span>Pzt</span></label>
-                    <label class="day-chip"><input type="checkbox" value="Salı"><span>Sal</span></label>
-                    <label class="day-chip"><input type="checkbox" value="Çarşamba"><span>Çar</span></label>
-                    <label class="day-chip"><input type="checkbox" value="Perşembe"><span>Per</span></label>
-                    <label class="day-chip"><input type="checkbox" value="Cuma"><span>Cum</span></label>
-                    <label class="day-chip" title="Gün/saat bilgisi olmayan dersler"><input type="checkbox" value="__BELIRSIZ__"><span>Belirtilmemiş</span></label>
+                    <label class="day-chip"><input type="checkbox" value="Pazartesi"><span data-i18n="dMon">Pzt</span></label>
+                    <label class="day-chip"><input type="checkbox" value="Salı"><span data-i18n="dTue">Sal</span></label>
+                    <label class="day-chip"><input type="checkbox" value="Çarşamba"><span data-i18n="dWed">Çar</span></label>
+                    <label class="day-chip"><input type="checkbox" value="Perşembe"><span data-i18n="dThu">Per</span></label>
+                    <label class="day-chip"><input type="checkbox" value="Cuma"><span data-i18n="dFri">Cum</span></label>
+                    <label class="day-chip" data-i18n-title="unspecTitle" title="Gün/saat bilgisi olmayan dersler"><input type="checkbox" value="__BELIRSIZ__"><span data-i18n="unspec">Belirtilmemiş</span></label>
                 </div>
 
                 <label class="checkbox-row" style="color: var(--orange); font-weight:500;">
-                    <input type="checkbox" id="chk-senior"> 🎓 4. Sınıf / Bitirme Derslerini Göster
+                    <input type="checkbox" id="chk-senior"> <span data-i18n="senior">🎓 4. Sınıf / Bitirme Derslerini Göster</span>
                 </label>
                 
                 <label class="checkbox-row" style="color: var(--purple); font-weight:500;">
-                    <input type="checkbox" id="chk-yl"> 🎓 Yüksek Lisans (YL) Derslerini Göster
+                    <input type="checkbox" id="chk-yl"> <span data-i18n="yl">🎓 Yüksek Lisans (YL) Derslerini Göster</span>
                 </label>
 
                 <label class="checkbox-row" style="color: var(--blue);">
-                    <input type="checkbox" id="chk-online"> 🌐 Sadece Online Dersler (Virtual/Sanal)
+                    <input type="checkbox" id="chk-online"> <span data-i18n="online">🌐 Sadece Online Dersler (Virtual/Sanal)</span>
                 </label>
 
-                <button class="btn-find" onclick="runFilter()">🔍 LİSTELE</button>
-                <div id="loading">İşleniyor...</div>
+                <button class="btn-find" onclick="runFilter()" data-i18n="list">🔍 LİSTELE</button>
+                <div id="loading" data-i18n="loading">İşleniyor...</div>
             </div>
         </div>
 
         <div id="content-area">
             <div id="area-results" style="display:none; margin-bottom: 20px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #444; margin-bottom:5px;">
-                    <div class="section-title" style="border:none; margin:0; color:var(--green)">SONUÇLAR</div>
-                    <button style="background:none; border:none; color:#666; font-size:10px; cursor:pointer;" onclick="clearResults()">TEMİZLE X</button>
+                    <div class="section-title" style="border:none; margin:0; color:var(--green)" data-i18n="results">SONUÇLAR</div>
+                    <button style="background:none; border:none; color:#666; font-size:10px; cursor:pointer;" onclick="clearResults()" data-i18n="clear">TEMİZLE X</button>
                 </div>
                 <div id="list-results"></div>
             </div>
 
             <div id="area-program">
-                <div class="section-title">PROGRAMIM</div>
+                <div class="section-title" data-i18n="myProgram">PROGRAMIM</div>
                 <div id="list-program"></div>
             </div>
         </div>
@@ -183,16 +214,23 @@
             <a href="#" id="bm-link" class="bm-btn">⚡ CRN Doldur (Sürükle)</a>
         </div>
     </div>
-    <div class="resizer-v" id="resizer-sidebar" title="Sürükle: genişliği ayarla • Çift tık: sıfırla"></div>
+    <div class="resizer-v" id="resizer-sidebar" title="Sürükle: genişliği ayarla • Çift tık: sıfırla" data-i18n-title="dragW"></div>
 
     <div id="main">
         <div id="network"></div>
-        <div class="resizer-h" id="resizer-net" title="Sürükle: yüksekliği ayarla • Çift tık: sıfırla"></div>
+        <div class="resizer-h" id="resizer-net" title="Sürükle: yüksekliği ayarla • Çift tık: sıfırla" data-i18n-title="dragH"></div>
         <div id="schedule">
             <div class="grid" id="grid"></div>
         </div>
     </div>
 </div>
+
+<nav id="mobile-nav">
+    <button class="mnav-btn active" data-view="list" onclick="setView('list')"><span class="ic">📚</span><span data-i18n="navList">Dersler</span></button>
+    <button class="mnav-btn" data-view="map" onclick="setView('map')"><span class="ic">🕸️</span><span data-i18n="navMap">Harita</span></button>
+    <button class="mnav-btn" data-view="program" onclick="setView('program')"><span class="ic">📅</span><span data-i18n="navProgram">Program</span><span class="mnav-badge" id="mnav-count"></span></button>
+</nav>
+<div id="node-sheet"></div>
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
@@ -225,17 +263,16 @@
         loginBtn.style.display = 'inline-flex';
         logoutBtn.style.display = 'none';
         avatar.classList.add('guest');
-        userName.innerText = '👤 Misafir';
-        syncLabel.innerText = '💾 Yerel';
-        syncLabel.title = 'Giriş yapmadan program sadece bu tarayıcıda saklanır.';
+        window.IS_GUEST = true; userName.innerText = window.t('guest');
+        window.setSync('local');
         window.triggerSave = window.guestSave;
     }
 
     loginBtn.addEventListener('click', () => {
-        syncLabel.innerText = "Google'a bağlanılıyor...";
+        window.setSync('connecting');
         signInWithPopup(auth, provider).catch((error) => {
             if (error.code !== 'auth/popup-closed-by-user' && error.code !== 'auth/cancelled-popup-request') {
-                alert("Giriş Hatası: " + error.message);
+                alert(window.t('loginError') + error.message);
             }
             showGuest();
         });
@@ -248,26 +285,26 @@
     onAuthStateChanged(auth, async (user) => {
         if (!user) { showGuest(); return; }
 
+        window.IS_GUEST = false;
         loginBtn.style.display = 'none';
         logoutBtn.style.display = 'inline';
         avatar.classList.remove('guest');
         if (user.photoURL) avatar.src = user.photoURL; else avatar.classList.add('guest');
-        userName.innerText = user.displayName || user.email || 'Kullanıcı';
-        syncLabel.title = '';
+        userName.innerText = user.displayName || user.email || window.t('user');
 
         const localKey = `itu_dam_data_${user.uid}`;
         const guestProg = window.loadLocalProg(window.GUEST_KEY);
         const localProg = window.loadLocalProg(localKey);
         if (localProg) { window.MY_PROG = localProg; window.refreshUI(); }
 
-        syncLabel.innerText = "☁️ Senkronize ediliyor...";
+        window.setSync('syncing');
         let cloudProg = null;
         try {
             const docSnap = await getDoc(doc(db, "users", user.uid));
             if (docSnap.exists()) cloudProg = window.normalizeProgDays(docSnap.data().program || {});
-            syncLabel.innerText = "☁️ Hazır";
+            window.setSync('ready');
         } catch(e) {
-            syncLabel.innerText = "⚠️ Offline Mod";
+            window.setSync('offline');
         }
 
         const merged = window.mergeGuestProgram(guestProg, cloudProg || localProg);
@@ -278,17 +315,17 @@
 
         let saveTimeout;
         window.triggerSave = () => {
-            syncLabel.innerText = "⏳ Kaydedilecek...";
+            window.setSync('pending');
             localStorage.setItem(localKey, JSON.stringify(window.MY_PROG));
             clearTimeout(saveTimeout);
             saveTimeout = setTimeout(async () => {
-                syncLabel.innerText = "🔄 Buluta yazılıyor...";
+                window.setSync('writing');
                 try {
                     await setDoc(doc(db, "users", user.uid), { program: window.MY_PROG, updated: new Date() });
-                    syncLabel.innerText = "☁️ Kaydedildi";
-                    setTimeout(() => syncLabel.innerText = "☁️ Hazır", 2000);
+                    window.setSync('saved');
+                    setTimeout(() => window.setSync('ready'), 2000);
                 } catch(e) {
-                    syncLabel.innerText = "⚠️ Kayıt Hatası";
+                    window.setSync('saveError');
                 }
             }, 3000);
         };
@@ -309,6 +346,83 @@
     let SHOWING_RESULTS = false; 
     window.NETWORK = null;
     const DAYS = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma"];
+
+    // ---- Dil (TR / EN) ----
+    const I18N = {
+        tr: {
+            guest: "👤 Misafir", login: "Giriş Yap", logout: "Çıkış", user: "Kullanıcı", welcome: "Hoşgeldin",
+            tabSearch: "🔍 Ara", tabFilter: "⚡ Akıllı Filtre", searchPh: "Ders Kodu, CRN veya Adı...", all: "Tümü",
+            noConflict: "Sadece Çakışmayanlar", pickDays: "📅 Gün Seç",
+            dMon: "Pzt", dTue: "Sal", dWed: "Çar", dThu: "Per", dFri: "Cum",
+            unspec: "Belirtilmemiş", unspecTitle: "Gün/saat bilgisi olmayan dersler",
+            senior: "🎓 4. Sınıf / Bitirme Derslerini Göster", yl: "🎓 Yüksek Lisans (YL) Derslerini Göster",
+            online: "🌐 Sadece Online Dersler (Virtual/Sanal)", list: "🔍 LİSTELE", loading: "İşleniyor...",
+            results: "SONUÇLAR", clear: "TEMİZLE X", myProgram: "PROGRAMIM", empty: "Henüz ders eklenmedi.",
+            add: "+ EKLE", SABIT: "SABİT", ADAY: "ADAY", conflict: "ÇAKIŞMA", noTime: "Saat bilgisi yok",
+            crnReady: n => `⚡ ${n} CRN Hazır`, listEmpty: "⚠️ Liste Boş",
+            dragW: "Sürükle: genişliği ayarla • Çift tık: sıfırla", dragH: "Sürükle: yüksekliği ayarla • Çift tık: sıfırla",
+            local: "💾 Yerel", localTitle: "Giriş yapmadan program sadece bu tarayıcıda saklanır.",
+            connecting: "Google'a bağlanılıyor...", syncing: "☁️ Senkronize ediliyor...", ready: "☁️ Hazır",
+            offline: "⚠️ Offline Mod", pending: "⏳ Kaydedilecek...", writing: "🔄 Buluta yazılıyor...",
+            saved: "☁️ Kaydedildi", saveError: "⚠️ Kayıt Hatası", loginError: "Giriş Hatası: ",
+            navList: "Dersler", navMap: "Harita", navProgram: "Program",
+            days: { "Pazartesi":"Pazartesi","Salı":"Salı","Çarşamba":"Çarşamba","Perşembe":"Perşembe","Cuma":"Cuma" },
+            daysShort: { "Pazartesi":"Pzt","Salı":"Sal","Çarşamba":"Çar","Perşembe":"Per","Cuma":"Cum","Cumartesi":"Cmt","Pazar":"Paz" }
+        },
+        en: {
+            guest: "👤 Guest", login: "Sign in", logout: "Sign out", user: "User", welcome: "Welcome",
+            tabSearch: "🔍 Search", tabFilter: "⚡ Smart Filter", searchPh: "Course code, CRN or title...", all: "All",
+            noConflict: "Only non-conflicting", pickDays: "📅 Pick days",
+            dMon: "Mon", dTue: "Tue", dWed: "Wed", dThu: "Thu", dFri: "Fri",
+            unspec: "Unspecified", unspecTitle: "Courses without day/time info",
+            senior: "🎓 Show senior / graduation courses", yl: "🎓 Show graduate (YL) courses",
+            online: "🌐 Online courses only (Virtual)", list: "🔍 LIST", loading: "Working...",
+            results: "RESULTS", clear: "CLEAR X", myProgram: "MY SCHEDULE", empty: "No courses added yet.",
+            add: "+ ADD", SABIT: "FIXED", ADAY: "CANDIDATE", conflict: "CONFLICT", noTime: "No time info",
+            crnReady: n => `⚡ ${n} CRNs ready`, listEmpty: "⚠️ List empty",
+            dragW: "Drag to resize width • Double-click to reset", dragH: "Drag to resize height • Double-click to reset",
+            local: "💾 Local", localTitle: "Without signing in, your schedule is saved only in this browser.",
+            connecting: "Connecting to Google...", syncing: "☁️ Syncing...", ready: "☁️ Ready",
+            offline: "⚠️ Offline", pending: "⏳ Saving soon...", writing: "🔄 Writing to cloud...",
+            saved: "☁️ Saved", saveError: "⚠️ Save error", loginError: "Sign-in error: ",
+            navList: "Courses", navMap: "Map", navProgram: "Schedule",
+            days: { "Pazartesi":"Monday","Salı":"Tuesday","Çarşamba":"Wednesday","Perşembe":"Thursday","Cuma":"Friday" },
+            daysShort: { "Pazartesi":"Mon","Salı":"Tue","Çarşamba":"Wed","Perşembe":"Thu","Cuma":"Fri","Cumartesi":"Sat","Pazar":"Sun" }
+        }
+    };
+    function detectLang() {
+        const saved = localStorage.getItem("dam_lang");
+        if (saved === "tr" || saved === "en") return saved;
+        return (navigator.language || "tr").toLowerCase().startsWith("tr") ? "tr" : "en";
+    }
+    window.LANG = detectLang();
+    window.t = function(key, ...args) {
+        const v = (I18N[window.LANG] || I18N.tr)[key] ?? I18N.tr[key] ?? key;
+        return typeof v === 'function' ? v(...args) : v;
+    };
+    let SYNC_KEY = null;
+    window.setSync = function(key) {
+        SYNC_KEY = key;
+        const el = document.getElementById('cloud-sync');
+        el.innerText = window.t(key);
+        el.title = key === 'local' ? window.t('localTitle') : '';
+    };
+    window.applyLang = function() {
+        document.documentElement.lang = window.LANG;
+        document.querySelectorAll('[data-i18n]').forEach(el => el.innerText = window.t(el.dataset.i18n));
+        document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = window.t(el.dataset.i18nPh));
+        document.querySelectorAll('[data-i18n-title]').forEach(el => el.title = window.t(el.dataset.i18nTitle));
+        document.getElementById('btn-lang').innerText = window.LANG === 'tr' ? 'EN' : 'TR';
+        if (window.IS_GUEST !== false) document.getElementById('user-name').innerText = window.t('guest');
+        if (SYNC_KEY) window.setSync(SYNC_KEY);
+    };
+    window.toggleLang = function() {
+        window.LANG = window.LANG === 'tr' ? 'en' : 'tr';
+        localStorage.setItem("dam_lang", window.LANG);
+        window.applyLang();
+        renderResultList();
+        window.refreshUI();
+    };
 
     // ---- Yerel kayıt (misafir modu) ----
     window.GUEST_KEY = "itu_dam_data_guest";
@@ -336,7 +450,6 @@
     };
 
     // ---- Saat / gün yardımcıları ----
-    const DAY_SHORT = { "Pazartesi":"Pzt","Salı":"Sal","Çarşamba":"Çar","Perşembe":"Per","Cuma":"Cum","Cumartesi":"Cmt","Pazar":"Paz" };
     function fmtTime(x) {
         const totalMin = Math.round(x * 60);
         return String(Math.floor(totalMin / 60)).padStart(2,'0') + ':' + String(totalMin % 60).padStart(2,'0');
@@ -351,6 +464,8 @@
     }
 
     function init() {
+        window.applyLang();
+        window.setSync('local');
         const sel = document.getElementById('sel-subj');
         const frag = document.createDocumentFragment();
         SUBJ_LIST.forEach(s => {
@@ -393,6 +508,7 @@
         });
 
         initResizers();
+        document.body.classList.add('view-list');
 
         const guest = window.loadLocalProg(window.GUEST_KEY);
         if (guest) window.MY_PROG = guest;
@@ -456,6 +572,17 @@
             root.style.removeProperty('--net-height'); localStorage.removeItem("dam_net_h"); refit();
         });
     }
+
+    // ---- Mobil görünüm (Dersler / Harita / Program) ----
+    const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
+    window.setView = function(view) {
+        document.body.classList.remove('view-list', 'view-map', 'view-program');
+        document.body.classList.add('view-' + view);
+        document.querySelectorAll('.mnav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+        hideNodeSheet();
+        if (view === 'map' && window.NETWORK) setTimeout(() => { window.NETWORK.redraw(); window.NETWORK.fit(); }, 50);
+    };
+    function hideNodeSheet() { document.getElementById('node-sheet').classList.remove('open'); }
 
     window.setMode = function(mode) {
         document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -580,6 +707,8 @@
         drawNetwork(confs);
         drawSchedule(confs);
         updateBookmarklet();
+        const n = Object.keys(window.MY_PROG).length;
+        document.getElementById('mnav-count').innerText = n ? n : '';
     }
 
     function createCard(c, context) {
@@ -587,8 +716,8 @@
         el.className = `card ${context === 'RESULT' ? 'RESULT' : c.t}`;
         el.id = `card-${c.id}`;
         let headerContent = `<div><span class="c-code">${c.k}</span> <span class="c-crn">${c.id}</span></div>` + 
-            (context === 'RESULT' ? `<button class="c-action c-add" onclick="add('${c.id}')">+ EKLE</button>` : `<button class="c-action c-del" onclick="remove('${c.id}')">×</button>`);
-        let footerContent = context === 'RESULT' ? '' : `<div class="card-footer-row"><button class="btn-toggle" onclick="toggleType('${c.id}')">${c.t}</button></div>`;
+            (context === 'RESULT' ? `<button class="c-action c-add" onclick="add('${c.id}')">${window.t('add')}</button>` : `<button class="c-action c-del" onclick="remove('${c.id}')">×</button>`);
+        let footerContent = context === 'RESULT' ? '' : `<div class="card-footer-row"><button class="btn-toggle" onclick="toggleType('${c.id}')">${window.t(c.t)}</button></div>`;
         el.innerHTML = `<div class="card-header-row">${headerContent}</div><div class="card-body-row"><div class="c-name">${c.n}</div><div class="c-prof">👨‍🏫 ${c.i}</div></div>${footerContent}`;
         return el;
     }
@@ -601,7 +730,7 @@
     function renderProgramList() {
         const div = document.getElementById('list-program'); div.innerHTML = "";
         const list = Object.values(window.MY_PROG).sort((a,b) => a.k.localeCompare(b.k));
-        if (list.length === 0) div.innerHTML = '<div class="empty-state">Henüz ders eklenmedi.</div>';
+        if (list.length === 0) div.innerHTML = `<div class="empty-state">${window.t('empty')}</div>`;
         list.forEach(c => div.appendChild(createCard(c, 'PROGRAM')));
     }
 
@@ -624,7 +753,7 @@
 
     function drawSchedule(confs) {
         const grid = document.getElementById('grid'); grid.innerHTML = '<div class="g-head"></div>';
-        DAYS.forEach(d => grid.innerHTML += `<div class="g-head">${d}</div>`);
+        DAYS.forEach(d => grid.innerHTML += `<div class="g-head">${window.t('days')[d]}</div>`);
         for(let i=0; i<26; i++) {
             let h = 8 + Math.floor(i/2), m = i%2===0 ? "00" : "30", row = i + 2;
             if(m==="00") grid.innerHTML += `<div class="g-time" style="grid-row:${row}">${h}:${m}</div>`;
@@ -680,6 +809,18 @@
             if (tip && c) tip.className = 'vis-tooltip tip-' + (confs.includes(c.id) ? 'CONFLICT' : c.t);
         });
         window.NETWORK.on('blurNode', hideNetTooltip);
+        // Mobilde hover yok: baloncuğa dokununca alt kartta göster
+        window.NETWORK.on('click', (p) => {
+            if (!isMobile()) return;
+            const sheet = document.getElementById('node-sheet');
+            const c = p.nodes.length ? window.MY_PROG[p.nodes[0]] : null;
+            if (!c) { hideNodeSheet(); return; }
+            const isConf = confs.includes(c.id);
+            sheet.innerHTML = '';
+            sheet.appendChild(buildTooltip(c, isConf));
+            sheet.style.borderLeftColor = isConf ? 'var(--red)' : (c.t === 'SABIT' ? 'var(--blue)' : 'var(--orange)');
+            sheet.classList.add('open');
+        });
     }
 
     // Kart sadece hover süresince görünür; fare ağ alanından çıkınca da kapanır
@@ -694,11 +835,11 @@
         const el = document.createElement('div');
         const color = isConf ? 'var(--red)' : (c.t === 'SABIT' ? 'var(--blue)' : 'var(--orange)');
         const slots = (c.s || []).length
-            ? c.s.map(sl => `${DAY_SHORT[sl.d] || sl.d} ${fmtTime(sl.b)}–${fmtTime(sl.e)}`).join('<br>')
-            : 'Saat bilgisi yok';
+            ? c.s.map(sl => `${window.t('daysShort')[sl.d] || sl.d} ${fmtTime(sl.b)}–${fmtTime(sl.e)}`).join('<br>')
+            : window.t('noTime');
         el.innerHTML = `
             <div class="card-header-row"><div><span class="c-code">${escapeHtml(c.k)}</span> <span class="c-crn">${escapeHtml(c.id)}</span></div>
-                <span class="tip-badge" style="color:${color}">${isConf ? 'ÇAKIŞMA' : c.t}</span></div>
+                <span class="tip-badge" style="color:${color}">${isConf ? window.t('conflict') : window.t(c.t)}</span></div>
             <div class="card-body-row">
                 <div class="c-name">${escapeHtml(c.n)}</div>
                 <div class="c-prof">👨‍🏫 ${escapeHtml(c.i || '-')}</div>
@@ -712,7 +853,7 @@
         const code = `javascript: !function(){var e=[${list}];let t=document.querySelectorAll("input[type='number']"),n=0;t.forEach(t=>{(function e(t){let n=window.getComputedStyle(t);if("none"===n.display||"hidden"===n.visibility)return!1;let l=t.parentElement;for(;l;){let i=window.getComputedStyle(l);if("none"===i.display||"hidden"===i.visibility)return!1;l=l.parentElement}return!0})(t)&&n<e.length&&(t.value=e[n],t.dispatchEvent(new Event("input",{bubbles:!0})),n++)}),setTimeout(function(){let e=document.querySelector('button[type="submit"]:not([disabled])');e&&e.click(),setTimeout(function(){let e=document.querySelector(".card-footer.d-flex.justify-content-end");if(e){let t=e.getElementsByTagName("button");t.length>1&&t[1].click()}},50)},50)}();`;
         const btn = document.getElementById('bm-link');
         btn.href = code;
-        btn.innerText = list.length ? `⚡ ${Object.values(window.MY_PROG).filter(c=>c.t==="SABIT").length} CRN Hazır` : "⚠️ Liste Boş";
+        btn.innerText = list.length ? window.t('crnReady', Object.values(window.MY_PROG).filter(c=>c.t==="SABIT").length) : window.t('listEmpty');
     }
 
     init();

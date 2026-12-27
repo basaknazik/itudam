@@ -10,6 +10,8 @@
 * **Bulut Kayıt (isteğe bağlı):** Google ile giriş yaparak programınızı cihazlar arası senkronize edebilirsiniz.
 * **Yüksek Lisans Dersleri:** Lisansüstü dersler de listelenir, `KOD (YL)` olarak gösterilir.
 * **Gün Seçimi:** Akıllı filtrede sadece seçtiğiniz günlerdeki dersleri listeleyin.
+* **Türkçe / English:** Üst bardaki düğmeyle dil değiştirilebilir; ilk açılışta tarayıcı diline göre seçilir.
+* **Mobil Uyumlu:** Telefonda alt sekmelerle Dersler / Harita / Program arasında geçiş.
 * **Ayarlanabilir Düzen:** Sol menü ve ağ haritası / takvim bölümü sürüklenerek boyutlandırılabilir.
 
 ## 🔗 Güzel mi?
