@@ -190,6 +190,14 @@ html_template = """
 
         /* ---- Mobil ---- */
         #mobile-nav, #node-sheet { display: none; }
+        #node-sheet.open { display: block; position: fixed; width: 270px; z-index: 300; background: #252526; border: 1px solid #444; border-left: 3px solid var(--blue); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.7); overflow: hidden; animation: slideIn 0.15s ease; }
+        body.sheet-open div.vis-tooltip { display: none !important; }
+        .sheet-actions { display: flex; gap: 6px; padding: 6px 10px 8px; background: rgba(0,0,0,0.2); }
+        .sheet-actions button { margin: 0; padding: 6px; font-size: 11px; border-radius: 4px; background: transparent; border: 1px solid #444; color: #aaa; }
+        .sheet-actions .sa-toggle.SABIT { color: var(--blue); border-color: var(--blue); }
+        .sheet-actions .sa-toggle.ADAY { color: var(--orange); border-color: var(--orange); }
+        .sheet-actions .sa-remove { color: var(--red); border-color: rgba(255,77,77,0.5); }
+        .sheet-actions .sa-remove:hover { background: rgba(255,77,77,0.12); }
         @media (max-width: 768px) {
             #app { flex-direction: column; height: calc(100% - 58px); }
             .resizer-v, .resizer-h { display: none; }
@@ -212,7 +220,7 @@ html_template = """
             .mnav-btn.active { color: var(--blue); }
             .mnav-badge { position: absolute; top: 4px; left: calc(50% + 6px); min-width: 16px; height: 16px; line-height: 16px; padding: 0 4px; border-radius: 8px; background: var(--green); color: white; font-size: 10px; }
             .mnav-badge:empty { display: none; }
-            #node-sheet.open { display: block; position: fixed; left: 10px; right: 10px; bottom: 68px; z-index: 300; background: #252526; border: 1px solid #444; border-left: 3px solid var(--blue); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.7); overflow: hidden; }
+            #node-sheet.open { left: 10px !important; right: 10px; top: auto !important; bottom: 68px; width: auto; }
             div.vis-tooltip { display: none !important; }
         }
     </style>
@@ -448,6 +456,7 @@ html_template = """
             connecting: "Google'a bağlanılıyor...", syncing: "☁️ Senkronize ediliyor...", ready: "☁️ Hazır",
             offline: "⚠️ Offline Mod", pending: "⏳ Kaydedilecek...", writing: "🔄 Buluta yazılıyor...",
             saved: "☁️ Kaydedildi", saveError: "⚠️ Kayıt Hatası", loginError: "Giriş Hatası: ",
+            remove: "🗑 Kaldır", sheetHint: "Tıkla: işlemler • Del: kaldır",
             navList: "Dersler", navMap: "Harita", navProgram: "Program",
             days: { "Pazartesi":"Pazartesi","Salı":"Salı","Çarşamba":"Çarşamba","Perşembe":"Perşembe","Cuma":"Cuma" },
             daysShort: { "Pazartesi":"Pzt","Salı":"Sal","Çarşamba":"Çar","Perşembe":"Per","Cuma":"Cum","Cumartesi":"Cmt","Pazar":"Paz" }
@@ -468,6 +477,7 @@ html_template = """
             connecting: "Connecting to Google...", syncing: "☁️ Syncing...", ready: "☁️ Ready",
             offline: "⚠️ Offline", pending: "⏳ Saving soon...", writing: "🔄 Writing to cloud...",
             saved: "☁️ Saved", saveError: "⚠️ Save error", loginError: "Sign-in error: ",
+            remove: "🗑 Remove", sheetHint: "Click: actions • Del: remove",
             navList: "Courses", navMap: "Map", navProgram: "Schedule",
             days: { "Pazartesi":"Monday","Salı":"Tuesday","Çarşamba":"Wednesday","Perşembe":"Thursday","Cuma":"Friday" },
             daysShort: { "Pazartesi":"Mon","Salı":"Tue","Çarşamba":"Wed","Perşembe":"Thu","Cuma":"Fri","Cumartesi":"Sat","Pazar":"Sun" }
@@ -665,7 +675,48 @@ html_template = """
         hideNodeSheet();
         if (view === 'map' && window.NETWORK) setTimeout(() => { window.NETWORK.redraw(); window.NETWORK.fit(); }, 50);
     };
-    function hideNodeSheet() { document.getElementById('node-sheet').classList.remove('open'); }
+    function hideNodeSheet() { document.getElementById('node-sheet').classList.remove('open'); document.body.classList.remove('sheet-open'); SHEET_ID = null; }
+    let SHEET_ID = null;
+
+    function openNodeSheet(id, confs, x, y) {
+        const c = window.MY_PROG[id]; if (!c) return;
+        const sheet = document.getElementById('node-sheet');
+        const isConf = confs.includes(c.id);
+        sheet.innerHTML = '';
+        sheet.appendChild(buildTooltip(c, isConf));
+        const actions = document.createElement('div');
+        actions.className = 'sheet-actions';
+        actions.innerHTML = `<button class="sa-toggle ${c.t}">${window.t(c.t)}</button><button class="sa-remove">${window.t('remove')}</button>`;
+        actions.querySelector('.sa-toggle').onclick = () => {
+            window.toggleType(id);
+            openNodeSheet(id, analyzeConflicts(), x, y);  // ağ yeniden çizildi, kartı tazele
+        };
+        actions.querySelector('.sa-remove').onclick = () => { hideNodeSheet(); window.remove(id); };
+        sheet.appendChild(actions);
+        sheet.style.borderLeftColor = isConf ? 'var(--red)' : (c.t === 'SABIT' ? 'var(--blue)' : 'var(--orange)');
+        // Masaüstünde tıklanan noktanın yanına yerleştir, ekrandan taşırma
+        const W = 270, H = 190;
+        sheet.style.left = Math.max(8, Math.min(x + 14, window.innerWidth - W - 8)) + 'px';
+        sheet.style.top = Math.max(8, Math.min(y + 14, window.innerHeight - H - 8)) + 'px';
+        sheet.classList.add('open');
+        document.body.classList.add('sheet-open');
+        SHEET_ID = id;
+    }
+
+    // Esc: kartı kapat • Delete/Backspace: seçili baloncuğun dersini kaldır
+    document.addEventListener('keydown', (e) => {
+        if (e.target.matches('input, select, textarea')) return;
+        if (e.key === 'Escape') hideNodeSheet();
+        if ((e.key === 'Delete' || e.key === 'Backspace') && window.NETWORK) {
+            const sel = window.NETWORK.getSelectedNodes();
+            const id = SHEET_ID || sel[0];
+            if (id && window.MY_PROG[id]) { e.preventDefault(); hideNodeSheet(); window.remove(id); }
+        }
+    });
+    // Kart dışına tıklanınca kapansın (ağ alanı kendi click olayıyla yönetiyor)
+    document.addEventListener('mousedown', (e) => {
+        if (!e.target.closest('#node-sheet') && !e.target.closest('#network')) hideNodeSheet();
+    });
 
     window.setMode = function(mode) {
         document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -884,6 +935,7 @@ html_template = """
             if (hit) edges.push({from:arr[i].id, to:arr[j].id, color:{color:"#ff4d4d"}, dashes:true});
         }
         if(window.NETWORK) window.NETWORK.destroy();
+        if (SHEET_ID && !window.MY_PROG[SHEET_ID]) hideNodeSheet();
         window.NETWORK = new vis.Network(document.getElementById('network'), {nodes:new vis.DataSet(nodes), edges:new vis.DataSet(edges)}, {physics:{stabilization:false}, interaction:{hover:true, tooltipDelay:120}});
         // Tooltip kenar rengini ders durumuna göre ayarla
         window.NETWORK.on('hoverNode', (p) => {
@@ -892,17 +944,13 @@ html_template = """
             if (tip && c) tip.className = 'vis-tooltip tip-' + (confs.includes(c.id) ? 'CONFLICT' : c.t);
         });
         window.NETWORK.on('blurNode', hideNetTooltip);
-        // Mobilde hover yok: baloncuğa dokununca alt kartta göster
+        // Baloncuğa tıklayınca (mobilde dokununca) işlem kartı: ders bilgisi + Kaldır / SABİT-ADAY
         window.NETWORK.on('click', (p) => {
-            if (!isMobile()) return;
-            const sheet = document.getElementById('node-sheet');
             const c = p.nodes.length ? window.MY_PROG[p.nodes[0]] : null;
             if (!c) { hideNodeSheet(); return; }
-            const isConf = confs.includes(c.id);
-            sheet.innerHTML = '';
-            sheet.appendChild(buildTooltip(c, isConf));
-            sheet.style.borderLeftColor = isConf ? 'var(--red)' : (c.t === 'SABIT' ? 'var(--blue)' : 'var(--orange)');
-            sheet.classList.add('open');
+            hideNetTooltip();
+            const r = document.getElementById('network').getBoundingClientRect();
+            openNodeSheet(c.id, confs, r.left + p.pointer.DOM.x, r.top + p.pointer.DOM.y);
         });
     }
 
