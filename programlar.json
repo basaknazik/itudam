@@ -1,0 +1,2264 @@
+{
+ "SAO_OL": {
+  "tr": "Siber Güvenlik Analistliği ve Operatörlüğü",
+  "en": "Cyber Security Analyst and Operator",
+  "g": "Siber Güvenlik Meslek Yüksekokulu",
+  "s": 1
+ },
+ "BLG_LS": {
+  "tr": "Bilgisayar Mühendisliği Lisans",
+  "en": "Computer Engineering Undergraduate",
+  "g": "Bilgisayar ve Bilişim Fakültesi",
+  "s": 2
+ },
+ "BLGE_LS": {
+  "tr": "Bilgisayar Mühendisliği (İngilizce) Lisans",
+  "en": "Computer Engineering (English) Undergraduate",
+  "g": "Bilgisayar ve Bilişim Fakültesi",
+  "s": 2
+ },
+ "CES_LS": {
+  "tr": "Bilgisayar Mühendisliği (İngilizce) UOLP (Saraybosna-IUS)",
+  "en": "Computer Engineering (English) DDP (Sarajevo-IUS)",
+  "g": "Bilgisayar ve Bilişim Fakültesi",
+  "s": 2
+ },
+ "SBL_LS": {
+  "tr": "Bilişim Sistemleri Mühendisliği (İngilizce) UOLP (SUNY-Binghamton University)",
+  "en": "Information Systems Engineering (English) DDP (SUNY-Binghamton University)",
+  "g": "Bilgisayar ve Bilişim Fakültesi",
+  "s": 2
+ },
+ "SECE_LS": {
+  "tr": "Siber Güvenlik Mühendisliği (İngilizce) Lisans",
+  "en": "Cyber ​​Security Engineering (English) Undergraduate",
+  "g": "Bilgisayar ve Bilişim Fakültesi",
+  "s": 2
+ },
+ "YZVE_LS": {
+  "tr": "Yapay Zeka ve Veri Mühendisliği (İngilizce) Lisans",
+  "en": "Artificial Intelligence and Data Engineering (English) Undergraduate",
+  "g": "Bilgisayar ve Bilişim Fakültesi",
+  "s": 2
+ },
+ "DUI_LS": {
+  "tr": "Deniz Ulaştırma İşletme Mühendisliği Lisans",
+  "en": "Maritime Transportation Management Engineering Undergraduate",
+  "g": "Denizcilik Fakültesi",
+  "s": 2
+ },
+ "DUIE_LS": {
+  "tr": "Deniz Ulaştırma İşletme Mühendisliği (İngilizce) Lisans",
+  "en": "Maritime Transportation Management Engineering (English) Undergraduate",
+  "g": "Denizcilik Fakültesi",
+  "s": 2
+ },
+ "GMI_LS": {
+  "tr": "Gemi Makinaları İşletme Mühendisliği Lisans",
+  "en": "Marine Engineering Undergraduate",
+  "g": "Denizcilik Fakültesi",
+  "s": 2
+ },
+ "GMIE_LS": {
+  "tr": "Gemi Makinaları İşletme Mühendisliği (İngilizce) Lisans",
+  "en": "Marine Engineering (English) Undergraduate",
+  "g": "Denizcilik Fakültesi",
+  "s": 2
+ },
+ "SDU_LS": {
+  "tr": "Deniz Ulaştırma İşletme Mühendisliği (İngilizce) UOLP (SUNY-Maritime College)",
+  "en": "Maritime Transportation Management Engineering (English) DDP (SUNY-Maritime College)",
+  "g": "Denizcilik Fakültesi",
+  "s": 2
+ },
+ "SGM_LS": {
+  "tr": "Gemi Makinaları İşletme Mühendisliği (İngilizce) UOLP (SUNY-Maritime College)",
+  "en": "Marine Engineering (English) DDP (SUNY-Maritime College)",
+  "g": "Denizcilik Fakültesi",
+  "s": 2
+ },
+ "EHB_LS": {
+  "tr": "Elektronik ve Haberleşme Mühendisliği Lisans",
+  "en": "Electronics and Communication Engineering Undergraduate",
+  "g": "Elektrik - Elektronik Fakültesi",
+  "s": 2
+ },
+ "EHBE_LS": {
+  "tr": "Elektronik ve Haberleşme Mühendisliği (İngilizce) Lisans",
+  "en": "Electronics and Communication Engineering (English) Undergraduate",
+  "g": "Elektrik - Elektronik Fakültesi",
+  "s": 2
+ },
+ "EHN_LS": {
+  "tr": "Elektronik ve Haberleşme Mühendisliği (İngilizce) UOLP (ABD-NJIT)",
+  "en": "Electronics and Communications Engineering (English) DDP (USA-NJIT)",
+  "g": "Elektrik - Elektronik Fakültesi",
+  "s": 2
+ },
+ "EHS_LS": {
+  "tr": "Elektronik ve Haberleşme Mühendisliği (İngilizce) UOLP (Saraybosna-IUS)",
+  "en": "Electronics and Communications Engineering (English) DDP (Sarajevo-IUS)",
+  "g": "Elektrik - Elektronik Fakültesi",
+  "s": 2
+ },
+ "ELE_LS": {
+  "tr": "Elektronik Mühendisliği Lisans",
+  "en": "Electronics Engineering Undergraduate",
+  "g": "Elektrik - Elektronik Fakültesi",
+  "s": 2
+ },
+ "ELK_LS": {
+  "tr": "Elektrik Mühendisliği Lisans",
+  "en": "Electrical Engineering Undergraduate",
+  "g": "Elektrik - Elektronik Fakültesi",
+  "s": 2
+ },
+ "ELKE_LS": {
+  "tr": "Elektrik Mühendisliği (İngilizce) Lisans",
+  "en": "Electrical Engineering (English) Undergraduate",
+  "g": "Elektrik - Elektronik Fakültesi",
+  "s": 2
+ },
+ "ENJ_LS": {
+  "tr": "Enerji",
+  "en": "Energy",
+  "g": "Elektrik - Elektronik Fakültesi",
+  "s": 2
+ },
+ "KOM_LS": {
+  "tr": "Kontrol ve Otomasyon Mühendisliği Lisans",
+  "en": "Control and Automation Engineering Undergraduate",
+  "g": "Elektrik - Elektronik Fakültesi",
+  "s": 2
+ },
+ "KOME_LS": {
+  "tr": "Kontrol ve Otomasyon Mühendisliği (İngilizce) Lisans",
+  "en": "Control and Automation Engineering (English) Undergraduate",
+  "g": "Elektrik - Elektronik Fakültesi",
+  "s": 2
+ },
+ "ROS_LS": {
+  "tr": "Robotik ve Otonom Sistemleri Mühendisliği Lisans",
+  "en": "Robotics and Autonomous Systems Engineering Undergraduate",
+  "g": "Elektrik - Elektronik Fakültesi",
+  "s": 2
+ },
+ "ROSE_LS": {
+  "tr": "Robotik ve Otonom Sistemleri Mühendisliği (İngilizce) Lisans",
+  "en": "Robotics and Autonomous Systems Engineering (English) Undergraduate",
+  "g": "Elektrik - Elektronik Fakültesi",
+  "s": 2
+ },
+ "TEL_LS": {
+  "tr": "Telekomünikasyon Mühendisliği Lisans",
+  "en": "Telecommunication Engineering Undergraduate",
+  "g": "Elektrik - Elektronik Fakültesi",
+  "s": 2
+ },
+ "BIO_LS": {
+  "tr": "Moleküler Biyoloji ve Genetik Lisans",
+  "en": "Molecular Biology and Genetics Undergraduate",
+  "g": "Fen - Edebiyat Fakültesi",
+  "s": 2
+ },
+ "BIOE_LS": {
+  "tr": "Moleküler Biyoloji ve Genetik (İngilizce) Lisans",
+  "en": "Molecular Biology and Genetics (English) Undergraduate",
+  "g": "Fen - Edebiyat Fakültesi",
+  "s": 2
+ },
+ "FIZ_LS": {
+  "tr": "Fizik Mühendisliği Lisans",
+  "en": "Physics Engineering Undergraduate",
+  "g": "Fen - Edebiyat Fakültesi",
+  "s": 2
+ },
+ "FIZE_LS": {
+  "tr": "Fizik Mühendisliği (İngilizce) Lisans",
+  "en": "Physics Engineering (English) Undergraduate",
+  "g": "Fen - Edebiyat Fakültesi",
+  "s": 2
+ },
+ "FZT_LS": {
+  "tr": "Fizik",
+  "en": "Physics",
+  "g": "Fen - Edebiyat Fakültesi",
+  "s": 2
+ },
+ "KIM_LS": {
+  "tr": "Kimya Lisans",
+  "en": "Chemistry Undergraduate",
+  "g": "Fen - Edebiyat Fakültesi",
+  "s": 2
+ },
+ "KIME_LS": {
+  "tr": "Kimya (İngilizce) Lisans",
+  "en": "Chemistry (English) Undergraduate",
+  "g": "Fen - Edebiyat Fakültesi",
+  "s": 2
+ },
+ "MAT_LS": {
+  "tr": "Matematik Mühendisliği Lisans",
+  "en": "Mathematics Engineering Undergraduate",
+  "g": "Fen - Edebiyat Fakültesi",
+  "s": 2
+ },
+ "MATE_LS": {
+  "tr": "Matematik Mühendisliği (İngilizce) Lisans",
+  "en": "Mathematics Engineering (English) Undergraduate",
+  "g": "Fen - Edebiyat Fakültesi",
+  "s": 2
+ },
+ "MTT_LS": {
+  "tr": "Matematik",
+  "en": "Mathematics",
+  "g": "Fen - Edebiyat Fakültesi",
+  "s": 2
+ },
+ "DEN_LS": {
+  "tr": "Gemi ve Deniz Teknolojisi Mühendisliği Lisans",
+  "en": "Shipbuilding and Ocean Engineering Undergraduate",
+  "g": "Gemi İnşaatı ve Deniz Bilimleri Fakültesi",
+  "s": 2
+ },
+ "DENE_LS": {
+  "tr": "Gemi ve Deniz Teknolojisi Mühendisliği (İngilizce) Lisans",
+  "en": "Shipbuilding and Ocean Engineering (English) Undergraduate",
+  "g": "Gemi İnşaatı ve Deniz Bilimleri Fakültesi",
+  "s": 2
+ },
+ "GEM_LS": {
+  "tr": "Gemi İnşaatı ve Gemi Makinaları Mühendisliği Lisans",
+  "en": "Naval Architecture and Marine Engineering Undergraduate",
+  "g": "Gemi İnşaatı ve Deniz Bilimleri Fakültesi",
+  "s": 2
+ },
+ "GEME_LS": {
+  "tr": "Gemi İnşaatı ve Gemi Makinaları Mühendisliği (İngilizce) Lisans",
+  "en": "Naval Architecture and Marine Engineering (English) Undergraduate",
+  "g": "Gemi İnşaatı ve Deniz Bilimleri Fakültesi",
+  "s": 2
+ },
+ "SGI_LS": {
+  "tr": "Gemi İnşaatı ve Gemi Makinaları Mühendisliği (İngilizce) UOLP (UK-Strathclyde)",
+  "en": "Naval Architecture and Marine Engineering (English) DDP (UK-Strathclyde)",
+  "g": "Gemi İnşaatı ve Deniz Bilimleri Fakültesi",
+  "s": 2
+ },
+ "AIN_LS": {
+  "tr": "İnşaat Mühendisliği (İngilizce) UOLP (Azerbaycan-AZMIU)",
+  "en": "Civil Engineering (English) DDP (Azerbaijan-AZMIU)",
+  "g": "İnşaat Fakültesi",
+  "s": 2
+ },
+ "CEV_LS": {
+  "tr": "Çevre Mühendisliği Lisans",
+  "en": "Environmental Engineering Undergraduate",
+  "g": "İnşaat Fakültesi",
+  "s": 2
+ },
+ "CEVE_LS": {
+  "tr": "Çevre Mühendisliği (İngilizce) Lisans",
+  "en": "Environmental Engineering (English) Undergraduate",
+  "g": "İnşaat Fakültesi",
+  "s": 2
+ },
+ "GEO_LS": {
+  "tr": "Geomatik Mühendisliği Lisans",
+  "en": "Geomatics Engineering Undergraduate",
+  "g": "İnşaat Fakültesi",
+  "s": 2
+ },
+ "GEOE_LS": {
+  "tr": "Geomatik Mühendisliği (İngilizce) Lisans",
+  "en": "Geomatics Engineering (English) Undergraduate",
+  "g": "İnşaat Fakültesi",
+  "s": 2
+ },
+ "HTA_LS": {
+  "tr": "Harita Mühendisliği Lisans",
+  "en": "Geomatics Engineering Undergraduate",
+  "g": "İnşaat Fakültesi",
+  "s": 2
+ },
+ "HTAE_LS": {
+  "tr": "Harita Mühendisliği (İngilizce) Lisans",
+  "en": "Geomatics Engineering (English) Undergraduate",
+  "g": "İnşaat Fakültesi",
+  "s": 2
+ },
+ "INS_LS": {
+  "tr": "İnşaat Mühendisliği Lisans",
+  "en": "Civil Engineering Undergraduate",
+  "g": "İnşaat Fakültesi",
+  "s": 2
+ },
+ "INSE_LS": {
+  "tr": "İnşaat Mühendisliği (İngilizce) Lisans",
+  "en": "Civil Engineering (English) Undergraduate",
+  "g": "İnşaat Fakültesi",
+  "s": 2
+ },
+ "SCE_LS": {
+  "tr": "Çevre Mühendisliği (İngilizce) UOLP (SUNY-University at Buffalo)",
+  "en": "Environmental Engineering (English) DDP (SUNY-University at Buffalo)",
+  "g": "İnşaat Fakültesi",
+  "s": 2
+ },
+ "SIN_LS": {
+  "tr": "İnşaat Mühendisliği (İngilizce) UOLP (SUNY-University at Buffalo)",
+  "en": "Civil Engineering (English) DDP (SUNY-University at Buffalo)",
+  "g": "İnşaat Fakültesi",
+  "s": 2
+ },
+ "ECNE_LS": {
+  "tr": "Ekonomi (İngilizce) Lisans",
+  "en": "Economics (English) Undergraduate",
+  "g": "İşletme Fakültesi",
+  "s": 2
+ },
+ "END_LS": {
+  "tr": "Endüstri Mühendisliği Lisans",
+  "en": "Industrial Engineering Undergraduate",
+  "g": "İşletme Fakültesi",
+  "s": 2
+ },
+ "ENDE_LS": {
+  "tr": "Endüstri Mühendisliği (İngilizce) Lisans",
+  "en": "Industrial Engineering (English) Undergraduate",
+  "g": "İşletme Fakültesi",
+  "s": 2
+ },
+ "ESS_LS": {
+  "tr": "Ekonomi (İngilizce) UOLP (Saraybosna-IUS)",
+  "en": "Economics (English) DDP (Sarajevo-IUS)",
+  "g": "İşletme Fakültesi",
+  "s": 2
+ },
+ "IEBE_LS": {
+  "tr": "Endüstri Mühendisliği (İngilizce) (TAU)",
+  "en": "Industrial Engineering (English) (TAU)",
+  "g": "İşletme Fakültesi",
+  "s": 2
+ },
+ "ISL_LS": {
+  "tr": "İşletme Mühendisliği Lisans",
+  "en": "Management Engineering Undergraduate",
+  "g": "İşletme Fakültesi",
+  "s": 2
+ },
+ "ISLE_LS": {
+  "tr": "İşletme Mühendisliği (İngilizce) Lisans",
+  "en": "Management Engineering (English) Undergraduate",
+  "g": "İşletme Fakültesi",
+  "s": 2
+ },
+ "SED_LS": {
+  "tr": "Endüstri Mühendisliği (İngilizce) UOLP (SUNY-Binghamton)",
+  "en": "Industrial Engineering (English) DDP (SUNY-Binghamton)",
+  "g": "İşletme Fakültesi",
+  "s": 2
+ },
+ "SEK_LS": {
+  "tr": "Ekonomi (İngilizce) UOLP (SUNY-New Paltz)",
+  "en": "Economics (English) DDP (SUNY-New Paltz)",
+  "g": "İşletme Fakültesi",
+  "s": 2
+ },
+ "SEN_LS": {
+  "tr": "Endüstri Mühendisliği (İngilizce) UOLP (ABD-SIUE)",
+  "en": "Industrial Engineering (English) DDP (USA-SIUE)",
+  "g": "İşletme Fakültesi",
+  "s": 2
+ },
+ "SIS_LS": {
+  "tr": "İşletme (İngilizce) UOLP (SUNY-New Paltz)",
+  "en": "Business (English) DDP (SUNY-New Paltz)",
+  "g": "İşletme Fakültesi",
+  "s": 2
+ },
+ "VBAE_LS": {
+  "tr": "Veri Bilimi ve Analitiği (İngilizce) Lisans",
+  "en": "Data Science and Analytics (English) Undergraduate",
+  "g": "İşletme Fakültesi",
+  "s": 2
+ },
+ "ARC_LS": {
+  "tr": "Mimarlık (İngilizce) (KKTC) Lisans",
+  "en": "Architecture (English) (TRNC) Undergraduate",
+  "g": "İTÜ-KKTC Eğitim-Araştırma Yerleşkeleri",
+  "s": 2
+ },
+ "CEN_LS": {
+  "tr": "Bilgisayar Mühendisliği (İngilizce) (KKTC) Lisans",
+  "en": "Computer Engineering (English) (TRNC) Undergraduate",
+  "g": "İTÜ-KKTC Eğitim-Araştırma Yerleşkeleri",
+  "s": 2
+ },
+ "EEE_LS": {
+  "tr": "Elektrik - Elektronik Mühendisliği (İngilizce) (KKTC) Lisans",
+  "en": "Electrical - Electronics Engineering (English) (TRNC) Undergraduate",
+  "g": "İTÜ-KKTC Eğitim-Araştırma Yerleşkeleri",
+  "s": 2
+ },
+ "EFN_LS": {
+  "tr": "Ekonomi ve Finans (İngilizce) (KKTC) Lisans",
+  "en": "Economics and Finance (English) (TRNC) Undergraduate",
+  "g": "İTÜ-KKTC Eğitim-Araştırma Yerleşkeleri",
+  "s": 2
+ },
+ "IAD_LS": {
+  "tr": "İç Mimarlık (İngilizce) (KKTC) Lisans",
+  "en": "Interior Architecture (English) (TRNC) Undergraduate",
+  "g": "İTÜ-KKTC Eğitim-Araştırma Yerleşkeleri",
+  "s": 2
+ },
+ "IND_LS": {
+  "tr": "Endüstri Mühendisliği (İngilizce) (KKTC) Lisans",
+  "en": "Industrial Engineering (English) (TRNC) Undergraduate",
+  "g": "İTÜ-KKTC Eğitim-Araştırma Yerleşkeleri",
+  "s": 2
+ },
+ "MEN_LS": {
+  "tr": "Gemi Makinaları İşletme Mühendisliği (İngilizce) (KKTC) Lisans",
+  "en": "Marine Engineering (English) (TRNC) Undergraduate",
+  "g": "İTÜ-KKTC Eğitim-Araştırma Yerleşkeleri",
+  "s": 2
+ },
+ "MMD_LS": {
+  "tr": "Denizcilik İşletmeleri Yönetimi (İngilizce) (KKTC) Lisans",
+  "en": "Maritime Business Management (English) (TRNC) Undergraduate",
+  "g": "İTÜ-KKTC Eğitim-Araştırma Yerleşkeleri",
+  "s": 2
+ },
+ "MTM_LS": {
+  "tr": "Deniz Ulaştırma İşletme Mühendisliği (İngilizce) (KKTC) Lisans",
+  "en": "Maritime Transportation Management Engineering (English) (TRNC) Undergraduate",
+  "g": "İTÜ-KKTC Eğitim-Araştırma Yerleşkeleri",
+  "s": 2
+ },
+ "NAE_LS": {
+  "tr": "Gemi İnşaatı ve Gemi Makinaları Mühendisliği (İngilizce) (KKTC) Lisans",
+  "en": "Naval Architecture and Marine Engineering (English) (TRNC) Undergraduate",
+  "g": "İTÜ-KKTC Eğitim-Araştırma Yerleşkeleri",
+  "s": 2
+ },
+ "BES_LS": {
+  "tr": "Biyomühendislik (İngilizce) UOLP (Saraybosna-IUS)",
+  "en": "Bioengineering (English) DDP (Sarajevo-IUS)",
+  "g": "Kimya - Metalurji Fakültesi",
+  "s": 2
+ },
+ "GID_LS": {
+  "tr": "Gıda Mühendisliği Lisans",
+  "en": "Food Engineering Undergraduate",
+  "g": "Kimya - Metalurji Fakültesi",
+  "s": 2
+ },
+ "GIDE_LS": {
+  "tr": "Gıda Mühendisliği (İngilizce) Lisans",
+  "en": "Food Engineering (English) Undergraduate",
+  "g": "Kimya - Metalurji Fakültesi",
+  "s": 2
+ },
+ "KMM_LS": {
+  "tr": "Kimya Mühendisliği Lisans",
+  "en": "Chemical Engineering Undergraduate",
+  "g": "Kimya - Metalurji Fakültesi",
+  "s": 2
+ },
+ "KMME_LS": {
+  "tr": "Kimya Mühendisliği (İngilizce) Lisans",
+  "en": "Chemical Engineering (English) Undergraduate",
+  "g": "Kimya - Metalurji Fakültesi",
+  "s": 2
+ },
+ "MBI_LS": {
+  "tr": "Biyomühendislik (İngilizce) UOLP (ABD-Montana State University)",
+  "en": "Bioengineering (English) DDP (USA-Montana State University)",
+  "g": "Kimya - Metalurji Fakültesi",
+  "s": 2
+ },
+ "MET_LS": {
+  "tr": "Metalurji ve Malzeme Mühendisliği Lisans",
+  "en": "Metallurgical and Materials Engineering Undergraduate",
+  "g": "Kimya - Metalurji Fakültesi",
+  "s": 2
+ },
+ "METE_LS": {
+  "tr": "Metalurji ve Malzeme Mühendisliği (İngilizce) Lisans",
+  "en": "Metallurgical and Materials Engineering (English) Undergraduate",
+  "g": "Kimya - Metalurji Fakültesi",
+  "s": 2
+ },
+ "CHZ_LS": {
+  "tr": "Cevher Hazırlama Mühendisliği Lisans",
+  "en": "Mineral Processing Engineering Undergraduate",
+  "g": "Maden Fakültesi",
+  "s": 2
+ },
+ "CHZE_LS": {
+  "tr": "Cevher Hazırlama Mühendisliği (İngilizce) Lisans",
+  "en": "Mineral Processing Engineering (English) Undergraduate",
+  "g": "Maden Fakültesi",
+  "s": 2
+ },
+ "JEF_LS": {
+  "tr": "Jeofizik Mühendisliği Lisans",
+  "en": "Geophysical Engineering Undergraduate",
+  "g": "Maden Fakültesi",
+  "s": 2
+ },
+ "JEFE_LS": {
+  "tr": "Jeofizik Mühendisliği (İngilizce) Lisans",
+  "en": "Geophysical Engineering (English) Undergraduate",
+  "g": "Maden Fakültesi",
+  "s": 2
+ },
+ "JEO_LS": {
+  "tr": "Jeoloji Mühendisliği Lisans",
+  "en": "Geological Engineering Undergraduate",
+  "g": "Maden Fakültesi",
+  "s": 2
+ },
+ "JEOE_LS": {
+  "tr": "Jeoloji Mühendisliği (İngilizce) Lisans",
+  "en": "Geological Engineering (English) Undergraduate",
+  "g": "Maden Fakültesi",
+  "s": 2
+ },
+ "MAD_LS": {
+  "tr": "Maden Mühendisliği Lisans",
+  "en": "Mining Engineering Undergraduate",
+  "g": "Maden Fakültesi",
+  "s": 2
+ },
+ "MADE_LS": {
+  "tr": "Maden Mühendisliği (İngilizce) Lisans",
+  "en": "Mining Engineering (English) Undergraduate",
+  "g": "Maden Fakültesi",
+  "s": 2
+ },
+ "PET_LS": {
+  "tr": "Petrol ve Doğal Gaz Mühendisliği Lisans",
+  "en": "Petroleum and Natural Gas Engineering Undergraduate",
+  "g": "Maden Fakültesi",
+  "s": 2
+ },
+ "PETE_LS": {
+  "tr": "Petrol ve Doğal Gaz Mühendisliği (İngilizce) Lisans",
+  "en": "Petroleum and Natural Gas Engineering (English) Undergraduate",
+  "g": "Maden Fakültesi",
+  "s": 2
+ },
+ "IML_LS": {
+  "tr": "İmalat Mühendisliği Lisans",
+  "en": "Manufacturing Engineering Undergraduate",
+  "g": "Makina Fakültesi",
+  "s": 2
+ },
+ "IMLE_LS": {
+  "tr": "İmalat Mühendisliği (İngilizce) Lisans",
+  "en": "Manufacturing Engineering (English) Undergraduate",
+  "g": "Makina Fakültesi",
+  "s": 2
+ },
+ "MAK_LS": {
+  "tr": "Makina Mühendisliği Lisans",
+  "en": "Mechanical Engineering Undergraduate",
+  "g": "Makina Fakültesi",
+  "s": 2
+ },
+ "MAKE_LS": {
+  "tr": "Makina Mühendisliği (İngilizce) Lisans",
+  "en": "Mechanical Engineering (English) Undergraduate",
+  "g": "Makina Fakültesi",
+  "s": 2
+ },
+ "MSS_LS": {
+  "tr": "Makina Mühendisliği (İngilizce) UOLP (Saraybosna-IUS)",
+  "en": "Mechanical Engineering (English) DDP (Saraybosna-IUS)",
+  "g": "Makina Fakültesi",
+  "s": 2
+ },
+ "ENT_LS": {
+  "tr": "Endüstriyel Tasarım Lisans",
+  "en": "Industrial Design Undergraduate",
+  "g": "Mimarlık Fakültesi",
+  "s": 2
+ },
+ "ENTE_LS": {
+  "tr": "Endüstriyel Tasarım (İngilizce) Lisans",
+  "en": "Industrial Design (English) Undergraduate",
+  "g": "Mimarlık Fakültesi",
+  "s": 2
+ },
+ "EUT_LS": {
+  "tr": "Endüstri Ürünleri Tasarımı Lisans",
+  "en": "Industrial Product Design Undergraduate",
+  "g": "Mimarlık Fakültesi",
+  "s": 2
+ },
+ "EUTE_LS": {
+  "tr": "Endüstri Ürünleri Tasarımı (İngilizce) Lisans",
+  "en": "Industrial Product Design (English) Undergraduate",
+  "g": "Mimarlık Fakültesi",
+  "s": 2
+ },
+ "ICM_LS": {
+  "tr": "İç Mimarlık Lisans",
+  "en": "Interior Architecture Undergraduate",
+  "g": "Mimarlık Fakültesi",
+  "s": 2
+ },
+ "MIM_LS": {
+  "tr": "Mimarlık Lisans",
+  "en": "Architecture Undergraduate",
+  "g": "Mimarlık Fakültesi",
+  "s": 2
+ },
+ "MIME_LS": {
+  "tr": "Mimarlık (İngilizce) Lisans",
+  "en": "Architecture (English) Undergraduate",
+  "g": "Mimarlık Fakültesi",
+  "s": 2
+ },
+ "PEM_LS": {
+  "tr": "Peyzaj Mimarlığı Lisans",
+  "en": "Landscape Architecture Undergraduate",
+  "g": "Mimarlık Fakültesi",
+  "s": 2
+ },
+ "PEME_LS": {
+  "tr": "Peyzaj Mimarlığı (İngilizce) Lisans",
+  "en": "Landscape Architecture (English) Undergraduate",
+  "g": "Mimarlık Fakültesi",
+  "s": 2
+ },
+ "SAS_LS": {
+  "tr": "Mimarlık  (İngilizce) UOLP (Saraybosna-IUS)",
+  "en": "Architecture (English) DDP (Sarajevo-IUS)",
+  "g": "Mimarlık Fakültesi",
+  "s": 2
+ },
+ "SBP_LS": {
+  "tr": "Şehir ve Bölge Planlama Lisans",
+  "en": "Urban and Regional Planning Undergraduate",
+  "g": "Mimarlık Fakültesi",
+  "s": 2
+ },
+ "SBPE_LS": {
+  "tr": "Şehir ve Bölge Planlama (İngilizce) Lisans",
+  "en": "Urban and Regional Planning (English) Undergraduate",
+  "g": "Mimarlık Fakültesi",
+  "s": 2
+ },
+ "SMT_LS": {
+  "tr": "Moda Tasarımı (İngilizce) UOLP (SUNY - Fashion Institute of Technology)",
+  "en": "Fashion Design (English) DDP (SUNY - Fashion Institute of Technology)",
+  "g": "Tekstil Teknolojileri ve Tasarımı Fakültesi",
+  "s": 2
+ },
+ "STP_LS": {
+  "tr": "Tekstil Geliştirme ve Pazarlama (İngilizce) UOLP (SUNY-Fashion Institute of Technology)",
+  "en": "Textile Development and Marketing (English) DDP (SUNY-Fashion Institute of Technology)",
+  "g": "Tekstil Teknolojileri ve Tasarımı Fakültesi",
+  "s": 2
+ },
+ "TEK_LS": {
+  "tr": "Tekstil Mühendisliği Lisans",
+  "en": "Textile Engineering Undergraduate",
+  "g": "Tekstil Teknolojileri ve Tasarımı Fakültesi",
+  "s": 2
+ },
+ "TEKE_LS": {
+  "tr": "Tekstil Mühendisliği (İngilizce) Lisans",
+  "en": "Textile Engineering (English) Undergraduate",
+  "g": "Tekstil Teknolojileri ve Tasarımı Fakültesi",
+  "s": 2
+ },
+ "BST_LS": {
+  "tr": "Bestecilik Lisans",
+  "en": "Composition Undergraduate",
+  "g": "Türk Musikisi Devlet Konservatuvarı",
+  "s": 2
+ },
+ "CAB_LS": {
+  "tr": "Çalgı Lisans",
+  "en": "Instruments Undergraduate",
+  "g": "Türk Musikisi Devlet Konservatuvarı",
+  "s": 2
+ },
+ "CEB_LS": {
+  "tr": "Çalgı Eğitimi Lisans",
+  "en": "Instrumental Performance Undergraduate",
+  "g": "Türk Musikisi Devlet Konservatuvarı",
+  "s": 2
+ },
+ "KMP_LS": {
+  "tr": "Kompozisyon Lisans",
+  "en": "Composition Undergraduate",
+  "g": "Türk Musikisi Devlet Konservatuvarı",
+  "s": 2
+ },
+ "MTR_LS": {
+  "tr": "Müzik Teorisi Lisans",
+  "en": "Music Theory Undergraduate",
+  "g": "Türk Musikisi Devlet Konservatuvarı",
+  "s": 2
+ },
+ "MUT_LS": {
+  "tr": "Müzik Teknolojileri Lisans",
+  "en": "Musical Technologies Undergraduate",
+  "g": "Türk Musikisi Devlet Konservatuvarı",
+  "s": 2
+ },
+ "MUZ_LS": {
+  "tr": "Müzikoloji Lisans",
+  "en": "Musicology Undergraduate",
+  "g": "Türk Musikisi Devlet Konservatuvarı",
+  "s": 2
+ },
+ "MUZE_LS": {
+  "tr": "Müzikoloji (İngilizce) Lisans",
+  "en": "Musicology (English) Undergraduate",
+  "g": "Türk Musikisi Devlet Konservatuvarı",
+  "s": 2
+ },
+ "MZT_LS": {
+  "tr": "Müzik Teknolojisi Lisans",
+  "en": "Music Technology Undergraduate",
+  "g": "Türk Musikisi Devlet Konservatuvarı",
+  "s": 2
+ },
+ "SES_LS": {
+  "tr": "Ses Eğitimi Lisans",
+  "en": "Voice Undergraduate",
+  "g": "Türk Musikisi Devlet Konservatuvarı",
+  "s": 2
+ },
+ "SES_TH_LS": {
+  "tr": "Ses Eğitimi (THM) Lisans",
+  "en": "Voice (THM) Undergraduate",
+  "g": "Türk Musikisi Devlet Konservatuvarı",
+  "s": 2
+ },
+ "SES_TS_LS": {
+  "tr": "Ses Eğitimi (TSM) Lisans",
+  "en": "Voice (TSM) Undergraduate",
+  "g": "Türk Musikisi Devlet Konservatuvarı",
+  "s": 2
+ },
+ "THO_LS": {
+  "tr": "Türk Halk Oyunları Lisans",
+  "en": "Turkish Folk Dances Undergraduate",
+  "g": "Türk Musikisi Devlet Konservatuvarı",
+  "s": 2
+ },
+ "IBM_LS": {
+  "tr": "İklim Bilimi ve Meteoroloji Mühendisliği Lisans",
+  "en": "Climate Science and Meteorological Engineering Undergraduate",
+  "g": "Uçak ve Uzay Bilimleri Fakültesi",
+  "s": 2
+ },
+ "MTO_LS": {
+  "tr": "Meteoroloji Mühendisliği Lisans",
+  "en": "Meteorological Engineering Undergraduate",
+  "g": "Uçak ve Uzay Bilimleri Fakültesi",
+  "s": 2
+ },
+ "MTOE_LS": {
+  "tr": "Meteoroloji Mühendisliği (İngilizce) Lisans",
+  "en": "Meteorological Engineering (English) Undergraduate",
+  "g": "Uçak ve Uzay Bilimleri Fakültesi",
+  "s": 2
+ },
+ "UCK_LS": {
+  "tr": "Uçak Mühendisliği Lisans",
+  "en": "Aeronautical Engineering Undergraduate",
+  "g": "Uçak ve Uzay Bilimleri Fakültesi",
+  "s": 2
+ },
+ "UZB_LS": {
+  "tr": "Uzay Mühendisliği Lisans",
+  "en": "Astronautical Engineering Undergraduate",
+  "g": "Uçak ve Uzay Bilimleri Fakültesi",
+  "s": 2
+ },
+ "UZBE_LS": {
+  "tr": "Uzay Mühendisliği (İngilizce) Lisans",
+  "en": "Astronautical Engineering (English) Undergraduate",
+  "g": "Uçak ve Uzay Bilimleri Fakültesi",
+  "s": 2
+ },
+ "AYN_ATY_YL": {
+  "tr": "Afet Yönetimi Yüksek Lisans",
+  "en": "Disaster Management",
+  "g": "Afet Yönetimi Enstitüsü",
+  "s": 3
+ },
+ "DEP_DMY_YL": {
+  "tr": "Deprem Mühendisliği Yüksek Lisans",
+  "en": "Earthquake Engineering MSc",
+  "g": "Afet Yönetimi Enstitüsü",
+  "s": 3
+ },
+ "IDB_YSY_YL": {
+  "tr": "Yer Sistem Bilimi Yüksek Lisans",
+  "en": "Earth System Science MSc",
+  "g": "Avrasya Yer Bilimleri Enstitüsü",
+  "s": 3
+ },
+ "JEO_ATY_YL": {
+  "tr": "Jeoantropoloji (İngilizce) Yüksek Lisans",
+  "en": "Geoanthropology (English) MSc",
+  "g": "Avrasya Yer Bilimleri Enstitüsü",
+  "s": 3
+ },
+ "JEO_JDY_YL": {
+  "tr": "Jeodinamik Yüksek Lisans",
+  "en": "Geodynamics MSc",
+  "g": "Avrasya Yer Bilimleri Enstitüsü",
+  "s": 3
+ },
+ "BBL_BBY_YL": {
+  "tr": "Bilgisayar Bilimleri Yüksek Lisans",
+  "en": "Computer Sciences MSc",
+  "g": "Bilişim Enstitüsü",
+  "s": 3
+ },
+ "BGM_KRY_YL": {
+  "tr": "Bilgi Güvenliği Mühendisliği ve Kriptografi Yüksek Lisans",
+  "en": "Cybersecurity Engineering and Cryptography MSc",
+  "g": "Bilişim Enstitüsü",
+  "s": 3
+ },
+ "BLG_HBY_YL": {
+  "tr": "Bilgi ve Haberleşme Mühendisliği Yüksek Lisans",
+  "en": "Information and Communication Engineering MSc",
+  "g": "Bilişim Enstitüsü",
+  "s": 3
+ },
+ "CBT_CTY_YL": {
+  "tr": "Coğrafi Bilgi Teknolojileri Yüksek Lisans",
+  "en": "Geographical Information Technologies MSc",
+  "g": "Bilişim Enstitüsü",
+  "s": 3
+ },
+ "HBM_HBY_YL": {
+  "tr": "Hesaplamalı Bilim ve Mühendislik Yüksek Lisans",
+  "en": "Computational Science and Engineering MSc",
+  "g": "Bilişim Enstitüsü",
+  "s": 3
+ },
+ "KUA_HT_YL": {
+  "tr": "Kuantum Hesaplama ve Teknolojileri Yüksek Lisans",
+  "en": "Quantum Computing and Technologies MSc",
+  "g": "Bilişim Enstitüsü",
+  "s": 3
+ },
+ "UAH_UAY_YL": {
+  "tr": "Uydu Haberleşmesi ve Uzaktan Algılama Yüksek Lisans",
+  "en": "Satellite Communication and Remote Sensing MSc",
+  "g": "Bilişim Enstitüsü",
+  "s": 3
+ },
+ "EBT_EBY_YL": {
+  "tr": "Enerji Bilim ve Teknoloji Yüksek Lisans",
+  "en": "Energy Science and Technology MSc",
+  "g": "Enerji Enstitüsü",
+  "s": 3
+ },
+ "NEM_NEY_YL": {
+  "tr": "Nükleer Enerji Mühendisliği Yüksek Lisans",
+  "en": "Nuclear Engineering MSc",
+  "g": "Enerji Enstitüsü",
+  "s": 3
+ },
+ "RAD_RDY_YL": {
+  "tr": "Radyasyon Bilim ve Teknoloji Yüksek Lisans",
+  "en": "Radiation Science and Technology MSc",
+  "g": "Enerji Enstitüsü",
+  "s": 3
+ },
+ "SVT_SVY_YL": {
+  "tr": "Savunma Teknolojileri Yüksek Lisans",
+  "en": "Defense Technologies MSc",
+  "g": "Havacılık Enstitüsü",
+  "s": 3
+ },
+ "ADM_AT_YL": {
+  "tr": "Açık Deniz Mühendisliği (İngilizce) Yüksek Lisans",
+  "en": "Offshore Engineering (English) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "ADM_AZ_YL": {
+  "tr": "Açık Deniz Mühendisliği Tezsiz (İngilizce) Yüksek Lisans",
+  "en": "Offshore Engineering Non-Thesis (English) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "AYN_AT_YL": {
+  "tr": "Afet Yönetimi Yüksek Lisans",
+  "en": "Disaster Management MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "AYN_AY_YL": {
+  "tr": "Afet Yönetimi Tezsiz Yüksek Lisans",
+  "en": "Disaster Management Non-Thesis MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "BBL_BB_YL": {
+  "tr": "Bilgisayar Bilimleri Yüksek Lisans",
+  "en": "Computer Sciences MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "BGM_KR_YL": {
+  "tr": "Bilgi Güvenliği Mühendisliği ve Kriptografi Yüksek Lisans",
+  "en": "Cybersecurity Engineering and Cryptography MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "BLG_BG_YL": {
+  "tr": "Bilgisayar Mühendisliği Yüksek Lisans",
+  "en": "Computer Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "BLG_HB_YL": {
+  "tr": "Bilgi ve Haberleşme Mühendisliği Yüksek Lisans",
+  "en": "Information and Communication Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "BTT_BT_YL": {
+  "tr": "Bilim ve Teknoloji Tarihi Yüksek Lisans",
+  "en": "History of Science and Technology MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "BTT_TT_YL": {
+  "tr": "Bilim, Teknoloji ve Toplum Yüksek Lisans",
+  "en": "Science, Technology and Society",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "BVA_IA_YL": {
+  "tr": "Büyük Veri ve İş Analitiği Yüksek Lisans",
+  "en": "Big Data and Business Analitycs MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "CBT_CT_YL": {
+  "tr": "Coğrafi Bilgi Teknolojileri Yüksek Lisans",
+  "en": "Geographical Information Technologies MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "CBY_CB_YL": {
+  "tr": "Çevre Bilimleri Mühendisliği ve Yönetimi Yüksek Lisans",
+  "en": "Environmental Sciences Engineering and Management MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "CEV_CB_YL": {
+  "tr": "Çevre Bilimleri ve Mühendisliği Yüksek Lisans",
+  "en": "Environmental Sciences and Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "CEV_EB_YL": {
+  "tr": "Çevre Biyoteknolojisi (İngilizce) Yüksek Lisans",
+  "en": "Environmental Biotechnology (English) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "CGS_CS_YL": {
+  "tr": "Çalgı-Ses Yüksek Lisans",
+  "en": "Instrument - Voice MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "CVH_CV_YL": {
+  "tr": "Cevher Hazırlama Mühendisliği Yüksek Lisans",
+  "en": "Mineral Processing Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "DEN_DT_YL": {
+  "tr": "Gemi ve Deniz Teknolojisi Mühendisliği Yüksek Lisans",
+  "en": "Shipbuilding and Ocean Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "DEP_DM_YL": {
+  "tr": "Deprem Mühendisliği Yüksek Lisans",
+  "en": "Earthquake Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "DUM_DU_YL": {
+  "tr": "Deniz Ulaştırma Mühendisliği Yüksek Lisans",
+  "en": "Maritime Transportation Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "DZC_DN_YL": {
+  "tr": "Denizcilik Çalışmaları Yüksek Lisans",
+  "en": "Maritime Studies MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "EBT_EB_YL": {
+  "tr": "Enerji Bilim ve Teknoloji Yüksek Lisans",
+  "en": "Energy Science and Technology MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "ELH_BM_YL": {
+  "tr": "Biyomedikal Mühendisliği Yüksek Lisans",
+  "en": "Biomedical Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "ELH_EL_YL": {
+  "tr": "Elektronik Mühendisliği Yüksek Lisans",
+  "en": "Electronics  Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "ELH_TL_YL": {
+  "tr": "Telekomünikasyon Mühendisliği Yüksek Lisans",
+  "en": "Telecommunication Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "ELK_EL_YL": {
+  "tr": "Elektrik Mühendisliği Yüksek Lisans",
+  "en": "Electrical Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "END_EM_YL": {
+  "tr": "Endüstri Mühendisliği Yüksek Lisans",
+  "en": "Industrial Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "END_MY_YL": {
+  "tr": "Mühendislik Yönetimi Yüksek Lisans",
+  "en": "Engineering Management MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "ETY_ET_YL": {
+  "tr": "Endüstriyel Tasarım Yüksek Lisans",
+  "en": "Industrial Design MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "EUT_ET_YL": {
+  "tr": "Endüstri Ürünleri Tasarımı Yüksek Lisans",
+  "en": "Industrial Product Design MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "FIZ_FM_YL": {
+  "tr": "Fizik Mühendisliği Yüksek Lisans",
+  "en": "Physics Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "GAM_OE_YL": {
+  "tr": "Oyun ve Etkileşim Teknolojileri (İngilizce) Yüksek Lisans",
+  "en": "Game and Interaction Technologies (English) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "GDP_GD_YL": {
+  "tr": "Geleneksel Danslar Yüksek Lisans",
+  "en": "Traditional Dances MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "GEM_GI_YL": {
+  "tr": "Gemi İnşaatı ve Gemi Makinaları Mühendisliği Yüksek Lisans",
+  "en": "Naval Architecture and Marine Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "GGP_GG_YL": {
+  "tr": "Gayrimenkul Geliştirme Yüksek Lisans",
+  "en": "Real Estate Development MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "GID_GM_YL": {
+  "tr": "Gıda Mühendisliği Yüksek Lisans",
+  "en": "Food Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "HBM_HB_YL": {
+  "tr": "Hesaplamalı Bilim ve Mühendislik Yüksek Lisans",
+  "en": "Computational Science and Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "ICM_IM_YL": {
+  "tr": "İç Mimarlık (İngilizce) Yüksek Lisans",
+  "en": "Interior Architecture (English) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "IDB_YS_YL": {
+  "tr": "Yer Sistem Bilimi Yüksek Lisans",
+  "en": "Earth System Science MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "IKT_IK_YL": {
+  "tr": "İktisat Yüksek Lisans",
+  "en": "Economics (MA)",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "IKT_IN_YL": {
+  "tr": "İktisat (İngilizce) Yüksek Lisans",
+  "en": "Economics (English) (MA)",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "IMT_IM_YL": {
+  "tr": "İç Mimari Tasarım Uluslararası (IMIAD)  Yüksek Lisans",
+  "en": "Interior Architectural Design International (IMIAD) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "INK_IK_YL": {
+  "tr": "İnsan Kaynakları Yönetimi Yüksek Lisans",
+  "en": "Human Resources Management MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "INS_HS_YL": {
+  "tr": "Hidrolik ve Su Kaynakları Mühendisliği Yüksek Lisans",
+  "en": "Hydraulics and Water Resources Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "INS_UL_YL": {
+  "tr": "Ulaştırma Mühendisliği Yüksek Lisans",
+  "en": "Transport Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "INS_YA_YL": {
+  "tr": "Yapı Mühendisliği Yüksek Lisans",
+  "en": "Structural Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "INS_YI_YL": {
+  "tr": "Yapı İşletmesi Yüksek Lisans",
+  "en": "Construction Management MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "INS_ZG_YL": {
+  "tr": "Zemin Mekaniği ve Geoteknik Mühendisliği Yüksek Lisans",
+  "en": "Soil Mechanics and Geotechnical Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "ISL_IM_YL": {
+  "tr": "İşletme Mühendisliği Yüksek Lisans",
+  "en": "Management Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "ISS_IS_YL": {
+  "tr": "İşletme Tezsiz Yüksek Lisans",
+  "en": "Management Non-Thesis MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "ISS_IT_YL": {
+  "tr": "İşletme Yüksek Lisans",
+  "en": "Management MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "ITT_TT_YL": {
+  "tr": "Yenilikçi Teknik Tekstiller (İngilizce) Yüksek Lisans",
+  "en": "Innovative Technical Textiles (English) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "JDF_GE_YL": {
+  "tr": "Geomatik Mühendisliği Yüksek Lisans",
+  "en": "Geomatics Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "JEF_JF_YL": {
+  "tr": "Jeofizik Mühendisliği Yüksek Lisans",
+  "en": "Geophysics Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "JEO_AT_YL": {
+  "tr": "Jeoantropoloji (İngilizce) Yüksek Lisans",
+  "en": "Geoanthropology (English) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "JEO_JD_YL": {
+  "tr": "Jeodinamik Yüksek Lisans",
+  "en": "Geodynamics MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "JEO_UJ_YL": {
+  "tr": "Jeoloji Mühendisliği Yüksek Lisans",
+  "en": "Geological Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "KBM_KB_YL": {
+  "tr": "Kıyı Bilimleri ve Mühendisliği Yüksek Lisans",
+  "en": "Coastal Sciences and Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "KET_KT_YL": {
+  "tr": "Kentsel Tasarım Yüksek Lisans",
+  "en": "Urban Design MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "KIM_KY_YL": {
+  "tr": "Kimya Yüksek Lisans",
+  "en": "Chemistry MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "KMM_KM_YL": {
+  "tr": "Kimya Mühendisliği Yüksek Lisans",
+  "en": "Chemical Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "KOM_KO_YL": {
+  "tr": "Kontrol ve Otomasyon Mühendisliği Yüksek Lisans",
+  "en": "Control and Automation Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "KTB_KB_YL": {
+  "tr": "Kutup Bilimleri (İngilizce) Yüksek Lisans",
+  "en": "Polar Sciences (English) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MAD_MM_YL": {
+  "tr": "Maden Mühendisliği Yüksek Lisans",
+  "en": "Mining Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MAK_EN_YL": {
+  "tr": "Isı Akışkan Yüksek Lisans",
+  "en": "Heat-Fluid MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MAK_KC_YL": {
+  "tr": "Katı Cisimlerin Mekaniği Yüksek Lisans",
+  "en": "Solid Mechanics MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MAK_KS_YL": {
+  "tr": "Konstrüksiyon Yüksek Lisans",
+  "en": "Mechanical Design MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MAK_MD_YL": {
+  "tr": "Makina Dinamiği, Titreşim ve Akustiği Yüksek Lisans",
+  "en": "Machine Dynamics, Vibration and Accoustics MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MAK_MI_YL": {
+  "tr": "Malzeme ve İmalat Yüksek Lisans",
+  "en": "Materials and Manufacture MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MAK_OT_YL": {
+  "tr": "Otomotiv Yüksek Lisans",
+  "en": "Automotive MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MAK_SD_YL": {
+  "tr": "Sistem Dinamiği ve Kontrol Yüksek Lisans",
+  "en": "System Dynamics and Control MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MAT_MM_YL": {
+  "tr": "Matematik Mühendisliği Yüksek Lisans",
+  "en": "Mathematical Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MBG_MG_YL": {
+  "tr": "Moleküler Biyoloji-Genetik ve Biyoteknoloji Yüksek Lisans",
+  "en": "Molecular Biology-Genetics and Biotechnology MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MBM_MB_YL": {
+  "tr": "Malzeme Bilimi ve Mühendisliği Yüksek Lisans",
+  "en": "Materials Science and Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MDP_MZ_BH": {
+  "tr": "Müzik (İngilizce) Bilimsel Hazırlık",
+  "en": "Music (English) Scientific Preparation",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MDP_MZ_YL": {
+  "tr": "Müzik (İngilizce) Yüksek Lisans",
+  "en": "Music (English) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MET_ML_YL": {
+  "tr": "Malzeme Mühendisliği Yüksek Lisans",
+  "en": "Materials Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MET_SR_YL": {
+  "tr": "Seramik Mühendisliği Yüksek Lisans",
+  "en": "Ceramics Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MET_UT_YL": {
+  "tr": "Üretim Metalurjisi ve Teknolojileri Mühendisliği Yüksek Lisans",
+  "en": "Production Metallurgy and Technologies Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MIM_CY_YL": {
+  "tr": "Çevre Kontrolü ve Yapı Teknolojisi Yüksek Lisans",
+  "en": "Environmental Control and Construction Technologies MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MIM_MS_YL": {
+  "tr": "Mimari Tasarım Yüksek Lisans",
+  "en": "Architectural Design MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MIM_PY_YL": {
+  "tr": "Proje ve Yapım Yönetimi Yüksek Lisans",
+  "en": "Project and Construction Management MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MIM_RT_YL": {
+  "tr": "Restorasyon Yüksek Lisans",
+  "en": "Restoration MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MIM_TA_YL": {
+  "tr": "Mimarlık Tarihi Yüksek Lisans",
+  "en": "Architectural History MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MIM_TM_YL": {
+  "tr": "Mimarlık Tezsiz Yüksek Lisans",
+  "en": "Architecture Non-Thesis MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MIM_TR_YL": {
+  "tr": "Restorasyon Tezsiz Yüksek Lisans",
+  "en": "Restoration Non-Thesis MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MKM_MK_YL": {
+  "tr": "Mekatronik Mühendisliği Yüksek Lisans",
+  "en": "Mechatronics Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MTB_MT_YL": {
+  "tr": "Mimari Tasarımda Bilişim Yüksek Lisans",
+  "en": "Architectural Design Computing MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MTO_MM_YL": {
+  "tr": "Atmosfer Bilimleri Yüksek Lisans",
+  "en": "Atmospheric Sciences MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MZJ_MJ_YL": {
+  "tr": "Müzikoloji Yüksek Lisans",
+  "en": "Musicology MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "MZT_KM_YL": {
+  "tr": "Müzik Teorisi ve Kompozisyon Yüksek Lisans",
+  "en": "Music Theory and Composition MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "NAS_NE_YL": {
+  "tr": "Nano Bilim ve Nano Mühendislik (İngilizce) Yüksek Lisans",
+  "en": "Nano Science and Nano Engineering (English) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "NEM_NE_YL": {
+  "tr": "Nükleer Enerji Mühendisliği Yüksek Lisans",
+  "en": "Nuclear Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "PEM_PM_YL": {
+  "tr": "Peyzaj Mimarlığı Yüksek Lisans",
+  "en": "Landscape Architecture MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "PET_PD_YL": {
+  "tr": "Petrol ve Doğal Gaz Mühendisliği Yüksek Lisans",
+  "en": "Petroleum and Natural Gas Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "PST_PS_YL": {
+  "tr": "Polimer Bilim ve Teknolojisi (İngilizce) Yüksek Lisans",
+  "en": "Polymer Science and Technology (English) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "RAD_RD_YL": {
+  "tr": "Radyasyon Bilim ve Teknoloji Yüksek Lisans",
+  "en": "Radiation Science and Technology MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "RSM_RS_YL": {
+  "tr": "Raylı Sistemler Mühendisliği Yüksek Lisans",
+  "en": "Railway Systems Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "SBP_BP_YL": {
+  "tr": "Bölge Planlama Yüksek Lisans",
+  "en": "Regional Planning MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "SBP_SP_YL": {
+  "tr": "Şehir Planlama Yüksek Lisans",
+  "en": "Urban Planning MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "STR_ST_YL": {
+  "tr": "Sanat Tarihi Yüksek Lisans",
+  "en": "Art History MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "SUS_SU_YL": {
+  "tr": "Sürdürülebilirlik (İngilizce) Yüksek Lisans",
+  "en": "Sustainability (English) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "SVT_ST_YL": {
+  "tr": "Savunma Teknolojileri Yüksek Lisans",
+  "en": "Defense Technologies MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "SVT_SV_YL": {
+  "tr": "Savunma Teknolojileri Yüksek Lisans",
+  "en": "Defense Technologies MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "SYC_SY_YL": {
+  "tr": "Siyaset Çalışmaları (İngilizce) Yüksek Lisans",
+  "en": "Political Studies (English) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "TEK_TK_YL": {
+  "tr": "Tekstil Mühendisliği Yüksek Lisans",
+  "en": "Textile Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "TMP_TM_YL": {
+  "tr": "Türk Müziği (Türkçe) Yüksek Lisans",
+  "en": "Turkish Music  (Turkish) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "UAH_UA_YL": {
+  "tr": "Uydu Haberleşmesi ve Uzaktan Algılama Yüksek Lisans",
+  "en": "Satellite Communication and Remote Sensing MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "UCM_UC_YL": {
+  "tr": "Uçak Mühendisliği (İngilizce) Yüksek Lisans",
+  "en": "Aeronautical Engineering (English) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "UUM_UU_YL": {
+  "tr": "Uçak ve Uzay Mühendisliği Yüksek Lisans",
+  "en": "Aeronautics and Astronautics Engineering MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "UZM_UB_YL": {
+  "tr": "Uzay Mühendisliği  (İngilizce) Yüksek Lisans",
+  "en": "Astronautical Engineering (English) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 3
+ },
+ "BTT_BTY_YL": {
+  "tr": "Bilim ve Teknoloji Tarihi Yüksek Lisans",
+  "en": "History of Science and Technology MSc",
+  "g": "Mühendislik ve Teknoloji Tarihi Enstitüsü",
+  "s": 3
+ },
+ "SFA_SE_YL": {
+  "tr": "Sıfır Atık (İngilizce) Yüksek Lisans",
+  "en": "Zero Waste (English) MSc",
+  "g": "Sıfır Atık Enstitüsü",
+  "s": 3
+ },
+ "SUS_SUY_YL": {
+  "tr": "Sürdürülebilirlik (İngilizce) Yüksek Lisans",
+  "en": "Sustainability (English) MSc",
+  "g": "Sıfır Atık Enstitüsü",
+  "s": 3
+ },
+ "AYN_ABY_DR": {
+  "tr": "Afet Bilimi ve Mühendisliği Doktora",
+  "en": "Disaster Science and Engineering PhD",
+  "g": "Afet Yönetimi Enstitüsü",
+  "s": 4
+ },
+ "DEP_DMY_DR": {
+  "tr": "Deprem Mühendisliği Doktora",
+  "en": "Earthquake Engineering PhD",
+  "g": "Afet Yönetimi Enstitüsü",
+  "s": 4
+ },
+ "IDB_YSY_DR": {
+  "tr": "Yer Sistem Bilimi Doktora",
+  "en": "Earth System Sciences PhD",
+  "g": "Avrasya Yer Bilimleri Enstitüsü",
+  "s": 4
+ },
+ "JEO_JDY_DR": {
+  "tr": "Jeodinamik Doktora",
+  "en": "Geodynamics PhD",
+  "g": "Avrasya Yer Bilimleri Enstitüsü",
+  "s": 4
+ },
+ "BBL_BBY_DR": {
+  "tr": "Bilgisayar Bilimleri Doktora",
+  "en": "Computer Sciences PhD",
+  "g": "Bilişim Enstitüsü",
+  "s": 4
+ },
+ "BGM_KRY_DR": {
+  "tr": "Bilgi Güvenliği Mühendisliği ve Kriptografi Doktora",
+  "en": "Cybersecurity Engineering and Cryptography PhD",
+  "g": "Bilişim Enstitüsü",
+  "s": 4
+ },
+ "BLG_HBY_DR": {
+  "tr": "Bilgi ve Haberleşme Mühendisliği Doktora",
+  "en": "Information and Communication Engineering PhD",
+  "g": "Bilişim Enstitüsü",
+  "s": 4
+ },
+ "CBT_CTY_DR": {
+  "tr": "Coğrafi Bilgi Teknolojileri Doktora",
+  "en": "Geographical Information Technologies PhD",
+  "g": "Bilişim Enstitüsü",
+  "s": 4
+ },
+ "HBM_HBY_DR": {
+  "tr": "Hesaplamalı Bilim ve Mühendislik Doktora",
+  "en": "Computational Science and Engineering PhD",
+  "g": "Bilişim Enstitüsü",
+  "s": 4
+ },
+ "UAH_UAY_DR": {
+  "tr": "Uydu Haberleşmesi ve Uzaktan Algılama Doktora",
+  "en": "Satellite Communication and Remote Sensing PhD",
+  "g": "Bilişim Enstitüsü",
+  "s": 4
+ },
+ "EBT_EBY_DR": {
+  "tr": "Enerji Bilim ve Teknoloji Doktora",
+  "en": "Energy Science and Technology PhD",
+  "g": "Enerji Enstitüsü",
+  "s": 4
+ },
+ "NEM_NEY_DR": {
+  "tr": "Nükleer Enerji Mühendisliği Doktora",
+  "en": "Nuclear Engineering PhD",
+  "g": "Enerji Enstitüsü",
+  "s": 4
+ },
+ "SVT_SVY_DR": {
+  "tr": "Savunma Teknolojileri Doktora",
+  "en": "Defence Technologies PhD",
+  "g": "Havacılık Enstitüsü",
+  "s": 4
+ },
+ "AYN_AB_DR": {
+  "tr": "Afet Bilimi ve Mühendisliği Doktora",
+  "en": "Disaster Science and Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "BBL_BB_DR": {
+  "tr": "Bilgisayar Bilimleri Doktora",
+  "en": "Computer Sciences PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "BGM_KR_DR": {
+  "tr": "Bilgi Güvenliği Mühendisliği ve Kriptografi Doktora",
+  "en": "Cybersecurity Engineering and Cryptography PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "BLG_BG_DR": {
+  "tr": "Bilgisayar Mühendisliği Doktora",
+  "en": "Computer Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "BLG_HB_DR": {
+  "tr": "Bilgi ve Haberleşme Mühendisliği Doktora",
+  "en": "Information and Communication Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "BTT_BT_DR": {
+  "tr": "Bilim ve Teknoloji Tarihi Doktora",
+  "en": "History of Science and Technology PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "CBT_CT_DR": {
+  "tr": "Coğrafi Bilgi Teknolojileri Doktora",
+  "en": "Geographical Information Technologies PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "CBY_CB_DR": {
+  "tr": "Çevre Bilimleri Mühendisliği ve Yönetimi Doktora",
+  "en": "Environmental Sciences Engineering and Management PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "CEV_CB_DR": {
+  "tr": "Çevre Bilimleri ve Mühendisliği Doktora",
+  "en": "Environmental Sciences and Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "CEV_EB_DR": {
+  "tr": "Çevre Biyoteknolojisi (İngilizce) Doktora",
+  "en": "Environmental Biotechnology (English) PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "CVH_CV_DR": {
+  "tr": "Cevher Hazırlama Mühendisliği Doktora",
+  "en": "Mineral Processing Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "DEN_DT_DR": {
+  "tr": "Gemi ve Deniz Teknolojisi Mühendisliği Doktora",
+  "en": "Shipbuilding and Ocean Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "DEP_DM_DR": {
+  "tr": "Deprem Mühendisliği Doktora",
+  "en": "Earthquake Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "DUM_DU_DR": {
+  "tr": "Deniz Ulaştırma Mühendisliği Doktora",
+  "en": "Maritime Transportation Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "DZC_DN_DR": {
+  "tr": "Denizcilik Çalışmaları Doktora",
+  "en": "Maritime Studies PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "EBT_EB_DR": {
+  "tr": "Enerji Bilim ve Teknoloji Doktora",
+  "en": "Energy Science and Technology PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "ELH_BM_DR": {
+  "tr": "Biyomedikal Mühendisliği (İngilizce) Doktora",
+  "en": "Biomedical Engineering (English) PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "ELH_EL_DR": {
+  "tr": "Elektronik Mühendisliği Doktora",
+  "en": "Electronics  Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "ELH_TL_DR": {
+  "tr": "Telekomünikasyon Mühendisliği Doktora",
+  "en": "Telecommunication Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "ELK_EL_DR": {
+  "tr": "Elektrik Mühendisliği Doktora",
+  "en": "Electrical Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "END_EM_DR": {
+  "tr": "Endüstri Mühendisliği Doktora",
+  "en": "Industrial Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "ETY_ET_DR": {
+  "tr": "Endüstriyel Tasarım Doktora",
+  "en": "Endüstriyel Tasarım PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "EUT_ET_DR": {
+  "tr": "Endüstri Ürünleri Tasarımı Doktora",
+  "en": "Industrial Product Design PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "FIZ_FM_DR": {
+  "tr": "Fizik Mühendisliği Doktora",
+  "en": "Physics Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "GEM_GI_DR": {
+  "tr": "Gemi İnşaatı ve Gemi Makinaları Mühendisliği Doktora",
+  "en": "Naval Architecture and Marine Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "GID_GM_DR": {
+  "tr": "Gıda Mühendisliği Doktora",
+  "en": "Food Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "HBM_HB_DR": {
+  "tr": "Hesaplamalı Bilim ve Mühendislik Doktora",
+  "en": "Computational Science and Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "IDB_YS_DR": {
+  "tr": "Yer Sistem Bilimi Doktora",
+  "en": "Earth System Sciences PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "IKT_IK_DR": {
+  "tr": "İktisat Doktora",
+  "en": "Economics PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "IKT_IN_DR": {
+  "tr": "İktisat (İngilizce) Doktora",
+  "en": "Economics (English) (PhD)",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "INS_HS_DR": {
+  "tr": "Hidrolik ve Su Kaynakları Mühendisliği Doktora",
+  "en": "Hydraulics and Water Resources Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "INS_UL_DR": {
+  "tr": "Ulaştırma Mühendisliği Doktora",
+  "en": "Transport Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "INS_YA_DR": {
+  "tr": "Yapı Mühendisliği Doktora",
+  "en": "Structural Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "INS_ZG_DR": {
+  "tr": "Zemin Mekaniği ve Geoteknik Mühendisliği Doktora",
+  "en": "Soil Mechanics and Geotechnical Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "ISL_IM_DR": {
+  "tr": "İşletme Mühendisliği Doktora",
+  "en": "Management Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "ISL_IS_DR": {
+  "tr": "İşletme Doktora",
+  "en": "Management PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "JDF_GE_DR": {
+  "tr": "Geomatik Mühendisliği Doktora",
+  "en": "Geomatics Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "JEF_JF_DR": {
+  "tr": "Jeofizik Mühendisliği Doktora",
+  "en": "Geophysics Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "JEO_JD_DR": {
+  "tr": "Jeodinamik Doktora",
+  "en": "Geodynamics PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "JEO_JM_DR": {
+  "tr": "Jeoloji Mühendisliği Doktora",
+  "en": "Geological Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "KBM_KB_DR": {
+  "tr": "Kıyı Bilimleri ve Mühendisliği Doktora",
+  "en": "Coastal Sciences and Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "KIM_KY_DR": {
+  "tr": "Kimya Doktora",
+  "en": "Chemistry PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "KMM_KM_DR": {
+  "tr": "Kimya Mühendisliği Doktora",
+  "en": "Chemical Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "KOM_KO_DR": {
+  "tr": "Kontrol ve Otomasyon Mühendisliği Doktora",
+  "en": "Control and Automation Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "MAD_MM_DR": {
+  "tr": "Maden Mühendisliği Doktora",
+  "en": "Mining Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "MAK_MK_DR": {
+  "tr": "Makina Mühendisliği Doktora",
+  "en": "Mechanical Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "MAT_MM_DR": {
+  "tr": "Matematik Mühendisliği Doktora",
+  "en": "Mathematical Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "MBG_MG_DR": {
+  "tr": "Moleküler Biyoloji-Genetik ve Biyoteknoloji Doktora",
+  "en": "Molecular Biology-Genetics and Biotechnology PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "MBM_MB_DR": {
+  "tr": "Malzeme Bilimi ve Mühendisliği Doktora",
+  "en": "Materials Science and Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "MDP_MZ_DR": {
+  "tr": "Müzik (İngilizce) Doktora",
+  "en": "Music (English) PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "MET_MM_DR": {
+  "tr": "Metalurji ve Malzeme Mühendisliği Doktora",
+  "en": "Metallurgical and Materials Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "MIM_MS_DR": {
+  "tr": "Mimari Tasarım Doktora",
+  "en": "Architectural Design PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "MIM_PY_DR": {
+  "tr": "Proje ve Yapım Yönetimi Doktora",
+  "en": "Project and Construction Management PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "MIM_RT_DR": {
+  "tr": "Restorasyon Doktora",
+  "en": "Restoration PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "MIM_TA_DR": {
+  "tr": "Mimarlık Tarihi Doktora",
+  "en": "Architectural History PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "MIM_YM_DR": {
+  "tr": "Yapı Bilimleri Doktora",
+  "en": "Construction Sciences PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "MJT_MM_DR": {
+  "tr": "Müzikoloji ve Müzik Teorisi Doktora",
+  "en": "Musicology and Music Theory PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "MKM_MK_DR": {
+  "tr": "Mekatronik Mühendisliği Doktora",
+  "en": "Mechatronics Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "MTB_MT_DR": {
+  "tr": "Mimari Tasarımda Bilişim Doktora",
+  "en": "Architectural Design Computing PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "MTO_MM_DR": {
+  "tr": "Atmosfer Bilimleri Doktora",
+  "en": "Atmospheric Sciences PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "NAS_NE_DR": {
+  "tr": "Nano Bilim ve Nano Mühendislik (İngilizce) Doktora",
+  "en": "Nano Science and Nano Engineering (English) PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "NEM_NE_DR": {
+  "tr": "Nükleer Enerji Mühendisliği Doktora",
+  "en": "Nuclear Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "PEM_PM_DR": {
+  "tr": "Peyzaj Mimarlığı Doktora",
+  "en": "Landscape Architecture PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "PET_PD_DR": {
+  "tr": "Petrol ve Doğal Gaz Mühendisliği Doktora",
+  "en": "Petroleum and Natural Gas Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "PST_PS_DR": {
+  "tr": "Polimer Bilim ve Teknolojisi (İngilizce) Doktora",
+  "en": "Polymer Science and Technology (English) PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "SBP_SB_DR": {
+  "tr": "Şehir ve Bölge Planlama Doktora",
+  "en": "Urban and Regional Planning PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "STR_ST_DR": {
+  "tr": "Sanat Tarihi Doktora",
+  "en": "Art History PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "SVT_SV_DR": {
+  "tr": "Savunma Teknolojileri Doktora",
+  "en": "Defence Technologies PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "SYC_TD_DR": {
+  "tr": "Siyasal ve Toplumsal Düşünceler (İngilizce) Doktora",
+  "en": "Political and Social Thoughts (English) PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "TEK_TK_DR": {
+  "tr": "Tekstil Mühendisliği Doktora",
+  "en": "Textile Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "UAH_UA_DR": {
+  "tr": "Uydu Haberleşmesi ve Uzaktan Algılama Doktora",
+  "en": "Satellite Communication and Remote Sensing PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "UUM_UU_DR": {
+  "tr": "Uçak ve Uzay Mühendisliği Doktora",
+  "en": "Aeronautics and Astronautics Engineering PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "UZM_UB_DR": {
+  "tr": "Uzay Mühendisliği (İngilizce) Doktora",
+  "en": "Astronautical Engineering (English) PhD",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 4
+ },
+ "BTT_BTY_DR": {
+  "tr": "Bilim ve Teknoloji Tarihi Doktora",
+  "en": "History of Science and Technology PhD",
+  "g": "Mühendislik ve Teknoloji Tarihi Enstitüsü",
+  "s": 4
+ },
+ "IYB_IYY_YL": {
+  "tr": "İnşaat Yönetiminde Bilişim Tezsiz (2. Öğretim) Yüksek Lisans",
+  "en": "Information Technologies in Construction Management Non-Thesis MSc",
+  "g": "Bilişim Enstitüsü",
+  "s": 5
+ },
+ "AKB_TYY_YL": {
+  "tr": "Akıllı Bina ve Tesis Yönetimi Tezsiz (2. Öğretim) (Türkçe) Yüksek Lisans",
+  "en": "Smart Buildings and Facilities Management Non-Thesis (Turkish) MSc",
+  "g": "Enerji Enstitüsü",
+  "s": 5
+ },
+ "HAY_YMY_YL": {
+  "tr": "Hava Aracı Yapıları ve Malzemeleri Tezsiz (2. Öğretim) (İngilizce) Yüksek Lisans",
+  "en": "Aerospace and Materials Non-Thesis (English) MSc",
+  "g": "Havacılık Enstitüsü",
+  "s": 5
+ },
+ "HTY_HTY_YL": {
+  "tr": "Hava Taşımacılığı Yönetimi Tezsiz (İngilizce) (2. Öğretim) Yüksek Lisans",
+  "en": "Air Transport Management (English) Non-Thesis MSc",
+  "g": "Havacılık Enstitüsü",
+  "s": 5
+ },
+ "RHA_RTY_YL": {
+  "tr": "Rotorlu Hava Araçları Teknolojileri Tezsiz (2. Öğretim) Yüksek Lisans",
+  "en": "Rotor Aero Vehicles Technologies Non-Thesis MSc",
+  "g": "Havacılık Enstitüsü",
+  "s": 5
+ },
+ "SSI_SVY_YL": {
+  "tr": "Savunma Sanayiinde İşletme Tezsiz (2. Öğretim) (Türkçe) Yüksek Lisans",
+  "en": "Business Administration For Defense Industry Non-Thesis (Turkish) MSc",
+  "g": "Havacılık Enstitüsü",
+  "s": 5
+ },
+ "AKB_TY_YL": {
+  "tr": "Akıllı Bina ve Tesis Yönetimi Tezsiz (2. Öğretim) (Türkçe) Yüksek Lisans",
+  "en": "Smart Buildings and Facilities Management Non-Thesis (Turkish) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "BTK_BT_YL": {
+  "tr": "Bilgi Teknolojileri Tezsiz (2. Öğretim) Yüksek Lisans",
+  "en": "Information Technologies Non-Thesis MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "CTT_CT_YL": {
+  "tr": "Cephe Tasarımı ve Teknolojisi Tezsiz (2. Öğretim) (Türkçe) Yüksek Lisans",
+  "en": "Facade Design and Technology Non-Thesis (Turkish) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "DUY_DU_YL": {
+  "tr": "Deniz Ulaştırma Yönetimi Tezsiz (2. Öğretim) Yüksek Lisans",
+  "en": "Management of Maritime Transportation Non-Thesis MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "DZC_DC_YL": {
+  "tr": "Denizcilik Çalışmaları Tezsiz (2. Öğretim) (Türkçe) Yüksek Lisans",
+  "en": "Maritime Studies Non-Thesis (Turkish) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "GYY_GY_YL": {
+  "tr": "Girişimcilik ve Yenilik Yönetimi Tezsiz (2. Öğretim) Yüksek Lisans",
+  "en": "Entrepreneurship and Innovation Management Non-Thesis MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "HAY_YM_YL": {
+  "tr": "Hava Aracı Yapıları ve Malzemeleri Tezsiz (2. Öğretim) (İngilizce) Yüksek Lisans",
+  "en": "Aerospace and Materials Non-Thesis (English) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "HGP_MY_YL": {
+  "tr": "Hazır Giyim Perakende ve Moda Yönetimi Tezsiz (2. Öğretim) (Türkçe) Yüksek Lisans",
+  "en": "Apparel Retail and Fashion Management Non-Thesis (Turkish) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "HTY_HT_YL": {
+  "tr": "Hava Taşımacılığı Yönetimi Tezsiz (İngilizce) (2. Öğretim) Yüksek Lisans",
+  "en": "Air Transport Management (English) Non-Thesis MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "HUR_HR_YL": {
+  "tr": "İnsan Kaynakları Yönetimi Tezsiz (2. Öğretim) Yüksek Lisans",
+  "en": "Human Resource Management Non-Thesis MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "IPY_IP_YL": {
+  "tr": "İnşaat Projeleri Yönetimi Tezsiz (2. Öğretim) (Türkçe) Yüksek Lisans",
+  "en": "Construction Project Management Non-Thesis (Turkish) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "ISG_IS_YL": {
+  "tr": "İş Sağlığı ve Güvenliği Tezsiz (2. Öğretim) (Türkçe) Yüksek Lisans",
+  "en": "Occupatonal Safety and Health Management Non-Thesis (Turkish) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "IST_IT_YL": {
+  "tr": "İşletme (MBA-İTÜ-KKTC) Tezsiz (2. Öğretim) (İngilizce) Yüksek Lisans",
+  "en": "Business (MBA-İTÜ-TRNC) Non-Thesis (English) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "ITY_IT_YL": {
+  "tr": "İşletme ve Teknoloji Yönetimi Tezsiz (2. Öğretim) (Türkçe) Yüksek Lisans",
+  "en": "Business Administration and Technology Management Non-Thesis (Turkish) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "IYB_IY_YL": {
+  "tr": "İnşaat Yönetiminde Bilişim Tezsiz (2. Öğretim) Yüksek Lisans",
+  "en": "Information Technologies in Construction Management Non-Thesis MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "MBA_IS_YL": {
+  "tr": "Yöneticiler İçin İşletme Tezsiz (2. Öğretim) Yüksek Lisans",
+  "en": "Executive Master Of Business Administration Non-Thesis MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "MHN_MY_YL": {
+  "tr": "Mühendislik Yönetimi Tezsiz (2. Öğretim) Yüksek Lisans",
+  "en": "Engineering Management Non-Thesis MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "MUZ_MU_YL": {
+  "tr": "Müzik Tezsiz (2. Öğretim) (İngilizce) Yüksek Lisans",
+  "en": "Music Non-Thesis (English) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "RHA_RT_YL": {
+  "tr": "Rotorlu Hava Araçları Teknolojileri Tezsiz (2. Öğretim) Yüksek Lisans",
+  "en": "Rotor Aero Vehicles Technologies Non-Thesis MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "SSI_SV_YL": {
+  "tr": "Savunma Sanayiinde İşletme Tezsiz (2. Öğretim) (Türkçe) Yüksek Lisans",
+  "en": "Business Administration For Defense Industry Non-Thesis (Turkish) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "SSY_SS_YL": {
+  "tr": "Sağlık Sistemleri Yönetimi Tezsiz (2. Öğretim) Yüksek Lisans",
+  "en": "Health Systems Management Non-Thesis MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ },
+ "VIA_IA_YL": {
+  "tr": "Büyük Veri ve İş Analitiği Tezsiz (2. Öğretim) (İngilizce) Yüksek Lisans",
+  "en": "Big Data and Business Analytics Non-Thesis (English) MSc",
+  "g": "Lisansüstü Eğitim Enstitüsü",
+  "s": 5
+ }
+}
