@@ -6,7 +6,11 @@
 * **Akıllı Filtre:** Sadece programınızdaki boşluklara uyan dersleri listeler.
 * **Görsel Takvim:** Dersleri haftalık tabloda renkli ve çakışma kontrollü gösterir.
 * **CRN Sihirbazı:** Seçilen derslerin CRN'lerini tek tıkla OBS'ye doldurur.
-* **Bulut Kayıt:** Google ile giriş yaparak programınızı kaydedebilirsiniz.
+* **Girişsiz Kullanım:** Site giriş yapmadan kullanılabilir; program tarayıcıda saklanır.
+* **Bulut Kayıt (isteğe bağlı):** Google ile giriş yaparak programınızı cihazlar arası senkronize edebilirsiniz.
+* **Yüksek Lisans Dersleri:** Lisansüstü dersler de listelenir, `KOD (YL)` olarak gösterilir.
+* **Gün Seçimi:** Akıllı filtrede sadece seçtiğiniz günlerdeki dersleri listeleyin.
+* **Ayarlanabilir Düzen:** Sol menü ve ağ haritası / takvim bölümü sürüklenerek boyutlandırılabilir.
 
 ## 🔗 Güzel mi?
 Siteyi kullanmak için: [www.itudam.com](https://www.itudam.com)

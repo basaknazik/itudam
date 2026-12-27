@@ -41,6 +41,11 @@ def process_data():
         hoca = (item.get("hoca") or "").strip()
         mekan = (item.get("mekan") or "").strip()
         
+        # Lisansüstü dersleri "KOD (YL)" olarak gösterilir
+        is_yl = str(item.get("seviye") or "").upper() == "LU"
+        if is_yl and kod and not kod.endswith("(YL)"):
+            kod = f"{kod} (YL)"
+
         raw_sinif = str(item.get("sinif") or "").strip()
         is_senior = "Detay" in raw_sinif or "Detail" in raw_sinif
 
@@ -53,7 +58,8 @@ def process_data():
                 "m": mekan,
                 "s": [],        
                 "t": "SABIT",
-                "lv4": is_senior 
+                "lv4": is_senior,
+                "yl": is_yl
             }
             subj = kod.split(" ")[0]
             if len(subj) > 1: subjects.add(subj)
@@ -90,17 +96,13 @@ html_template = """
         * { box-sizing: border-box; }
         body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; font-family: 'Inter', sans-serif; background: var(--bg); color: #e0e0e0; }
         
-        #login-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0f0f0f; z-index: 9999; display: flex; justify-content: center; align-items: center; transition: opacity 0.6s ease, visibility 0.6s; }
-        .login-box { width: 360px; padding: 40px; background: #1a1a1a; border: 1px solid #333; border-radius: 12px; text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
-        .login-logo { font-size: 40px; font-weight: 800; color: var(--blue); letter-spacing: -2px; margin-bottom: 5px; }
-        .login-sub { font-size: 12px; color: #666; margin-bottom: 30px; font-family: 'JetBrains Mono'; }
-        .btn-login-main { width: 100%; padding: 12px; background: white; color: black; border: none; border-radius: 6px; font-weight: bold; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 0.2s, background 0.2s; }
-        .btn-login-main:hover { background: #e0e0e0; transform: scale(1.02); }
-        
-        #app { display: flex; width: 100%; height: 100%; opacity: 0; transition: opacity 1s ease; }
-        #sidebar { width: var(--sidebar-width); min-width: var(--sidebar-width); background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 50; }
+        #app { display: flex; width: 100%; height: 100%; }
+        #sidebar { width: var(--sidebar-width); flex-shrink: 0; min-width: 0; background: var(--panel); display: flex; flex-direction: column; z-index: 50; }
         #user-profile-bar { padding: 10px 15px; background: #151515; border-bottom: 1px solid #333; display:flex; align-items:center; gap:10px; font-size:12px; }
         #user-avatar { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--blue); }
+        #user-avatar.guest { display: none; }
+        .btn-login-bar { width: auto; margin: 0; padding: 4px 10px; display: inline-flex; align-items: center; gap: 6px; background: white; color: black; border-radius: 4px; font-size: 11px; font-weight: bold; }
+        .btn-login-bar:hover { background: #e0e0e0; }
         #user-name { flex-grow: 1; font-weight: bold; color: #ddd; }
         #logout-btn { color: var(--red); cursor: pointer; font-size: 10px; border: 1px solid #333; padding: 2px 6px; border-radius: 4px; }
 
@@ -118,6 +120,12 @@ html_template = """
         .btn-find { background: var(--green); color: white; } .btn-find:hover { opacity: 0.9; }
         .checkbox-row { display: flex; align-items: center; font-size: 12px; color: #ccc; margin-bottom: 8px; cursor: pointer; }
         .checkbox-row input { width: auto; margin: 0 8px 0 0; }
+        .day-picker { display: none; gap: 4px; margin: -2px 0 10px 24px; flex-wrap: wrap; }
+        .day-picker.open { display: flex; }
+        .day-chip { position: relative; cursor: pointer; user-select: none; }
+        .day-chip input { position: absolute; opacity: 0; width: 0; height: 0; margin: 0; padding: 0; }
+        .day-chip span { display: inline-block; padding: 4px 9px; border: 1px solid #444; border-radius: 12px; font-size: 11px; color: #888; transition: 0.15s; }
+        .day-chip input:checked + span { border-color: var(--blue); color: var(--blue); background: rgba(77,184,255,0.1); }
         
         #content-area { flex-grow: 1; overflow-y: auto; padding: 10px; background: #1a1a1a; display: flex; flex-direction: column; }
         .section-title { font-size: 11px; font-weight: bold; color: #666; margin: 10px 0 5px 0; padding-left: 5px; border-bottom: 1px solid #333; }
@@ -144,8 +152,23 @@ html_template = """
         .bm-btn:hover { background: rgba(157, 70, 255, 0.1); transform: translateY(-2px); }
         
         #main { flex-grow: 1; display: flex; flex-direction: column; min-width: 0; }
-        #network { height: 35%; border-bottom: 1px solid var(--border); }
-        #schedule { height: 65%; padding: 15px; overflow: auto; background: #141414; }
+        #network { height: var(--net-height, 35%); flex-shrink: 0; }
+        #schedule { flex: 1; min-height: 0; padding: 15px; overflow: auto; background: #141414; }
+
+        /* Boyutlandırma tutamaçları */
+        .resizer-v { width: 5px; flex-shrink: 0; cursor: col-resize; background: var(--border); transition: background 0.15s; }
+        .resizer-h { height: 5px; flex-shrink: 0; cursor: row-resize; background: var(--border); transition: background 0.15s; }
+        .resizer-v:hover, .resizer-h:hover, .resizer-v.dragging, .resizer-h.dragging { background: var(--blue); }
+        body.resizing { user-select: none; }
+        body.resizing.col { cursor: col-resize; } body.resizing.row { cursor: row-resize; }
+        body.resizing #network, body.resizing #schedule { pointer-events: none; }
+
+        /* Baloncuk hover kartı (vis-network tooltip) */
+        div.vis-tooltip { background: #252526 !important; border: 1px solid #444 !important; border-left: 3px solid var(--blue) !important; border-radius: 6px !important; padding: 0 !important; color: #e0e0e0 !important; font-family: 'Inter', sans-serif !important; box-shadow: 0 8px 20px rgba(0,0,0,0.6) !important; white-space: normal !important; max-width: 280px; overflow: hidden; }
+        div.vis-tooltip.tip-ADAY { border-left-color: var(--orange) !important; }
+        div.vis-tooltip.tip-CONFLICT { border-left-color: var(--red) !important; }
+        .tip-slots { font-family: 'JetBrains Mono'; font-size: 10px; color: #aaa; margin-top: 5px; line-height: 1.5; }
+        .tip-badge { font-size: 9px; font-weight: bold; padding: 1px 6px; border-radius: 3px; border: 1px solid currentColor; }
         .grid { display: grid; grid-template-columns: 40px repeat(5, 1fr); grid-template-rows: 30px repeat(26, 1fr); gap: 1px; min-width: 800px; }
         .g-head { background: #222; text-align: center; padding: 5px; font-weight: bold; font-size: 12px; position: sticky; top:0; z-index: 10; border-bottom: 2px solid #333; }
         .g-time { text-align: right; padding-right: 5px; color: #666; font-size: 10px; border-right: 1px solid #333; }
@@ -166,28 +189,16 @@ html_template = """
 </head>
 <body>
 
-<div id="login-overlay">
-    <div class="login-box">
-        <div class="login-logo">DAM</div>
-        <div class="login-sub">Dersimi alabilecek miyim?</div>
-        
-        <button id="btn-google-login" class="btn-login-main">
-            <svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27c3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12.5S6.42 23 12.1 23c5.83 0 8.84-4.15 8.84-11.9z"/></svg>
-            Google ile Giriş
-        </button>
-        
-        <div class="login-footer">
-            <span id="login-status">Sistem hazır. Giriş bekleniyor.</span>
-        </div>
-    </div>
-</div>
-
 <div id="app">
     <div id="sidebar">
-        <div id="user-profile-bar" style="display:none">
-            <img id="user-avatar" src="">
-            <span id="user-name">Kullanıcı</span>
-            <span id="logout-btn" onclick="appLogout()">Çıkış</span>
+        <div id="user-profile-bar">
+            <img id="user-avatar" class="guest" src="" alt="">
+            <span id="user-name">👤 Misafir</span>
+            <button id="btn-google-login" class="btn-login-bar" style="display:none">
+                <svg width="12" height="12" viewBox="0 0 24 24"><path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27c3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12.5S6.42 23 12.1 23c5.83 0 8.84-4.15 8.84-11.9z"/></svg>
+                Giriş Yap
+            </button>
+            <span id="logout-btn" onclick="appLogout()" style="display:none">Çıkış</span>
         </div>
 
         <div class="header">
@@ -209,10 +220,23 @@ html_template = """
                 <select id="sel-subj"><option value="ALL">Tümü</option></select>
                 <label class="checkbox-row"><input type="checkbox" id="chk-clean" checked> Sadece Çakışmayanlar</label>
 
+                <label class="checkbox-row"><input type="checkbox" id="chk-days"> 📅 Gün Seç</label>
+                <div id="day-picker" class="day-picker">
+                    <label class="day-chip"><input type="checkbox" value="Pazartesi"><span>Pzt</span></label>
+                    <label class="day-chip"><input type="checkbox" value="Salı"><span>Sal</span></label>
+                    <label class="day-chip"><input type="checkbox" value="Çarşamba"><span>Çar</span></label>
+                    <label class="day-chip"><input type="checkbox" value="Perşembe"><span>Per</span></label>
+                    <label class="day-chip"><input type="checkbox" value="Cuma"><span>Cum</span></label>
+                </div>
+
                 <label class="checkbox-row" style="color: var(--orange); font-weight:500;">
                     <input type="checkbox" id="chk-senior"> 🎓 4. Sınıf / Bitirme Derslerini Göster
                 </label>
                 
+                <label class="checkbox-row" style="color: var(--purple); font-weight:500;">
+                    <input type="checkbox" id="chk-yl"> 🎓 Yüksek Lisans (YL) Derslerini Göster
+                </label>
+
                 <label class="checkbox-row" style="color: var(--blue);">
                     <input type="checkbox" id="chk-online"> 🌐 Sadece Online Dersler (Virtual/Sanal)
                 </label>
@@ -241,9 +265,11 @@ html_template = """
             <a href="#" id="bm-link" class="bm-btn">⚡ CRN Doldur (Sürükle)</a>
         </div>
     </div>
+    <div class="resizer-v" id="resizer-sidebar" title="Sürükle: genişliği ayarla • Çift tık: sıfırla"></div>
 
     <div id="main">
         <div id="network"></div>
+        <div class="resizer-h" id="resizer-net" title="Sürükle: yüksekliği ayarla • Çift tık: sıfırla"></div>
         <div id="schedule">
             <div class="grid" id="grid"></div>
         </div>
@@ -265,117 +291,95 @@ html_template = """
         measurementId: "G-QPZ0MD160H"
     };
 
-    if(typeof firebaseConfig === 'undefined') {
-        console.error("Firebase Config bulunamadı!");
-        document.getElementById('login-status').innerHTML = "<b style='color:red'>HATA: Config Eksik!</b>";
-    } else {
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        const provider = new GoogleAuthProvider();
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
 
-        function normalizeProgDays(prog) {
-            if (!prog) return {};
-            const map = {
-                "Monday": "Pazartesi", "Mon": "Pazartesi",
-                "Tuesday": "Salı", "Tue": "Salı",
-                "Wednesday": "Çarşamba", "Wed": "Çarşamba",
-                "Thursday": "Perşembe", "Thu": "Perşembe",
-                "Friday": "Cuma", "Fri": "Cuma"
-            };
-            Object.values(prog).forEach(c => {
-                if(c.s) {
-                    c.s.forEach(slot => {
-                        if (map[slot.d]) {
-                            slot.d = map[slot.d];
-                        }
-                    });
-                }
-            });
-            return prog;
+    const syncLabel = document.getElementById('cloud-sync');
+    const loginBtn = document.getElementById('btn-google-login');
+    const logoutBtn = document.getElementById('logout-btn');
+    const avatar = document.getElementById('user-avatar');
+    const userName = document.getElementById('user-name');
+
+    // Misafir modu: giriş yapılmadan site kullanılabilir, program sadece bu tarayıcıda (localStorage) tutulur.
+    function showGuest() {
+        loginBtn.style.display = 'inline-flex';
+        logoutBtn.style.display = 'none';
+        avatar.classList.add('guest');
+        userName.innerText = '👤 Misafir';
+        syncLabel.innerText = '💾 Yerel';
+        syncLabel.title = 'Giriş yapmadan program sadece bu tarayıcıda saklanır.';
+        window.triggerSave = window.guestSave;
+    }
+
+    loginBtn.addEventListener('click', () => {
+        syncLabel.innerText = "Google'a bağlanılıyor...";
+        signInWithPopup(auth, provider).catch((error) => {
+            if (error.code !== 'auth/popup-closed-by-user' && error.code !== 'auth/cancelled-popup-request') {
+                alert("Giriş Hatası: " + error.message);
+            }
+            showGuest();
+        });
+    });
+
+    window.appLogout = () => {
+        signOut(auth).then(() => location.reload());
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+        if (!user) { showGuest(); return; }
+
+        loginBtn.style.display = 'none';
+        logoutBtn.style.display = 'inline';
+        avatar.classList.remove('guest');
+        if (user.photoURL) avatar.src = user.photoURL; else avatar.classList.add('guest');
+        userName.innerText = user.displayName || user.email || 'Kullanıcı';
+        syncLabel.title = '';
+
+        const localKey = `itu_dam_data_${user.uid}`;
+        const guestProg = window.loadLocalProg(window.GUEST_KEY);
+        const localProg = window.loadLocalProg(localKey);
+        if (localProg) { window.MY_PROG = localProg; window.refreshUI(); }
+
+        syncLabel.innerText = "☁️ Senkronize ediliyor...";
+        let cloudProg = null;
+        try {
+            const docSnap = await getDoc(doc(db, "users", user.uid));
+            if (docSnap.exists()) cloudProg = window.normalizeProgDays(docSnap.data().program || {});
+            syncLabel.innerText = "☁️ Hazır";
+        } catch(e) {
+            syncLabel.innerText = "⚠️ Offline Mod";
         }
 
-        document.getElementById('btn-google-login').addEventListener('click', () => {
-            document.getElementById('login-status').innerText = "Google'a bağlanılıyor...";
-            signInWithPopup(auth, provider).catch((error) => {
-                alert("Giriş Hatası: " + error.message);
-                document.getElementById('login-status').innerText = "Giriş başarısız.";
-            });
-        });
+        const merged = window.mergeGuestProgram(guestProg, cloudProg || localProg);
+        const changed = JSON.stringify(merged) !== JSON.stringify(window.MY_PROG);
+        window.MY_PROG = merged;
+        localStorage.setItem(localKey, JSON.stringify(merged));
+        if (changed) window.refreshUI();
 
-        window.appLogout = () => {
-            signOut(auth).then(() => location.reload());
+        let saveTimeout;
+        window.triggerSave = () => {
+            syncLabel.innerText = "⏳ Kaydedilecek...";
+            localStorage.setItem(localKey, JSON.stringify(window.MY_PROG));
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(async () => {
+                syncLabel.innerText = "🔄 Buluta yazılıyor...";
+                try {
+                    await setDoc(doc(db, "users", user.uid), { program: window.MY_PROG, updated: new Date() });
+                    syncLabel.innerText = "☁️ Kaydedildi";
+                    setTimeout(() => syncLabel.innerText = "☁️ Hazır", 2000);
+                } catch(e) {
+                    syncLabel.innerText = "⚠️ Kayıt Hatası";
+                }
+            }, 3000);
         };
 
-        onAuthStateChanged(auth, async (user) => {
-            if (user) {
-                document.getElementById('login-overlay').style.opacity = '0';
-                setTimeout(() => document.getElementById('login-overlay').style.visibility = 'hidden', 600);
-                document.getElementById('app').style.opacity = '1';
-                setTimeout(() => { if(window.NETWORK) window.NETWORK.fit(); }, 600);
-
-                document.getElementById('user-profile-bar').style.display = 'flex';
-                document.getElementById('user-avatar').src = user.photoURL;
-                document.getElementById('user-name').innerText = user.displayName;
-
-                const syncLabel = document.getElementById('cloud-sync');
-                
-                const localKey = `itu_dam_data_${user.uid}`;
-                const localData = localStorage.getItem(localKey);
-                
-                if (localData) {
-                    try {
-                        let parsed = JSON.parse(localData);
-                        window.MY_PROG = normalizeProgDays(parsed); 
-                        console.log("⚡ Veri yerel hafızadan yüklendi.");
-                        window.refreshUI();
-                    } catch(e) { console.error("Local data bozuk"); }
-                }
-
-                syncLabel.innerText = "☁️ Senkronize ediliyor...";
-                const docRef = doc(db, "users", user.uid);
-                
-                try {
-                    const docSnap = await getDoc(docRef);
-                    if (docSnap.exists()) {
-                        let cloudData = docSnap.data().program || {};
-                        cloudData = normalizeProgDays(cloudData); 
-                        
-                        if (JSON.stringify(cloudData) !== JSON.stringify(window.MY_PROG)) {
-                            window.MY_PROG = cloudData;
-                            window.refreshUI();
-                            localStorage.setItem(localKey, JSON.stringify(window.MY_PROG));
-                            console.log("☁️ Veri buluttan güncellendi.");
-                        }
-                    }
-                    syncLabel.innerText = "☁️ Hazır";
-                } catch(e) {
-                    syncLabel.innerText = "⚠️ Offline Mod";
-                }
-
-                let saveTimeout;
-                window.triggerSave = () => {
-                    syncLabel.innerText = "⏳ Kaydedilecek...";
-                    localStorage.setItem(localKey, JSON.stringify(window.MY_PROG));
-                    
-                    clearTimeout(saveTimeout);
-                    saveTimeout = setTimeout(async () => {
-                        syncLabel.innerText = "🔄 Buluta yazılıyor...";
-                        try {
-                            await setDoc(doc(db, "users", user.uid), { 
-                                program: window.MY_PROG,
-                                updated: new Date()
-                            });
-                            syncLabel.innerText = "☁️ Kaydedildi";
-                            setTimeout(() => syncLabel.innerText = "☁️ Hazır", 2000);
-                        } catch(e) {
-                            syncLabel.innerText = "⚠️ Kayıt Hatası";
-                        }
-                    }, 3000); 
-                };
-            }
-        });
-    }
+        // Misafirken eklenen dersler buluttakinde yoksa buluta da yaz
+        if (cloudProg && JSON.stringify(merged) !== JSON.stringify(cloudProg)) window.triggerSave();
+        if (!cloudProg && Object.keys(merged).length) window.triggerSave();
+        localStorage.removeItem(window.GUEST_KEY); // misafir programı hesaba taşındı
+    });
 </script>
 
 <script>
@@ -388,7 +392,45 @@ html_template = """
     window.NETWORK = null;
     const DAYS = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma"];
 
-    window.triggerSave = function() {}; 
+    // ---- Yerel kayıt (misafir modu) ----
+    window.GUEST_KEY = "itu_dam_data_guest";
+    const DAY_MAP_EN = { "Monday":"Pazartesi","Mon":"Pazartesi","Tuesday":"Salı","Tue":"Salı","Wednesday":"Çarşamba","Wed":"Çarşamba","Thursday":"Perşembe","Thu":"Perşembe","Friday":"Cuma","Fri":"Cuma" };
+    window.normalizeProgDays = function(prog) {
+        if (!prog) return {};
+        Object.values(prog).forEach(c => (c.s || []).forEach(slot => { if (DAY_MAP_EN[slot.d]) slot.d = DAY_MAP_EN[slot.d]; }));
+        return prog;
+    };
+    window.loadLocalProg = function(key) {
+        try { const raw = localStorage.getItem(key); return raw ? window.normalizeProgDays(JSON.parse(raw)) : null; }
+        catch(e) { console.error("Yerel veri bozuk:", key); return null; }
+    };
+    window.guestSave = function() {
+        try { localStorage.setItem(window.GUEST_KEY, JSON.stringify(window.MY_PROG)); } catch(e) {}
+    };
+    window.triggerSave = window.guestSave;
+
+    // Giriş yapınca misafirken eklenen derslerle hesaptaki program birleştirilir.
+    // Hesaptaki (bulut) kayıt önceliklidir; misafir programında olup hesapta olmayan dersler eklenir.
+    window.mergeGuestProgram = function(guestProg, accountProg) {
+        const merged = { ...(accountProg || {}) };
+        Object.entries(guestProg || {}).forEach(([id, c]) => { if (!merged[id]) merged[id] = c; });
+        return merged;
+    };
+
+    // ---- Saat / gün yardımcıları ----
+    const DAY_SHORT = { "Pazartesi":"Pzt","Salı":"Sal","Çarşamba":"Çar","Perşembe":"Per","Cuma":"Cum","Cumartesi":"Cmt","Pazar":"Paz" };
+    function fmtTime(x) {
+        const totalMin = Math.round(x * 60);
+        return String(Math.floor(totalMin / 60)).padStart(2,'0') + ':' + String(totalMin % 60).padStart(2,'0');
+    }
+    function escapeHtml(t) { return String(t ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+
+    // Gün filtresi: dersin TÜM oturumları seçili günlerdeyse ders listelenir.
+    // Saati olmayan (zamansız/online) dersler gün seçimi açıkken gösterilmez.
+    function matchesDayFilter(course, selectedDays) {
+        if (!course.s || course.s.length === 0) return false;
+        return course.s.every(slot => selectedDays.includes(slot.d));
+    }
 
     function init() {
         const sel = document.getElementById('sel-subj');
@@ -411,7 +453,90 @@ html_template = """
             });
         }
         
+        // YL tercihi (varsayılan: açık)
+        const chkYl = document.getElementById('chk-yl');
+        chkYl.checked = localStorage.getItem("dam_show_yl") !== "false";
+        chkYl.addEventListener('change', (e) => { localStorage.setItem("dam_show_yl", e.target.checked); runFilter(); });
+
+        // Gün seçimi
+        const chkDays = document.getElementById('chk-days');
+        const picker = document.getElementById('day-picker');
+        const savedDays = JSON.parse(localStorage.getItem("dam_days") || "[]");
+        picker.querySelectorAll('input').forEach(inp => {
+            inp.checked = savedDays.includes(inp.value);
+            inp.addEventListener('change', () => {
+                localStorage.setItem("dam_days", JSON.stringify(getSelectedDays()));
+                if (chkDays.checked) runFilter();
+            });
+        });
+        chkDays.addEventListener('change', () => {
+            picker.classList.toggle('open', chkDays.checked);
+            runFilter();
+        });
+
+        initResizers();
+
+        const guest = window.loadLocalProg(window.GUEST_KEY);
+        if (guest) window.MY_PROG = guest;
         refreshUI();
+    }
+
+    function getSelectedDays() {
+        return [...document.querySelectorAll('#day-picker input:checked')].map(i => i.value);
+    }
+
+    // ---- Boyutlandırılabilir paneller ----
+    function initResizers() {
+        const root = document.documentElement;
+        const savedW = parseInt(localStorage.getItem("dam_sidebar_w"));
+        const savedH = parseInt(localStorage.getItem("dam_net_h"));
+        if (savedW) root.style.setProperty('--sidebar-width', savedW + 'px');
+        if (savedH) root.style.setProperty('--net-height', savedH + 'px');
+
+        const refit = () => { if (window.NETWORK) { window.NETWORK.redraw(); window.NETWORK.fit(); } };
+
+        function makeDraggable(handle, axis, onMove, onEnd, onReset) {
+            handle.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                handle.setPointerCapture(e.pointerId);
+                handle.classList.add('dragging');
+                document.body.classList.add('resizing', axis);
+                const move = (ev) => onMove(ev);
+                const up = () => {
+                    handle.removeEventListener('pointermove', move);
+                    handle.classList.remove('dragging');
+                    document.body.classList.remove('resizing', axis);
+                    onEnd();
+                };
+                handle.addEventListener('pointermove', move);
+                handle.addEventListener('pointerup', up, { once: true });
+                handle.addEventListener('pointercancel', up, { once: true });
+            });
+            handle.addEventListener('dblclick', onReset);
+        }
+
+        const sidebarHandle = document.getElementById('resizer-sidebar');
+        makeDraggable(sidebarHandle, 'col', (e) => {
+            const w = Math.min(Math.max(e.clientX, 260), window.innerWidth * 0.7);
+            root.style.setProperty('--sidebar-width', Math.round(w) + 'px');
+        }, () => {
+            localStorage.setItem("dam_sidebar_w", parseInt(getComputedStyle(document.getElementById('sidebar')).width));
+            refit();
+        }, () => {
+            root.style.removeProperty('--sidebar-width'); localStorage.removeItem("dam_sidebar_w"); refit();
+        });
+
+        const netHandle = document.getElementById('resizer-net');
+        makeDraggable(netHandle, 'row', (e) => {
+            const main = document.getElementById('main').getBoundingClientRect();
+            const h = Math.min(Math.max(e.clientY - main.top, 60), main.height - 120);
+            root.style.setProperty('--net-height', Math.round(h) + 'px');
+        }, () => {
+            localStorage.setItem("dam_net_h", Math.round(document.getElementById('network').getBoundingClientRect().height));
+            refit();
+        }, () => {
+            root.style.removeProperty('--net-height'); localStorage.removeItem("dam_net_h"); refit();
+        });
     }
 
     window.setMode = function(mode) {
@@ -463,6 +588,13 @@ html_template = """
             hits = hits.filter(c => !window.MY_PROG[c.id]);
 
             if (!showSenior) hits = hits.filter(c => c.lv4 !== true);
+
+            if (!document.getElementById('chk-yl').checked) hits = hits.filter(c => !c.yl);
+
+            if (document.getElementById('chk-days').checked) {
+                const days = getSelectedDays();
+                hits = hits.filter(c => matchesDayFilter(c, days));
+            }
 
             if (onlyOnline) {
                 hits = hits.filter(c => {
@@ -613,7 +745,7 @@ html_template = """
         arr.forEach(c => {
             const isConf = confs.includes(c.id), isSabit = c.t === "SABIT";
             let bg = isConf ? (isSabit ? "#ff4d4d" : "#ffaa00") : (isSabit ? "#2e7d32" : "#4caf50");
-            nodes.push({ id: c.id, label: c.k, color: { background: bg, border: "#fff" }, shape: isSabit ? "ellipse" : "circle", font:{color:"white", face:"Inter"} });
+            nodes.push({ id: c.id, label: c.k, title: buildTooltip(c, isConf), color: { background: bg, border: "#fff" }, shape: isSabit ? "ellipse" : "circle", font:{color:"white", face:"Inter"} });
         });
         for(let i=0; i<arr.length; i++) for(let j=i+1; j<arr.length; j++) {
             let hit = false;
@@ -622,7 +754,39 @@ html_template = """
             if (hit) edges.push({from:arr[i].id, to:arr[j].id, color:{color:"#ff4d4d"}, dashes:true});
         }
         if(window.NETWORK) window.NETWORK.destroy();
-        window.NETWORK = new vis.Network(document.getElementById('network'), {nodes:new vis.DataSet(nodes), edges:new vis.DataSet(edges)}, {physics:{stabilization:false}, interaction:{hover:true}});
+        window.NETWORK = new vis.Network(document.getElementById('network'), {nodes:new vis.DataSet(nodes), edges:new vis.DataSet(edges)}, {physics:{stabilization:false}, interaction:{hover:true, tooltipDelay:120}});
+        // Tooltip kenar rengini ders durumuna göre ayarla
+        window.NETWORK.on('hoverNode', (p) => {
+            const tip = document.querySelector('#network .vis-tooltip');
+            const c = window.MY_PROG[p.node];
+            if (tip && c) tip.className = 'vis-tooltip tip-' + (confs.includes(c.id) ? 'CONFLICT' : c.t);
+        });
+        window.NETWORK.on('blurNode', hideNetTooltip);
+    }
+
+    // Kart sadece hover süresince görünür; fare ağ alanından çıkınca da kapanır
+    function hideNetTooltip() {
+        const tip = document.querySelector('#network .vis-tooltip');
+        if (tip) tip.style.visibility = 'hidden';
+    }
+    document.getElementById('network').addEventListener('mouseleave', hideNetTooltip);
+
+    // Baloncuğun üstüne gelince gösterilen ders kartı (sol menüdeki kartla aynı bilgiler)
+    function buildTooltip(c, isConf) {
+        const el = document.createElement('div');
+        const color = isConf ? 'var(--red)' : (c.t === 'SABIT' ? 'var(--blue)' : 'var(--orange)');
+        const slots = (c.s || []).length
+            ? c.s.map(sl => `${DAY_SHORT[sl.d] || sl.d} ${fmtTime(sl.b)}–${fmtTime(sl.e)}`).join('<br>')
+            : 'Saat bilgisi yok';
+        el.innerHTML = `
+            <div class="card-header-row"><div><span class="c-code">${escapeHtml(c.k)}</span> <span class="c-crn">${escapeHtml(c.id)}</span></div>
+                <span class="tip-badge" style="color:${color}">${isConf ? 'ÇAKIŞMA' : c.t}</span></div>
+            <div class="card-body-row">
+                <div class="c-name">${escapeHtml(c.n)}</div>
+                <div class="c-prof">👨‍🏫 ${escapeHtml(c.i || '-')}</div>
+                <div class="tip-slots">${slots}</div>
+            </div>`;
+        return el;
     }
 
     function updateBookmarklet() {
