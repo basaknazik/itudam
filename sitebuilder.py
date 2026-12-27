@@ -6,7 +6,7 @@ import os
 INPUT_JSON = "dersler.json"
 OUTPUT_HTML = "index.html"
 
-# Lisans dışındaki seviyelerde ders kodunun sonuna eklenen kısaltma
+# Tanınan eğitim seviyeleri: Önlisans / Lisans / Lisansüstü / Lisansüstü 2. Öğretim
 SEVIYE_EKI = {"OL": "ÖL", "LS": "", "LU": "YL", "LU2": "YL2"}
 
 def tr_gun_yap(gun_adi):
@@ -47,8 +47,6 @@ def process_data():
         # Seviye: OL (Önlisans) / LS (Lisans) / LU (Lisansüstü) / LU2 (Lisansüstü 2. Öğretim)
         seviye = str(item.get("seviye") or "LS").upper()
         if seviye not in SEVIYE_EKI: seviye = "LS"
-        if SEVIYE_EKI[seviye] and kod:
-            kod = f"{kod} ({SEVIYE_EKI[seviye]})"
 
         raw_sinif = str(item.get("sinif") or "").strip()
         is_senior = "Detay" in raw_sinif or "Detail" in raw_sinif
@@ -526,7 +524,7 @@ html_template = """
             noConflict: "Sadece Çakışmayanlar", pickDays: "📅 Gün Seç",
             dMon: "Pzt", dTue: "Sal", dWed: "Çar", dThu: "Per", dFri: "Cum",
             unspec: "Belirtilmemiş", unspecTitle: "Gün/saat bilgisi olmayan dersler",
-            senior: "🎓 4. Sınıf / Bitirme Derslerini Göster", yl: "🎓 Yüksek Lisans (YL) Derslerini Göster",
+            senior: "🎓 4. Sınıf / Bitirme Derslerini Göster",
             online: "🌐 Sadece Online Dersler (Virtual/Sanal)", list: "🔍 LİSTELE", loading: "İşleniyor...",
             results: "SONUÇLAR", clear: "TEMİZLE X", myProgram: "PROGRAMIM", empty: "Henüz ders eklenmedi.",
             add: "+ EKLE", SABIT: "SABİT", ADAY: "ADAY", conflict: "ÇAKIŞMA", noTime: "Saat bilgisi yok",
@@ -558,7 +556,7 @@ html_template = """
             noConflict: "Only non-conflicting", pickDays: "📅 Pick days",
             dMon: "Mon", dTue: "Tue", dWed: "Wed", dThu: "Thu", dFri: "Fri",
             unspec: "Unspecified", unspecTitle: "Courses without day/time info",
-            senior: "🎓 Show senior / graduation courses", yl: "🎓 Show graduate (YL) courses",
+            senior: "🎓 Show senior / graduation courses",
             online: "🌐 Online courses only (Virtual)", list: "🔍 LIST", loading: "Working...",
             results: "RESULTS", clear: "CLEAR X", myProgram: "MY SCHEDULE", empty: "No courses added yet.",
             add: "+ ADD", SABIT: "FIXED", ADAY: "CANDIDATE", conflict: "CONFLICT", noTime: "No time info",
@@ -626,7 +624,10 @@ html_template = """
     const DAY_MAP_EN = { "Monday":"Pazartesi","Mon":"Pazartesi","Tuesday":"Salı","Tue":"Salı","Wednesday":"Çarşamba","Wed":"Çarşamba","Thursday":"Perşembe","Thu":"Perşembe","Friday":"Cuma","Fri":"Cuma" };
     window.normalizeProgDays = function(prog) {
         if (!prog) return {};
-        Object.values(prog).forEach(c => (c.s || []).forEach(slot => { if (DAY_MAP_EN[slot.d]) slot.d = DAY_MAP_EN[slot.d]; }));
+        Object.values(prog).forEach(c => {
+            (c.s || []).forEach(slot => { if (DAY_MAP_EN[slot.d]) slot.d = DAY_MAP_EN[slot.d]; });
+            if (c.k) c.k = c.k.replace(/ \\((ÖL|YL|YL2)\\)$/, '');   // eski sürümdeki seviye eki
+        });
         return prog;
     };
     window.loadLocalProg = function(key) {
