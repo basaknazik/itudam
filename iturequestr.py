@@ -3,6 +3,7 @@ import json
 import uuid
 import sys
 import time
+from urllib.parse import quote
 from bs4 import BeautifulSoup
 
 # Selenium Kütüphaneleri
@@ -20,6 +21,8 @@ sys.stdout.reconfigure(encoding='utf-8')
 # --- AYARLAR ---
 BASE_URL = "https://obs.itu.edu.tr/public/DersProgram"
 OUTPUT_JSON = "dersler.json"
+PROGRAM_JSON = "programlar.json"
+OBS = "https://obs.itu.edu.tr"
 
 # --- YARDIMCI FONKSİYONLAR ---
 def clean_text(td):
@@ -122,10 +125,13 @@ def seviye_tara(driver, seviye_val, seviye_tag):
                     mekan = cols[3].text.strip()
                     hoca = cols[4].text.strip()
                     sinif = cols[14].text.strip() if len(cols) > 14 else ""
+                    # Sondan 3. sütun: dersi alabilen programlar ("CHZ_LS, MAD_LS, ..." ya da "-" = kısıtlama yok)
+                    prog_raw = cols[12].text.strip() if len(cols) > 12 else ""
+                    programlar = [x.strip() for x in prog_raw.split(",") if x.strip() and x.strip() != "-"]
 
                     gunler = clean_text(cols[6])
                     saatler = clean_text(cols[7])
-                    base = {"crn": crn, "kod": kod, "isim": isim, "hoca": hoca,
+                    base = {"crn": crn, "kod": kod, "isim": isim, "hoca": hoca, "programlar": programlar,
                             "mekan": mekan, "sinif": sinif, "seviye": seviye_tag}
 
                     if not gunler:
@@ -145,6 +151,38 @@ def seviye_tara(driver, seviye_val, seviye_tag):
             time.sleep(0.05)
         except Exception: continue
     return dersler
+
+def program_listesi_cek(driver):
+    """ OBS'deki program kodu listelerini (her seviye, TR + EN ad) programlar.json'a yazar. """
+    sonuc = {}
+    for culture, dil in (("tr-TR", "tr"), ("en-US", "en")):
+        for seviye_id in range(1, 9):
+            url = f"{OBS}/public/GenelTanimlamalar/ProgramKodlariList?programSeviyeTipiId={seviye_id}"
+            try:
+                driver.get(f"{OBS}/public/Home/SetLanguageSettings?culture={culture}&returnUrl=" +
+                           quote(f"~/GenelTanimlamalar/ProgramKodlariList?programSeviyeTipiId={seviye_id}", safe=""))
+                time.sleep(1)
+                if "ProgramKodlariList" not in driver.current_url:
+                    driver.get(url); time.sleep(1)
+                soup = BeautifulSoup(driver.page_source, "html.parser")
+                grup = ""
+                for tr in soup.select("table tr"):
+                    tds = tr.find_all("td")
+                    if len(tds) == 1:
+                        grup = tds[0].get_text(" ", strip=True)
+                    elif len(tds) >= 2:
+                        kod = tds[0].get_text(strip=True)
+                        ad = tds[1].get_text(" ", strip=True)
+                        if not kod: continue
+                        p = sonuc.setdefault(kod, {"tr": "", "en": "", "g": "", "s": seviye_id})
+                        p[dil] = ad
+                        if dil == "tr" and grup: p["g"] = grup
+            except Exception as e:
+                print(f"⚠️ Program listesi alınamadı ({culture}, {seviye_id}): {e}")
+    print(f"📚 {len(sonuc)} program kodu okundu.")
+    if sonuc:
+        with open(PROGRAM_JSON, "w", encoding="utf-8") as f:
+            json.dump(sonuc, f, ensure_ascii=False, indent=1)
 
 def main():
     print("🌍 Tarayıcı başlatılıyor...")
@@ -191,6 +229,9 @@ def main():
                 continue
             time.sleep(3)
             tum_dersler.extend(seviye_tara(driver, seviye_val, seviye_tag))
+
+        # Program kodu listeleri (dil ayarını değiştirdiği için en sona bırakıldı)
+        program_listesi_cek(driver)
 
     except Exception as e:
         print(f"\n🔥 Genel Hata: {e}")

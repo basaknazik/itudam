@@ -5,6 +5,7 @@ import os
 # --- AYARLAR ---
 INPUT_JSON = "dersler.json"
 OUTPUT_HTML = "index.html"
+PROGRAM_JSON = "programlar.json"
 
 # Tanınan eğitim seviyeleri: Önlisans / Lisans / Lisansüstü / Lisansüstü 2. Öğretim
 SEVIYE_EKI = {"OL": "ÖL", "LS": "", "LU": "YL", "LU2": "YL2"}
@@ -25,14 +26,15 @@ def tr_gun_yap(gun_adi):
 def process_data():
     if not os.path.exists(INPUT_JSON):
         print(f"❌ HATA: {INPUT_JSON} bulunamadı!")
-        return None, None
+        return None, None, None, None
 
     with open(INPUT_JSON, "r", encoding="utf-8") as f:
         try: raw_data = json.load(f)
-        except: return None, None
+        except: return None, None, None, None
 
     courses_map = {}
     subjects = set()
+    restr_index = {}   # aynı program listesi tek kez saklanır: tuple -> sıra no
 
     for item in raw_data:
         raw_crn = str(item.get("crn") or "").strip()
@@ -51,6 +53,9 @@ def process_data():
         raw_sinif = str(item.get("sinif") or "").strip()
         is_senior = "Detay" in raw_sinif or "Detail" in raw_sinif
 
+        # Dersi alabilen programlar (boşsa kısıtlama yok)
+        progs = tuple(sorted(set(item.get("programlar") or [])))
+
         if crn not in courses_map:
             courses_map[crn] = {
                 "id": crn, 
@@ -62,6 +67,8 @@ def process_data():
                 "lv4": is_senior,
                 "sv": [seviye]
             }
+            if progs:
+                courses_map[crn]["r"] = restr_index.setdefault(progs, len(restr_index))
             subj = kod.split(" ")[0]
             if len(subj) > 1: subjects.add(subj)
         else:
@@ -80,7 +87,22 @@ def process_data():
                 courses_map[crn]["s"].append({ "d": gun_tr, "b": b_val, "e": e_val })
             except: pass 
 
-    return json.dumps(list(courses_map.values()), ensure_ascii=False), json.dumps(sorted(list(subjects)), ensure_ascii=False)
+    restr_list = [list(t) for t, _ in sorted(restr_index.items(), key=lambda x: x[1])]
+
+    # Program adları (scraper'ın yazdığı programlar.json); listede olmayan kodlar adsız eklenir
+    programs = {}
+    if os.path.exists(PROGRAM_JSON):
+        try:
+            with open(PROGRAM_JSON, "r", encoding="utf-8") as f: programs = json.load(f)
+        except Exception: programs = {}
+    for t in restr_list:
+        for code in t: programs.setdefault(code, {"tr": "", "en": "", "g": ""})
+    programs = {k: {"tr": v.get("tr", ""), "en": v.get("en", ""), "g": v.get("g", "")} for k, v in programs.items()}
+
+    return (json.dumps(list(courses_map.values()), ensure_ascii=False, separators=(",", ":")),
+            json.dumps(sorted(list(subjects)), ensure_ascii=False),
+            json.dumps(restr_list, ensure_ascii=False, separators=(",", ":")),
+            json.dumps(programs, ensure_ascii=False, separators=(",", ":")))
 
 # HTML ŞABLONU
 html_template = """
@@ -214,6 +236,8 @@ html_template = """
         .tag-box { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px; background: #2a2a2a; border: 1px solid #444; border-radius: 6px; cursor: text; }
         .tag-box:focus-within { border-color: var(--blue); }
         .tag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 9px; background: rgba(77,184,255,0.12); border: 1px solid rgba(77,184,255,0.5); color: var(--blue); border-radius: 14px; font-size: 12px; font-weight: 600; font-family: 'JetBrains Mono'; }
+        .tag-prog { font-family: 'Inter'; font-weight: 500; border-color: rgba(157,70,255,0.6); background: rgba(157,70,255,0.14); color: #c9a6ff; }
+        .tag-prog button { color: #c9a6ff; }
         .tag button { width: 18px; height: 18px; margin: 0; padding: 0; border-radius: 50%; background: transparent; color: var(--blue); font-size: 13px; line-height: 16px; }
         .tag button:hover { background: var(--red); color: #fff; }
         .tag-box input { flex: 1; min-width: 120px; width: auto; margin: 0; padding: 4px; background: transparent; border: none; font-family: 'JetBrains Mono'; text-transform: uppercase; }
@@ -578,6 +602,8 @@ html_template = """
 <script>
     const RAW_DB = {db_placeholder};
     const SUBJ_LIST = {subj_placeholder};
+    const RESTR = {restr_placeholder};     // [["CHZ_LS","MAD_LS",...], ...]  ders.r = buradaki sıra
+    const PROGRAMS = {prog_placeholder};   // { "CHZ_LS": { tr, en, g }, ... }
     
     window.MY_PROG = {};
     let RESULT_LIST = [];
@@ -609,6 +635,8 @@ html_template = """
             prefsWelcome: "👋 Hoş geldin!", prefsTitle: "⚙️ Tercihlerim",
             prefsSub: "Hangi eğitim seviyelerinden, hangi kodlardaki derslere bakmak istiyorsun? Sadece seçtiklerin listelenir; bu ekranı istediğin zaman profiline basarak açıp değiştirebilirsin.",
             prefsStart: "Başla →", prefsSave: "Kaydet", prefsNeedLevel: "En az bir eğitim seviyesi seçmelisin.",
+            myPrograms: "🎓 Programım", progPh: "Bölümünü yaz: cevher, makina, CHZ...",
+            progHint: "Programını seçersen sadece senin alabildiğin şubeler listelenir. Çift anadal / yan dal için birden fazla seçebilirsin.",
             tagPh: "Kod yaz: MAK, KIM, FIZ...", tagHint: "Kod eklemezsen bu seviyedeki tüm kodlar görünür.",
             codesCount: n => `${n} kod`, coursesCount: n => `${n} ders`,
             lvOL: "Önlisans", lvLS: "Lisans", lvLU: "Lisansüstü", lvLU2: "Lisansüstü 2. Öğretim",
@@ -647,6 +675,8 @@ html_template = """
             prefsWelcome: "👋 Welcome!", prefsTitle: "⚙️ My preferences",
             prefsSub: "Which education levels and which subject codes do you want to see courses from? Only your picks are listed; open this screen any time by clicking your profile.",
             prefsStart: "Start →", prefsSave: "Save", prefsNeedLevel: "Pick at least one education level.",
+            myPrograms: "🎓 My program", progPh: "Type your program: mineral, mechanical, CHZ...",
+            progHint: "If you pick your program, only the sections you are allowed to take are listed. Pick more than one for a double major / minor.",
             tagPh: "Type a code: MAK, KIM, FIZ...", tagHint: "If you add no codes, all codes of this level are shown.",
             codesCount: n => `${n} codes`, coursesCount: n => `${n} courses`,
             lvOL: "Associate", lvLS: "Undergraduate", lvLU: "Graduate", lvLU2: "Graduate (2nd Education)",
@@ -754,7 +784,8 @@ html_template = """
         const levels = LEVELS.filter(l => (st.levels || []).includes(l));
         const subjects = {};
         LEVELS.forEach(l => subjects[l] = [...new Set(((st.subjects || {})[l] || []).map(x => String(x).toUpperCase()))].sort());
-        return { levels: levels.length ? levels : [...LEVELS], subjects };
+        const programs = [...new Set((st.programs || []).map(x => String(x).toUpperCase()))].sort();
+        return { levels: levels.length ? levels : [...LEVELS], subjects, programs };
     }
     function loadSettings() {
         try { return normalizeSettings(JSON.parse(localStorage.getItem("dam_settings") || "{}")); }
@@ -775,7 +806,14 @@ html_template = """
     function allowedIn(c, lvl) {
         if (!(c.sv || ["LS"]).includes(lvl) || !window.SETTINGS.levels.includes(lvl)) return false;
         const codes = window.SETTINGS.subjects[lvl];
-        return !codes.length || codes.includes(subjOf(c));
+        if (codes.length && !codes.includes(subjOf(c))) return false;
+        return canTake(c);
+    }
+    // Program kısıtı: program seçilmemişse ya da şubede kısıt yoksa herkes alabilir
+    function canTake(c) {
+        const mine = window.SETTINGS.programs;
+        if (!mine.length || c.r === undefined) return true;
+        return RESTR[c.r].some(p => mine.includes(p));
     }
     const inMyLevels = (c) => window.SETTINGS.levels.some(l => allowedIn(c, l));
 
@@ -812,9 +850,70 @@ html_template = """
         if (e.target.id === 'prefs-overlay') window.closePrefs();
     });
 
+    // Türkçe karakterleri ve büyük/küçük harfi yok sayan arama anahtarı
+    const fold = (t) => String(t || '').toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
+    const progName = (code) => { const p = PROGRAMS[code] || {}; return (window.LANG === 'en' ? (p.en || p.tr) : (p.tr || p.en)) || ''; };
+    // Sadece en az bir derste kısıt olarak geçen programlar seçilebilir
+    const USED_PROGS = new Set(RESTR.flat());
+    const PROG_SEARCH = [...USED_PROGS].map(code => {
+        const p = PROGRAMS[code] || {};
+        return { code, key: fold([code, p.tr, p.en].join(' ')) };
+    });
+
+    function renderPrefPrograms(box) {
+        const sec = document.createElement('div');
+        sec.className = 'pm-level on pm-prog';
+        sec.innerHTML = `
+            <div class="pm-lv-head" style="cursor:default"><b>${window.t('myPrograms')}</b></div>
+            <div class="pm-body">
+                <div class="tag-box"><input type="text" placeholder="${window.t('progPh')}" autocomplete="off" spellcheck="false" style="text-transform:none"></div>
+                <div class="sugg"></div>
+                <div class="pm-hint">${window.t('progHint')}</div>
+            </div>`;
+        const tagBox = sec.querySelector('.tag-box'), input = tagBox.querySelector('input'), sugg = sec.querySelector('.sugg');
+        const label = (code) => progName(code) ? `${progName(code)} · ${code}` : code;
+        function drawTags() {
+            tagBox.querySelectorAll('.tag').forEach(t => t.remove());
+            DRAFT.programs.forEach(code => {
+                const tag = document.createElement('span');
+                tag.className = 'tag tag-prog';
+                tag.title = code;
+                tag.innerHTML = `${escapeHtml(label(code))}<button type="button" aria-label="kaldır">×</button>`;
+                tag.querySelector('button').onclick = (e) => { e.stopPropagation(); DRAFT.programs = DRAFT.programs.filter(x => x !== code); drawTags(); drawSugg(); };
+                tagBox.insertBefore(tag, input);
+            });
+        }
+        function matches() {
+            const words = fold(input.value).split(/\\s+/).filter(Boolean);
+            if (!words.length) return [];
+            return PROG_SEARCH.filter(p => !DRAFT.programs.includes(p.code) && words.every(w => p.key.includes(w)))
+                .sort((a, b) => (!!progName(b.code)) - (!!progName(a.code)) || a.code.localeCompare(b.code)).slice(0, 8).map(p => p.code);
+        }
+        function add(code) {
+            if (!code || DRAFT.programs.includes(code)) return;
+            DRAFT.programs = [...DRAFT.programs, code].sort();
+            input.value = ''; drawTags(); drawSugg(); input.focus();
+        }
+        function drawSugg() {
+            const list = matches();
+            sugg.innerHTML = list.map((code, i) => `<button type="button" class="${i === 0 ? 'hl' : ''}" data-k="${code}" style="font-family:Inter">${escapeHtml(label(code))}</button>`).join('');
+            sugg.querySelectorAll('button').forEach(b => b.onclick = () => add(b.dataset.k));
+        }
+        tagBox.addEventListener('click', () => input.focus());
+        input.addEventListener('input', drawSugg);
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); add(matches()[0]); }
+            else if (e.key === 'Backspace' && !input.value && DRAFT.programs.length) { DRAFT.programs = DRAFT.programs.slice(0, -1); drawTags(); drawSugg(); }
+            else if (e.key === 'Escape') { e.stopPropagation(); window.closePrefs(); }
+        });
+        drawTags();
+        box.appendChild(sec);
+    }
+
     function renderPrefLevels() {
         const box = document.getElementById('pm-levels');
         box.innerHTML = '';
+        if (USED_PROGS.size) renderPrefPrograms(box);
         LEVELS.forEach(l => {
             const all = SUBJ_BY_LEVEL[l];
             const total = Object.keys(all).length;
@@ -1439,11 +1538,12 @@ html_template = """
 """
 
 def build():
-    data_json, subj_json = process_data()
+    data_json, subj_json, restr_json, prog_json = process_data()
     if not data_json: return
-    
+
     with open(OUTPUT_HTML, "w", encoding="utf-8") as f:
-        f.write(html_template.replace("{db_placeholder}", data_json).replace("{subj_placeholder}", subj_json))
+        f.write(html_template.replace("{db_placeholder}", data_json).replace("{subj_placeholder}", subj_json)
+                .replace("{restr_placeholder}", restr_json).replace("{prog_placeholder}", prog_json))
     
     print(f"✅ {OUTPUT_HTML} oluşturuldu!")
 
