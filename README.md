@@ -8,7 +8,8 @@
 * **CRN Sihirbazı:** Seçilen derslerin CRN'lerini tek tıkla OBS'ye doldurur.
 * **Girişsiz Kullanım:** Site giriş yapmadan kullanılabilir; program tarayıcıda saklanır.
 * **Bulut Kayıt (isteğe bağlı):** Google ile giriş yaparak programınızı cihazlar arası senkronize edebilirsiniz.
-* **Tüm Eğitim Seviyeleri:** Önlisans, Lisans, Lisansüstü ve Lisansüstü 2. Öğretim dersleri. ⚙️ Ayarlar'dan hangilerini göreceğinizi seçin; birden fazla seçerseniz Akıllı Filtre'de eğitim seçimi çıkar.
+* **Tüm Eğitim Seviyeleri:** Önlisans, Lisans, Lisansüstü ve Lisansüstü 2. Öğretim dersleri.
+* **Kişisel Tercihler:** İlk girişte (ve profilinize tıklayınca) her eğitim seviyesi için görmek istediğiniz bölüm kodlarını seçersiniz; sadece onlar listelenir. Birden fazla seviye seçerseniz Akıllı Filtre'de eğitim seçimi çıkar.
 * **Gün Seçimi:** Akıllı filtrede sadece seçtiğiniz günlerdeki dersleri listeleyin.
 * **Türkçe / English:** Üst bardaki düğmeyle dil değiştirilebilir; ilk açılışta tarayıcı diline göre seçilir.
 * **Mobil Uyumlu:** Telefonda alt sekmelerle Dersler / Harita / Program arasında geçiş.

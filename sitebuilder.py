@@ -190,16 +190,47 @@ html_template = """
         #cloud-sync { font-size:10px; color:#666; margin-left:5px; }
         .btn-lang { width: auto; margin: 0; padding: 3px 7px; background: transparent; border: 1px solid #444; color: #aaa; border-radius: 4px; font-size: 10px; font-family: 'JetBrains Mono'; }
         #sidebar { position: relative; }
-        #settings-panel { display: none; padding: 8px 15px 8px; background: #151515; border-bottom: 1px solid var(--border); }
-        #set-levels { margin: 0 0 6px 0; }
-        .set-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .set-link { font-size: 10px; color: #888; text-decoration: none; white-space: nowrap; }
-        .set-link:hover { color: var(--blue); }
-        .btn-danger { margin: 8px 0 0; padding: 6px; font-size: 11px; background: transparent; border: 1px solid rgba(255,77,77,0.45); color: var(--red); }
+        #user-name, #user-avatar { cursor: pointer; }
+        #user-name:hover { color: var(--blue); }
+
+        /* ---- Tercihler ekranı (ilk giriş + profil) ---- */
+        #prefs-overlay { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.72); backdrop-filter: blur(3px); align-items: center; justify-content: center; padding: 20px; }
+        #prefs-overlay.open { display: flex; }
+        #prefs-modal { width: 100%; max-width: 560px; max-height: 100%; display: flex; flex-direction: column; background: #1b1b1b; border: 1px solid #3a3a3a; border-radius: 12px; box-shadow: 0 30px 70px rgba(0,0,0,0.6); animation: slideIn 0.2s ease; }
+        .pm-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 18px 20px 4px; }
+        .pm-title { font-size: 18px; font-weight: 800; color: var(--blue); }
+        .pm-x { width: auto; margin: 0; padding: 2px 8px; background: transparent; color: #777; font-size: 20px; line-height: 1; }
+        .pm-x:hover { color: #fff; }
+        .pm-sub { padding: 0 20px 12px; font-size: 12px; color: #999; line-height: 1.5; }
+        #pm-levels { overflow-y: auto; padding: 0 20px; }
+        .pm-level { border: 1px solid #333; border-radius: 8px; margin-bottom: 10px; background: #202020; }
+        .pm-level.on { border-color: rgba(77,184,255,0.45); }
+        .pm-lv-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer; font-size: 13px; color: #ddd; margin: 0; }
+        .pm-lv-head input { width: auto; margin: 0; }
+        .pm-lv-head b { flex: 1; }
+        .pm-count { font-size: 10px; color: #777; font-family: 'JetBrains Mono'; }
+        .pm-body { display: none; padding: 0 12px 12px; }
+        .pm-level.on .pm-body { display: block; }
+        .tag-box { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px; background: #2a2a2a; border: 1px solid #444; border-radius: 6px; cursor: text; }
+        .tag-box:focus-within { border-color: var(--blue); }
+        .tag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 9px; background: rgba(77,184,255,0.12); border: 1px solid rgba(77,184,255,0.5); color: var(--blue); border-radius: 14px; font-size: 12px; font-weight: 600; font-family: 'JetBrains Mono'; }
+        .tag button { width: 18px; height: 18px; margin: 0; padding: 0; border-radius: 50%; background: transparent; color: var(--blue); font-size: 13px; line-height: 16px; }
+        .tag button:hover { background: var(--red); color: #fff; }
+        .tag-box input { flex: 1; min-width: 120px; width: auto; margin: 0; padding: 4px; background: transparent; border: none; font-family: 'JetBrains Mono'; text-transform: uppercase; }
+        .tag-box input::placeholder { text-transform: none; font-family: 'Inter'; }
+        .sugg { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+        .sugg button { width: auto; margin: 0; padding: 4px 9px; font-size: 11px; font-weight: 600; background: #2a2a2a; border: 1px solid #444; color: #bbb; border-radius: 14px; font-family: 'JetBrains Mono'; }
+        .sugg button:hover, .sugg button.hl { border-color: var(--blue); color: var(--blue); }
+        .sugg button small { color: #666; font-weight: 400; margin-left: 4px; }
+        .pm-hint { font-size: 10px; color: #777; margin-top: 6px; }
+        .pm-foot { display: flex; align-items: center; gap: 10px; padding: 14px 20px 18px; border-top: 1px solid #2c2c2c; margin-top: 6px; flex-wrap: wrap; }
+        .pm-foot .btn-find { width: auto; margin: 0 0 0 auto; padding: 10px 22px; }
+        .pm-link { font-size: 11px; color: #888; text-decoration: none; }
+        .pm-link:hover { color: var(--blue); }
+        .pm-err { width: 100%; font-size: 11px; color: var(--orange); display: none; }
+        .btn-danger { margin: 0; width: auto; padding: 6px 10px; font-size: 11px; background: transparent; border: 1px solid rgba(255,77,77,0.45); color: var(--red); }
         .btn-danger:hover { background: rgba(255,77,77,0.12); }
-        #btn-settings .caret { display: inline-block; transition: transform 0.2s; }
-        #btn-settings.active .caret { transform: rotate(180deg); }
-        #login-pop { display: none; position: absolute; top: 46px; left: 10px; right: 10px; z-index: 400; background: #202020; border: 1px solid #444; border-radius: 8px; padding: 12px 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.7); animation: slideIn 0.15s ease; }
+        #login-pop { display: none; position: absolute; top: 46px; left: 10px; right: 10px; z-index: 1100; background: #202020; border: 1px solid #444; border-radius: 8px; padding: 12px 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.7); animation: slideIn 0.15s ease; }
         #login-pop.open { display: block; }
         .lp-title { font-size: 13px; font-weight: 700; color: #ddd; margin-bottom: 8px; }
         .lp-text { font-size: 11px; color: #aaa; line-height: 1.5; }
@@ -208,10 +239,6 @@ html_template = """
         .lp-actions { display: flex; gap: 8px; margin-top: 10px; }
         .lp-actions .btn-login-bar { flex: 1; justify-content: center; padding: 8px; }
         .lp-close { width: auto; margin: 0; padding: 8px 12px; font-size: 11px; background: transparent; border: 1px solid #444; color: #aaa; }
-        #settings-panel.open { display: block; animation: slideIn 0.15s ease; }
-        .set-label { font-size: 11px; color: #888; margin-bottom: 6px; }
-        .set-hint { font-size: 10px; color: #666; margin-top: 4px; }
-        #btn-settings.active { border-color: var(--blue); color: var(--blue); }
         #sel-level.need { border-color: var(--orange); box-shadow: 0 0 0 2px rgba(255,170,0,0.25); }
         .btn-lang:hover { border-color: var(--blue); color: var(--blue); }
 
@@ -226,6 +253,8 @@ html_template = """
         .sheet-actions .sa-remove { color: var(--red); border-color: rgba(255,77,77,0.5); }
         .sheet-actions .sa-remove:hover { background: rgba(255,77,77,0.12); }
         @media (max-width: 768px) {
+            #prefs-overlay { padding: 0; }
+            #prefs-modal { max-width: none; height: 100%; border-radius: 0; }
             #app { flex-direction: column; height: calc(100% - 58px); }
             .resizer-v, .resizer-h { display: none; }
             #sidebar { width: 100% !important; height: 100%; }
@@ -257,25 +286,15 @@ html_template = """
 <div id="app">
     <div id="sidebar">
         <div id="user-profile-bar">
-            <img id="user-avatar" class="guest" src="" alt="">
-            <span id="user-name">👤 Misafir</span>
+            <img id="user-avatar" class="guest" src="" alt="" onclick="openPrefs(false)">
+            <span id="user-name" onclick="openPrefs(false)" data-i18n-title="settings">👤 Misafir</span>
             <button id="btn-google-login" class="btn-login-bar" style="display:none">
                 <svg width="12" height="12" viewBox="0 0 24 24"><path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27c3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12.5S6.42 23 12.1 23c5.83 0 8.84-4.15 8.84-11.9z"/></svg>
                 <span data-i18n="login">Giriş Yap</span>
             </button>
             <button id="btn-lang" class="btn-lang" onclick="toggleLang()" title="Dil / Language">EN</button>
-            <button id="btn-settings" class="btn-lang" onclick="toggleSettings()" data-i18n-title="settings" title="Ayarlar">⚙️ <span class="caret">⌄</span></button>
+            <button id="btn-settings" class="btn-lang" onclick="openPrefs(false)" data-i18n-title="settings" title="Ayarlar">⚙️</button>
             <span id="logout-btn" onclick="appLogout()" style="display:none" data-i18n="logout">Çıkış</span>
-        </div>
-
-        <div id="settings-panel">
-            <div class="set-label" data-i18n="levelsLabel">Görmek istediğim dersler</div>
-            <div id="set-levels" class="day-picker open"></div>
-            <div class="set-foot">
-                <span class="set-hint" data-i18n="levelsHint">Birden fazla seçersen Akıllı Filtre'de eğitim seçimi çıkar.</span>
-                <a href="#" class="set-link" onclick="openPrivacy(false); return false;" data-i18n="privacyLink">🔒 Gizlilik</a>
-            </div>
-            <button id="btn-delete-account" class="btn-danger" style="display:none" data-i18n="deleteAccount">🗑 Hesabımı ve verilerimi sil</button>
         </div>
 
         <div id="login-pop">
@@ -359,6 +378,23 @@ html_template = """
         <div class="resizer-h" id="resizer-net" title="Sürükle: yüksekliği ayarla • Çift tık: sıfırla" data-i18n-title="dragH"></div>
         <div id="schedule">
             <div class="grid" id="grid"></div>
+        </div>
+    </div>
+</div>
+
+<div id="prefs-overlay">
+    <div id="prefs-modal" role="dialog" aria-modal="true">
+        <div class="pm-head">
+            <div class="pm-title" id="pm-title"></div>
+            <button class="pm-x" onclick="closePrefs()" aria-label="Kapat">×</button>
+        </div>
+        <div class="pm-sub" id="pm-sub"></div>
+        <div id="pm-levels"></div>
+        <div class="pm-foot">
+            <div class="pm-err" id="pm-err" data-i18n="prefsNeedLevel">En az bir eğitim seviyesi seçmelisin.</div>
+            <a href="gizlilik.html" target="_blank" rel="noopener" class="pm-link" id="pm-privacy" data-i18n="privacyLink">🔒 Gizlilik</a>
+            <button id="btn-delete-account" class="btn-danger" style="display:none" data-i18n="deleteAccount">🗑 Hesabımı ve verilerimi sil</button>
+            <button class="btn-find" id="pm-save" onclick="savePrefs()"></button>
         </div>
     </div>
 </div>
@@ -534,8 +570,12 @@ html_template = """
             connecting: "Google'a bağlanılıyor...", syncing: "☁️ Senkronize ediliyor...", ready: "☁️ Hazır",
             offline: "⚠️ Offline Mod", pending: "⏳ Kaydedilecek...", writing: "🔄 Buluta yazılıyor...",
             saved: "☁️ Kaydedildi", saveError: "⚠️ Kayıt Hatası", loginError: "Giriş Hatası: ",
-            settings: "Ayarlar", settingsTitle: "⚙️ Ayarlar", levelsLabel: "Görmek istediğim dersler",
-            levelsHint: "Birden fazla seçersen Akıllı Filtre'de eğitim seçimi çıkar.", pickLevel: "Eğitiminizi Seçin...",
+            settings: "Tercihler", pickLevel: "Eğitiminizi Seçin...",
+            prefsWelcome: "👋 Hoş geldin!", prefsTitle: "⚙️ Tercihlerim",
+            prefsSub: "Hangi eğitim seviyelerinden, hangi kodlardaki derslere bakmak istiyorsun? Sadece seçtiklerin listelenir; bu ekranı istediğin zaman profiline basarak açıp değiştirebilirsin.",
+            prefsStart: "Başla →", prefsSave: "Kaydet", prefsNeedLevel: "En az bir eğitim seviyesi seçmelisin.",
+            tagPh: "Kod yaz: MAK, KIM, FIZ...", tagHint: "Kod eklemezsen bu seviyedeki tüm kodlar görünür.",
+            codesCount: n => `${n} kod`, coursesCount: n => `${n} ders`,
             lvOL: "Önlisans", lvLS: "Lisans", lvLU: "Lisansüstü", lvLU2: "Lisansüstü 2. Öğretim",
             privacyLink: "🔒 Gizlilik", privacyTitle: "🔒 Gizlilik / KVKK", continueGoogle: "Google ile devam et", close: "Kapat",
             privacyHtml: `<p>Giriş yapmak zorunlu değil. Giriş yapmadan programın sadece bu tarayıcıda kalır, bize gönderilmez.</p>
@@ -566,8 +606,12 @@ html_template = """
             connecting: "Connecting to Google...", syncing: "☁️ Syncing...", ready: "☁️ Ready",
             offline: "⚠️ Offline", pending: "⏳ Saving soon...", writing: "🔄 Writing to cloud...",
             saved: "☁️ Saved", saveError: "⚠️ Save error", loginError: "Sign-in error: ",
-            settings: "Settings", settingsTitle: "⚙️ Settings", levelsLabel: "Courses I want to see",
-            levelsHint: "If you pick more than one, Smart Filter asks for the education level.", pickLevel: "Select your education level...",
+            settings: "Preferences", pickLevel: "Select your education level...",
+            prefsWelcome: "👋 Welcome!", prefsTitle: "⚙️ My preferences",
+            prefsSub: "Which education levels and which subject codes do you want to see courses from? Only your picks are listed; open this screen any time by clicking your profile.",
+            prefsStart: "Start →", prefsSave: "Save", prefsNeedLevel: "Pick at least one education level.",
+            tagPh: "Type a code: MAK, KIM, FIZ...", tagHint: "If you add no codes, all codes of this level are shown.",
+            codesCount: n => `${n} codes`, coursesCount: n => `${n} courses`,
             lvOL: "Associate", lvLS: "Undergraduate", lvLU: "Graduate", lvLU2: "Graduate (2nd Education)",
             privacyLink: "🔒 Privacy", privacyTitle: "🔒 Privacy", continueGoogle: "Continue with Google", close: "Close",
             privacyHtml: `<p>Signing in is optional. Without signing in, your schedule stays only in this browser and is never sent to us.</p>
@@ -613,7 +657,8 @@ html_template = """
         window.LANG = window.LANG === 'tr' ? 'en' : 'tr';
         localStorage.setItem("dam_lang", window.LANG);
         window.applyLang();
-        renderLevelSettings(); renderLevelSelect();
+        renderLevelSelect();
+        if (document.getElementById('prefs-overlay').classList.contains('open')) window.openPrefs(PREFS_ONBOARD);
         if (document.getElementById('login-pop').classList.contains('open')) document.getElementById('lp-text').innerHTML = window.t('privacyHtml');
         renderResultList();
         window.refreshUI();
@@ -661,25 +706,160 @@ html_template = """
         return course.s.every(slot => selectedDays.includes(slot.d));
     }
 
-    // ---- Eğitim seviyeleri (profil ayarı) ----
+    // ---- Tercihler: seviyeler + her seviye için seçilen bölüm kodları ----
+    // SETTINGS = { levels: ["LS","LU"], subjects: { OL:[], LS:["MAK","KIM"], LU:["MAK"], LU2:[] } }
+    // Bir seviyede hiç kod seçilmemişse o seviyenin tüm kodları görünür.
     const LEVELS = ["OL", "LS", "LU", "LU2"];
+    let DRAFT = null, PREFS_ONBOARD = false;
+    const subjOf = (c) => c.k.split(" ")[0];
+    function normalizeSettings(st) {
+        st = st || {};
+        const levels = LEVELS.filter(l => (st.levels || []).includes(l));
+        const subjects = {};
+        LEVELS.forEach(l => subjects[l] = [...new Set(((st.subjects || {})[l] || []).map(x => String(x).toUpperCase()))].sort());
+        return { levels: levels.length ? levels : [...LEVELS], subjects };
+    }
     function loadSettings() {
-        try {
-            const st = JSON.parse(localStorage.getItem("dam_settings") || "{}");
-            const lv = (st.levels || []).filter(l => LEVELS.includes(l));
-            return { levels: lv.length ? lv : [...LEVELS] };   // varsayılan: hepsi işaretli
-        } catch(e) { return { levels: [...LEVELS] }; }
+        try { return normalizeSettings(JSON.parse(localStorage.getItem("dam_settings") || "{}")); }
+        catch(e) { return normalizeSettings({}); }
     }
     window.SETTINGS = loadSettings();
     window.applySettings = function(st, fromCloud) {
-        const lv = ((st && st.levels) || []).filter(l => LEVELS.includes(l));
-        if (!lv.length) return;
-        window.SETTINGS = { levels: LEVELS.filter(l => lv.includes(l)) };
+        if (!st || !(st.levels || []).length) return;
+        window.SETTINGS = normalizeSettings(st);
         localStorage.setItem("dam_settings", JSON.stringify(window.SETTINGS));
-        renderLevelSettings(); renderLevelSelect();
+        renderLevelSelect();
+        if (RESULT_LIST.length) clearResults();
         if (!fromCloud) window.triggerSave();   // girişliyse buluta da yazılır
+        // Hesapta kayıtlı tercih geldiyse ilk açılış ekranına gerek yok
+        if (fromCloud && PREFS_ONBOARD && document.getElementById('prefs-overlay').classList.contains('open')) window.closePrefs();
     };
-    const inMyLevels = (c) => (c.sv || ["LS"]).some(l => window.SETTINGS.levels.includes(l));
+    // Ders, tercihlere göre görünür mü? (seviye açık + kod listesi boş ya da kodu içeriyor)
+    function allowedIn(c, lvl) {
+        if (!(c.sv || ["LS"]).includes(lvl) || !window.SETTINGS.levels.includes(lvl)) return false;
+        const codes = window.SETTINGS.subjects[lvl];
+        return !codes.length || codes.includes(subjOf(c));
+    }
+    const inMyLevels = (c) => window.SETTINGS.levels.some(l => allowedIn(c, l));
+
+    // Seviye -> { kod: ders sayısı }
+    const SUBJ_BY_LEVEL = {};
+    LEVELS.forEach(l => SUBJ_BY_LEVEL[l] = {});
+    RAW_DB.forEach(c => (c.sv || ["LS"]).forEach(l => {
+        if (SUBJ_BY_LEVEL[l]) SUBJ_BY_LEVEL[l][subjOf(c)] = (SUBJ_BY_LEVEL[l][subjOf(c)] || 0) + 1;
+    }));
+
+    // ---- Tercihler ekranı ----
+    window.openPrefs = function(onboarding) {
+        PREFS_ONBOARD = !!onboarding;
+        DRAFT = JSON.parse(JSON.stringify(window.SETTINGS));
+        document.getElementById('pm-title').innerText = window.t(PREFS_ONBOARD ? 'prefsWelcome' : 'prefsTitle');
+        document.getElementById('pm-sub').innerText = window.t('prefsSub');
+        document.getElementById('pm-save').innerText = window.t(PREFS_ONBOARD ? 'prefsStart' : 'prefsSave');
+        document.getElementById('pm-err').style.display = 'none';
+        document.getElementById('pm-privacy').href = 'gizlilik.html#' + window.LANG;
+        renderPrefLevels();
+        document.getElementById('prefs-overlay').classList.add('open');
+    };
+    window.closePrefs = function() {
+        document.getElementById('prefs-overlay').classList.remove('open');
+        window.closePrivacy();
+        localStorage.setItem("dam_onboarded", "1");
+    };
+    window.savePrefs = function() {
+        if (!DRAFT.levels.length) { document.getElementById('pm-err').style.display = 'block'; return; }
+        window.applySettings(DRAFT);
+        window.closePrefs();
+    };
+    document.getElementById('prefs-overlay').addEventListener('mousedown', (e) => {
+        if (e.target.id === 'prefs-overlay') window.closePrefs();
+    });
+
+    function renderPrefLevels() {
+        const box = document.getElementById('pm-levels');
+        box.innerHTML = '';
+        LEVELS.forEach(l => {
+            const all = SUBJ_BY_LEVEL[l];
+            const total = Object.keys(all).length;
+            if (!total) return;   // veride hiç dersi olmayan seviye gösterilmez
+            const sec = document.createElement('div');
+            sec.className = 'pm-level' + (DRAFT.levels.includes(l) ? ' on' : '');
+            sec.innerHTML = `
+                <label class="pm-lv-head"><input type="checkbox" ${DRAFT.levels.includes(l) ? 'checked' : ''}>
+                    <b>${window.t('lv' + l)}</b><span class="pm-count">${window.t('codesCount', total)}</span></label>
+                <div class="pm-body">
+                    <div class="tag-box"><input type="text" placeholder="${window.t('tagPh')}" autocomplete="off" spellcheck="false"></div>
+                    <div class="sugg"></div>
+                    <div class="pm-hint">${window.t('tagHint')}</div>
+                </div>`;
+            const chk = sec.querySelector('.pm-lv-head input');
+            chk.addEventListener('change', () => {
+                DRAFT.levels = LEVELS.filter(x => x === l ? chk.checked : DRAFT.levels.includes(x));
+                sec.classList.toggle('on', chk.checked);
+                if (chk.checked) sec.querySelector('.tag-box input').focus();
+                document.getElementById('pm-err').style.display = 'none';
+            });
+            setupTagInput(sec, l);
+            box.appendChild(sec);
+        });
+    }
+
+    // Kariyer sitelerindeki "yetenek" alanı gibi: yaz → öneriden seç → etiket olur, × ile kaldır
+    function setupTagInput(sec, lvl) {
+        const tagBox = sec.querySelector('.tag-box');
+        const input = tagBox.querySelector('input');
+        const sugg = sec.querySelector('.sugg');
+        const codes = () => DRAFT.subjects[lvl];
+        const all = SUBJ_BY_LEVEL[lvl];
+
+        function drawTags() {
+            tagBox.querySelectorAll('.tag').forEach(t => t.remove());
+            codes().forEach(code => {
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.innerHTML = `${code}<button type="button" aria-label="kaldır">×</button>`;
+                tag.querySelector('button').onclick = (e) => { e.stopPropagation(); removeCode(code); };
+                tagBox.insertBefore(tag, input);
+            });
+        }
+        function addCode(code) {
+            if (!code || !all[code] || codes().includes(code)) return;
+            DRAFT.subjects[lvl] = [...codes(), code].sort();
+            input.value = '';
+            drawTags(); drawSugg(); input.focus();
+        }
+        function removeCode(code) {
+            DRAFT.subjects[lvl] = codes().filter(x => x !== code);
+            drawTags(); drawSugg();
+        }
+        function matches() {
+            const q = input.value.trim().toUpperCase();
+            if (!q) return [];
+            // Tam eşleşme en başta, sonra ders sayısı çok olandan aza
+            return Object.keys(all).filter(k => k.startsWith(q) && !codes().includes(k))
+                .sort((a, b) => (b === q) - (a === q) || all[b] - all[a] || a.localeCompare(b)).slice(0, 10);
+        }
+        function drawSugg() {
+            const list = matches();
+            sugg.innerHTML = list.map((k, i) =>
+                `<button type="button" class="${i === 0 ? 'hl' : ''}" data-k="${k}">${k}<small>${window.t('coursesCount', all[k])}</small></button>`).join('');
+            sugg.querySelectorAll('button').forEach(b => b.onclick = () => addCode(b.dataset.k));
+        }
+        tagBox.addEventListener('click', () => input.focus());
+        input.addEventListener('input', drawSugg);
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ',' || e.key === ' ') {
+                e.preventDefault();
+                const q = input.value.trim().toUpperCase();
+                addCode(all[q] ? q : matches()[0]);
+            } else if (e.key === 'Backspace' && !input.value && codes().length) {
+                removeCode(codes()[codes().length - 1]);
+            } else if (e.key === 'Escape') {
+                e.stopPropagation(); window.closePrefs();
+            }
+        });
+        drawTags();
+    }
 
     // Filtrede kullanılacak seviye: tek seviye işaretliyse o; birden fazlaysa menüden seçilen (yoksa null)
     function activeLevel() {
@@ -697,32 +877,8 @@ html_template = """
     };
     window.closePrivacy = function() { document.getElementById('login-pop').classList.remove('open'); };
     document.addEventListener('mousedown', (e) => {
-        if (!e.target.closest('#login-pop') && !e.target.closest('#btn-google-login') && !e.target.closest('.set-link')) window.closePrivacy();
+        if (!e.target.closest('#login-pop') && !e.target.closest('#btn-google-login') && !e.target.closest('.pm-link')) window.closePrivacy();
     });
-
-    window.toggleSettings = function() {
-        const open = document.getElementById('settings-panel').classList.toggle('open');
-        document.getElementById('btn-settings').classList.toggle('active', open);
-    };
-
-    function renderLevelSettings() {
-        const box = document.getElementById('set-levels');
-        box.innerHTML = '';
-        LEVELS.forEach(l => {
-            const row = document.createElement('label');
-            row.className = 'day-chip';
-            const on = window.SETTINGS.levels.includes(l);
-            row.innerHTML = `<input type="checkbox" value="${l}" ${on ? 'checked' : ''}><span>${window.t('lv' + l)}</span>`;
-            const inp = row.querySelector('input');
-            inp.addEventListener('change', () => {
-                const next = [...box.querySelectorAll('input:checked')].map(i => i.value);
-                if (!next.length) { inp.checked = true; return; }   // en az bir seviye kalmalı
-                window.applySettings({ levels: next });
-                if (RESULT_LIST.length) clearResults();
-            });
-            box.appendChild(row);
-        });
-    }
 
     // Akıllı Filtre'deki eğitim menüsü: sadece birden fazla seviye işaretliyse görünür
     function renderLevelSelect() {
@@ -743,10 +899,7 @@ html_template = """
         const prev = sel.value;
         const lvl = activeLevel();
         const subs = new Set();
-        RAW_DB.forEach(c => {
-            const sv = c.sv || ["LS"];
-            if (lvl ? sv.includes(lvl) : inMyLevels(c)) subs.add(c.k.split(" ")[0]);
-        });
+        RAW_DB.forEach(c => { if (lvl ? allowedIn(c, lvl) : inMyLevels(c)) subs.add(subjOf(c)); });
         sel.innerHTML = `<option value="ALL">${window.t('all')}</option>` +
             [...subs].sort().map(x => `<option value="${x}">${x}</option>`).join('');
         sel.value = subs.has(prev) ? prev : "ALL";
@@ -757,7 +910,6 @@ html_template = """
     function init() {
         window.applyLang();
         window.setSync('local');
-        renderLevelSettings();
         renderLevelSelect();
         document.getElementById('sel-level').addEventListener('change', (e) => {
             localStorage.setItem("dam_level", e.target.value);
@@ -795,6 +947,9 @@ html_template = """
 
         initResizers();
         document.body.classList.add('view-list');
+
+        // İlk ziyaret: siteyi kullanmadan önce tercihler ekranı
+        if (!localStorage.getItem("dam_onboarded")) window.openPrefs(true);
 
         const guest = window.loadLocalProg(window.GUEST_KEY);
         if (guest) window.MY_PROG = guest;
@@ -961,9 +1116,9 @@ html_template = """
 
         setTimeout(() => {
             let hits = [];
-            if (subj === "ALL") hits = RAW_DB; else hits = RAW_DB.filter(c => c.k.startsWith(subj));
+            if (subj === "ALL") hits = RAW_DB; else hits = RAW_DB.filter(c => subjOf(c) === subj);
             
-            hits = hits.filter(c => !window.MY_PROG[c.id] && (c.sv || ["LS"]).includes(lvl));
+            hits = hits.filter(c => !window.MY_PROG[c.id] && allowedIn(c, lvl));
 
             if (!showSenior && lvl === 'LS') hits = hits.filter(c => c.lv4 !== true);
 
