@@ -154,12 +154,16 @@ def main():
         # Lisansüstü seçeneğinin değeri sayfadan okunur; bulunamazsa "LU" denenir.
         seviyeler = [("LS", "LS")]
         lu_val = None
+        print("📋 Seviye seçenekleri:")
         for opt in Select(seviye_select).options:
             v = (opt.get_attribute("value") or "").strip()
-            t = opt.text.strip().lower()
-            if v and v != "LS" and (v.upper() == "LU" or "lisansüstü" in t or "graduate" in t):
-                lu_val = v
-                break
+            t = opt.text.strip()
+            tl = t.lower()
+            print(f"   value={v!r} text={t!r}")
+            if not v or v == t or "select" in tl or "seç" in tl:  # başlık/placeholder satırı
+                continue
+            if v.upper() == "LU" or tl in ("graduate", "lisansüstü") or "lisansüstü" in tl:
+                lu_val = lu_val or v
         seviyeler.append((lu_val or "LU", "LU"))
 
         for seviye_val, seviye_tag in seviyeler:
