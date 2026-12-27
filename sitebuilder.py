@@ -197,6 +197,8 @@ html_template = """
         .set-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         .set-link { font-size: 10px; color: #888; text-decoration: none; white-space: nowrap; }
         .set-link:hover { color: var(--blue); }
+        .btn-danger { margin: 8px 0 0; padding: 6px; font-size: 11px; background: transparent; border: 1px solid rgba(255,77,77,0.45); color: var(--red); }
+        .btn-danger:hover { background: rgba(255,77,77,0.12); }
         #btn-settings .caret { display: inline-block; transition: transform 0.2s; }
         #btn-settings.active .caret { transform: rotate(180deg); }
         #login-pop { display: none; position: absolute; top: 46px; left: 10px; right: 10px; z-index: 400; background: #202020; border: 1px solid #444; border-radius: 8px; padding: 12px 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.7); animation: slideIn 0.15s ease; }
@@ -275,6 +277,7 @@ html_template = """
                 <span class="set-hint" data-i18n="levelsHint">Birden fazla seçersen Akıllı Filtre'de eğitim seçimi çıkar.</span>
                 <a href="#" class="set-link" onclick="openPrivacy(false); return false;" data-i18n="privacyLink">🔒 Gizlilik</a>
             </div>
+            <button id="btn-delete-account" class="btn-danger" style="display:none" data-i18n="deleteAccount">🗑 Hesabımı ve verilerimi sil</button>
         </div>
 
         <div id="login-pop">
@@ -371,8 +374,8 @@ html_template = """
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-    import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+    import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged, deleteUser, reauthenticateWithPopup } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
     const firebaseConfig = {
         apiKey: "AIzaSyC7tlSzzYkbI3L66esuBTepTawbTKGJHXI",
@@ -400,6 +403,7 @@ html_template = """
         loginBtn.style.display = 'inline-flex';
         logoutBtn.style.display = 'none';
         avatar.classList.add('guest');
+        document.getElementById('btn-delete-account').style.display = 'none';
         window.IS_GUEST = true; userName.innerText = window.t('guest');
         window.setSync('local');
         window.triggerSave = window.guestSave;
@@ -420,6 +424,27 @@ html_template = """
         });
     });
 
+    // Hesabı ve tüm verileri kalıcı olarak sil (KVKK m. 7 / m. 11 — kullanıcı kendisi yapabilsin)
+    document.getElementById('btn-delete-account').addEventListener('click', async () => {
+        const user = auth.currentUser;
+        if (!user || !confirm(window.t('deleteConfirm'))) return;
+        try {
+            await deleteDoc(doc(db, "users", user.uid));
+            try {
+                await deleteUser(user);
+            } catch (e) {
+                if (e.code !== 'auth/requires-recent-login') throw e;
+                await reauthenticateWithPopup(user, provider);   // eski oturumsa Google bir kez daha onay ister
+                await deleteUser(user);
+            }
+            Object.keys(localStorage).filter(k => k.startsWith('itu_dam_data_')).forEach(k => localStorage.removeItem(k));
+            alert(window.t('deleteDone'));
+            location.reload();
+        } catch (e) {
+            alert(window.t('deleteError') + (e.message || e.code));
+        }
+    });
+
     window.appLogout = () => {
         signOut(auth).then(() => location.reload());
     };
@@ -428,6 +453,7 @@ html_template = """
         if (!user) { showGuest(); return; }
 
         window.IS_GUEST = false;
+        document.getElementById('btn-delete-account').style.display = 'block';
         loginBtn.style.display = 'none';
         logoutBtn.style.display = 'inline';
         avatar.classList.remove('guest');
@@ -514,10 +540,13 @@ html_template = """
             levelsHint: "Birden fazla seçersen Akıllı Filtre'de eğitim seçimi çıkar.", pickLevel: "Eğitiminizi Seçin...",
             lvOL: "Önlisans", lvLS: "Lisans", lvLU: "Lisansüstü", lvLU2: "Lisansüstü 2. Öğretim",
             privacyLink: "🔒 Gizlilik", privacyTitle: "🔒 Gizlilik / KVKK", continueGoogle: "Google ile devam et", close: "Kapat",
-            privacyHtml: `<p>Giriş yapmak zorunlu değil. Giriş yapmadan programın sadece bu tarayıcıda saklanır.</p>
-                <p>Google ile girersen, programın ve ayarların cihazların arasında senkronize olsun diye hesabına bağlı olarak saklanır (Google Firebase). Giriş sistemi bunun için Google hesabının adını, e-postasını ve profil fotoğrafını tutar.</p>
-                <p>Reklam, analiz ya da takip yok. Hiçbir veri satılmaz, kimseyle paylaşılmaz. Bu site İTÜ öğrencileri için gönüllü ve ücretsiz olarak yapıldı.</p>
-                <p>Verilerinin silinmesini istersen <a href="https://github.com/basaknazik/itudam/issues" target="_blank" rel="noopener">GitHub</a> üzerinden yazabilirsin.</p>`,
+            privacyHtml: `<p>Giriş yapmak zorunlu değil. Giriş yapmadan programın sadece bu tarayıcıda kalır, bize gönderilmez.</p>
+                <p>Google ile girersen adın, e-postan, profil fotoğrafın ve ders programın, cihazlar arası senkronizasyon için Google Firebase'de (yurt dışındaki sunucularda) saklanır. Reklam, analiz ya da takip yok; veriler satılmaz, paylaşılmaz.</p>
+                <p>Hesabını ve verilerini istediğin an ⚙️ Ayarlar'dan kendin silebilirsin.</p>
+                <p><a href="gizlilik.html#tr" target="_blank" rel="noopener">KVKK Aydınlatma Metni'nin tamamı →</a></p>`,
+            deleteAccount: "🗑 Hesabımı ve verilerimi sil", deleteConfirm: "Hesabın, ders programın ve ayarların kalıcı olarak silinecek. Emin misin?",
+            deleteDone: "Hesabın ve verilerin silindi.", deleteError: "Silme başarısız oldu: ",
+
             remove: "🗑 Kaldır", sheetHint: "Tıkla: işlemler • Del: kaldır",
             navList: "Dersler", navMap: "Harita", navProgram: "Program",
             days: { "Pazartesi":"Pazartesi","Salı":"Salı","Çarşamba":"Çarşamba","Perşembe":"Perşembe","Cuma":"Cuma" },
@@ -543,10 +572,13 @@ html_template = """
             levelsHint: "If you pick more than one, Smart Filter asks for the education level.", pickLevel: "Select your education level...",
             lvOL: "Associate", lvLS: "Undergraduate", lvLU: "Graduate", lvLU2: "Graduate (2nd Education)",
             privacyLink: "🔒 Privacy", privacyTitle: "🔒 Privacy", continueGoogle: "Continue with Google", close: "Close",
-            privacyHtml: `<p>Signing in is optional. Without signing in, your schedule is stored only in this browser.</p>
-                <p>If you sign in with Google, your schedule and settings are stored with your account (Google Firebase) so they sync across devices. For this, the sign-in system keeps your Google account name, email and profile photo.</p>
-                <p>No ads, no analytics, no tracking. No data is sold or shared with anyone. This site was built voluntarily and free of charge for ITU students.</p>
-                <p>If you want your data deleted, reach out on <a href="https://github.com/basaknazik/itudam/issues" target="_blank" rel="noopener">GitHub</a>.</p>`,
+            privacyHtml: `<p>Signing in is optional. Without signing in, your schedule stays only in this browser and is never sent to us.</p>
+                <p>If you sign in with Google, your name, email, profile photo and schedule are stored in Google Firebase (on servers abroad) to sync across devices. No ads, analytics or tracking; data is never sold or shared.</p>
+                <p>You can delete your account and data yourself at any time from ⚙️ Settings.</p>
+                <p><a href="gizlilik.html#en" target="_blank" rel="noopener">Read the full privacy notice →</a></p>`,
+            deleteAccount: "🗑 Delete my account and data", deleteConfirm: "Your account, schedule and settings will be permanently deleted. Are you sure?",
+            deleteDone: "Your account and data have been deleted.", deleteError: "Deletion failed: ",
+
             remove: "🗑 Remove", sheetHint: "Click: actions • Del: remove",
             navList: "Courses", navMap: "Map", navProgram: "Schedule",
             days: { "Pazartesi":"Monday","Salı":"Tuesday","Çarşamba":"Wednesday","Perşembe":"Thursday","Cuma":"Friday" },

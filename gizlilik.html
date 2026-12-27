@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITU DAM · KVKK Aydınlatma Metni / Privacy Notice</title>
+    <style>
+        :root { --bg: #121212; --panel: #1e1e1e; --border: #333; --blue: #4db8ff; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: #ddd; font-family: 'Inter', system-ui, -apple-system, sans-serif; line-height: 1.6; }
+        .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
+        .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+        .logo { color: var(--blue); font-weight: 800; font-size: 22px; text-decoration: none; }
+        .lang a { color: #aaa; text-decoration: none; border: 1px solid #444; border-radius: 4px; padding: 3px 8px; font-size: 12px; margin-left: 4px; }
+        .lang a:hover { color: var(--blue); border-color: var(--blue); }
+        h1 { font-size: 22px; color: #fff; margin: 0 0 4px; }
+        .meta { font-size: 12px; color: #777; margin-bottom: 22px; }
+        h2 { font-size: 15px; color: var(--blue); margin: 26px 0 8px; }
+        p, li { font-size: 14px; color: #ccc; }
+        ul { padding-left: 20px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0; }
+        th, td { text-align: left; vertical-align: top; padding: 8px; border: 1px solid var(--border); }
+        th { background: var(--panel); color: #eee; }
+        a { color: var(--blue); }
+        .box { background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--blue); border-radius: 6px; padding: 12px 14px; margin: 14px 0; }
+        section + section { border-top: 1px solid var(--border); margin-top: 40px; padding-top: 10px; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="top">
+        <a class="logo" href="/">DAM</a>
+        <span class="lang"><a href="#tr">Türkçe</a><a href="#en">English</a></span>
+    </div>
+
+    <section id="tr">
+        <h1>Kişisel Verilerin Korunması Aydınlatma Metni</h1>
+        <div class="meta">Son güncelleme: 27 Aralık 2026</div>
+
+        <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 10. maddesi uyarınca, <b>www.itudam.com</b> ("DAM" veya "Site") kullanılırken işlenen kişisel veriler hakkında sizi bilgilendirmek için hazırlanmıştır.</p>
+
+        <div class="box">Kısaca: Site'yi <b>giriş yapmadan</b> kullanabilirsiniz; bu durumda ders programınız yalnızca kendi tarayıcınızda tutulur ve bize gönderilmez. Google ile giriş yapmak isteğe bağlıdır ve yalnızca programınızı cihazlar arasında senkronize etmek için kullanılır. Reklam, analiz/takip aracı ya da çerez kullanılmaz; veriler satılmaz ve pazarlama amacıyla paylaşılmaz. DAM, İTÜ öğrencileri için gönüllü ve ücretsiz olarak geliştirilmiş, ticari amacı olmayan bir projedir.</div>
+
+        <h2>1. Veri Sorumlusu</h2>
+        <p>Veri sorumlusu, DAM'ı geliştiren ve işleten gerçek kişi <b>Başak Nazik</b>'tir. İletişim ve başvuru kanalı 8. bölümde yer almaktadır.</p>
+
+        <h2>2. İşlenen Kişisel Veriler</h2>
+        <table>
+            <tr><th>Durum</th><th>Veri</th><th>Nerede tutulur</th></tr>
+            <tr><td>Giriş yapmadan kullanım</td><td>Seçtiğiniz dersler, ayarlar ve görünüm tercihleri (dil, panel boyutları vb.)</td><td>Yalnızca kendi tarayıcınızın yerel depolamasında (localStorage). Bize iletilmez.</td></tr>
+            <tr><td>Google ile giriş</td><td>Google hesabınızdaki ad-soyad, e-posta adresi, profil fotoğrafı bağlantısı ve Firebase tarafından atanan kullanıcı kimliği (UID)</td><td>Google Firebase Authentication</td></tr>
+            <tr><td>Google ile giriş</td><td>Ders programınız (CRN, ders kodu ve adı, öğretim üyesi, gün/saat, SABİT/ADAY durumu), eğitim seviyesi ayarlarınız ve son güncelleme zamanı</td><td>Google Cloud Firestore</td></tr>
+            <tr><td>Google ile giriş</td><td>Giriş sırasında güvenlik ve kötüye kullanımı önleme amacıyla Google tarafından işlenen IP adresi ve tarayıcı bilgisi</td><td>Google Firebase Authentication</td></tr>
+            <tr><td>Her ziyarette</td><td>IP adresi ve tarayıcı bilgisi (teknik bağlantı verisi)</td><td>Site'yi ve bileşenlerini sunan hizmet sağlayıcılar (bkz. 5. bölüm)</td></tr>
+        </table>
+        <p>Özel nitelikli kişisel veri (sağlık, din, biyometrik veri vb.) işlenmez. Öğrenci numarası, İTÜ şifresi veya OBS bilgileriniz istenmez ve işlenmez. "CRN Doldur" aracı yalnızca sizin tarayıcınızda çalışır; OBS'deki hiçbir veriyi bize iletmez.</p>
+
+        <h2>3. İşleme Amaçları</h2>
+        <ul>
+            <li>Giriş yaptığınızda ders programınızı ve ayarlarınızı hesabınıza bağlı olarak saklamak ve farklı cihazlarda size göstermek,</li>
+            <li>Hesabınızı tanımak, oturumunuzu yönetmek ve hesap güvenliğini sağlamak,</li>
+            <li>Site'nin teknik olarak çalışmasını ve size iletilmesini sağlamak.</li>
+        </ul>
+        <p>Verileriniz profil oluşturma, reklam, pazarlama, istatistik veya bunlar dışında hiçbir amaçla kullanılmaz.</p>
+
+        <h2>4. Toplama Yöntemi ve Hukuki Sebepler</h2>
+        <p>Veriler, Google ile giriş yaptığınızda ve Site'yi kullanırken elektronik ortamda otomatik yollarla toplanır. İşlemenin hukuki sebepleri şunlardır:</p>
+        <ul>
+            <li><b>KVKK m. 5/2-c:</b> Talep ettiğiniz senkronize program hizmetinin kurulması ve ifası için gerekli olması,</li>
+            <li><b>KVKK m. 5/2-f:</b> Temel hak ve özgürlüklerinize zarar vermemek kaydıyla, Site'nin güvenli ve çalışır durumda tutulmasına ilişkin meşru menfaat.</li>
+        </ul>
+
+        <h2>5. Aktarım ve Hizmet Sağlayıcılar</h2>
+        <p>Kişisel verileriniz hiçbir kişi veya kuruma satılmaz, kiralanmaz ya da pazarlama amacıyla verilmez. Site'nin çalışması için aşağıdaki hizmet sağlayıcılar kullanılmaktadır:</p>
+        <ul>
+            <li><b>Google LLC – Firebase (Authentication, Cloud Firestore):</b> Giriş ve program senkronizasyonu. Google bu hizmette veri işleyen sıfatıyla hareket eder.</li>
+            <li><b>GitHub Inc. (GitHub Pages):</b> Site dosyalarının barındırılması.</li>
+            <li><b>Google Fonts, unpkg ve Google gstatic:</b> Yazı tiplerinin ve sayfa bileşenlerinin (ağ haritası, Firebase kütüphanesi) tarayıcınıza yüklenmesi.</li>
+        </ul>
+        <p>Bu sağlayıcıların sunucuları Türkiye dışında (ağırlıklı olarak ABD ve AB'de) bulunabilir. Bu nedenle verileriniz KVKK m. 9 kapsamında yurt dışına aktarılmış olur. Sağlayıcılar, kendi veri koruma şartları ve standart sözleşme hükümleri çerçevesinde hareket eder. Yasal bir zorunluluk doğması halinde veriler, yalnızca kanunen yetkili kamu kurum ve kuruluşlarıyla ve yalnızca gerekli ölçüde paylaşılabilir.</p>
+
+        <h2>6. Saklama Süresi</h2>
+        <p>Giriş yaparak oluşturulan veriler, hesabınızı silene veya silinmesini talep edene kadar saklanır. Ayarlar menüsündeki <b>"Hesabımı ve verilerimi sil"</b> seçeneğiyle ders programınızı, ayarlarınızı ve hesabınızı istediğiniz an kendiniz kalıcı olarak silebilirsiniz. Giriş yapmadan kaydedilen veriler yalnızca tarayıcınızdadır; tarayıcı verilerini temizleyerek bunları silebilirsiniz.</p>
+
+        <h2>7. Çerezler ve Tarayıcı Depolaması</h2>
+        <p>Site reklam veya takip çerezi kullanmaz. Programınız ve tercihleriniz tarayıcınızın yerel depolamasında (localStorage) tutulur; giriş yaptıysanız oturumunuz Firebase tarafından tarayıcı depolamasında saklanır. Google ile giriş penceresi Google'a aittir ve Google'ın kendi <a href="https://policies.google.com/privacy?hl=tr" target="_blank" rel="noopener">gizlilik politikasına</a> tabidir.</p>
+
+        <h2>8. Haklarınız ve Başvuru</h2>
+        <p>KVKK m. 11 uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, KVKK m. 7 çerçevesinde silinmesini veya yok edilmesini ve bu işlemlerin verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi suretiyle aleyhinize bir sonuç ortaya çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız halinde zararın giderilmesini talep etme haklarına sahipsiniz.</p>
+        <p>Taleplerinizi GitHub üzerinden <a href="https://github.com/basaknazik/itudam/issues" target="_blank" rel="noopener">github.com/basaknazik/itudam/issues</a> adresine iletebilirsiniz. Bu sayfa herkese açıktır; lütfen başvurunuza kişisel verilerinizi (e-posta adresi vb.) yazmayın, sizinle iletişime geçilmesi için bunu belirtmeniz yeterlidir. Başvurularınız, KVKK m. 13 uyarınca en geç 30 gün içinde ücretsiz olarak sonuçlandırılır. Başvurunuzun yanıtsız kalması veya yanıttan memnun olmamanız halinde Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.</p>
+
+        <h2>9. Değişiklikler</h2>
+        <p>Bu metin, Site'de veya ilgili mevzuatta değişiklik oldukça güncellenebilir. Güncel sürüm her zaman bu sayfada yayımlanır.</p>
+    </section>
+
+    <section id="en">
+        <h1>Privacy Notice</h1>
+        <div class="meta">Last updated: 27 December 2026</div>
+
+        <p>This notice explains, in line with Article 10 of the Turkish Personal Data Protection Law No. 6698 ("KVKK"), what personal data is processed when you use <b>www.itudam.com</b> ("DAM" or the "Site").</p>
+
+        <div class="box">In short: you can use the Site <b>without signing in</b>; in that case your schedule stays only in your own browser and is never sent to us. Signing in with Google is optional and is used only to sync your schedule across devices. No ads, no analytics or tracking tools, no tracking cookies; data is never sold or shared for marketing. DAM is a voluntary, free and non-commercial project built for ITU students.</div>
+
+        <h2>1. Data Controller</h2>
+        <p>The data controller is <b>Başak Nazik</b>, the individual who develops and runs DAM. See section 8 for how to get in touch.</p>
+
+        <h2>2. Personal Data Processed</h2>
+        <table>
+            <tr><th>When</th><th>Data</th><th>Where it is kept</th></tr>
+            <tr><td>Using without signing in</td><td>Your selected courses, settings and display preferences (language, panel sizes, etc.)</td><td>Only in your own browser's local storage. Never sent to us.</td></tr>
+            <tr><td>Signing in with Google</td><td>Name, email address and profile photo link from your Google account, and the user ID (UID) assigned by Firebase</td><td>Google Firebase Authentication</td></tr>
+            <tr><td>Signing in with Google</td><td>Your schedule (CRN, course code and title, instructor, day/time, FIXED/CANDIDATE status), your education-level settings and last update time</td><td>Google Cloud Firestore</td></tr>
+            <tr><td>Signing in with Google</td><td>IP address and browser information processed by Google during sign-in for security and abuse prevention</td><td>Google Firebase Authentication</td></tr>
+            <tr><td>Every visit</td><td>IP address and browser information (technical connection data)</td><td>The providers that serve the Site and its components (see section 5)</td></tr>
+        </table>
+        <p>No special categories of personal data are processed. Your student number, ITU password or OBS data are never requested or processed. The "CRN Fill" tool runs entirely in your browser and sends nothing from OBS to us.</p>
+
+        <h2>3. Purposes</h2>
+        <ul>
+            <li>To store your schedule and settings with your account when you sign in and show them on your other devices,</li>
+            <li>To recognise your account, manage your session and keep your account secure,</li>
+            <li>To deliver the Site to you and keep it technically working.</li>
+        </ul>
+        <p>Your data is not used for profiling, advertising, marketing, statistics or any other purpose.</p>
+
+        <h2>4. Collection Method and Legal Grounds</h2>
+        <p>Data is collected electronically and automatically when you sign in with Google and use the Site. The legal grounds are:</p>
+        <ul>
+            <li><b>KVKK Art. 5/2-c:</b> it is necessary to set up and provide the synced-schedule service you request,</li>
+            <li><b>KVKK Art. 5/2-f:</b> legitimate interest in keeping the Site secure and working, provided your fundamental rights and freedoms are not harmed.</li>
+        </ul>
+
+        <h2>5. Transfers and Service Providers</h2>
+        <p>Your personal data is never sold, rented or given to anyone for marketing. The Site relies on the following providers:</p>
+        <ul>
+            <li><b>Google LLC – Firebase (Authentication, Cloud Firestore):</b> sign-in and schedule sync. Google acts as a data processor for this service.</li>
+            <li><b>GitHub Inc. (GitHub Pages):</b> hosting of the Site's files.</li>
+            <li><b>Google Fonts, unpkg and Google gstatic:</b> delivering fonts and page components (network map, Firebase library) to your browser.</li>
+        </ul>
+        <p>These providers' servers may be located outside Türkiye (mainly in the US and the EU), so your data is transferred abroad within the meaning of KVKK Art. 9. The providers act under their own data protection terms and standard contractual clauses. If a legal obligation arises, data may be shared only with legally authorised public authorities and only to the extent required.</p>
+
+        <h2>6. Retention</h2>
+        <p>Data created by signing in is kept until you delete your account or ask for it to be deleted. You can permanently delete your schedule, settings and account yourself at any time with <b>"Delete my account and data"</b> in the settings menu. Data saved without signing in exists only in your browser; clearing your browser data removes it.</p>
+
+        <h2>7. Cookies and Browser Storage</h2>
+        <p>The Site does not use advertising or tracking cookies. Your schedule and preferences are kept in your browser's local storage; if you sign in, Firebase keeps your session in browser storage. The Google sign-in window belongs to Google and is subject to Google's own <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
+
+        <h2>8. Your Rights and Requests</h2>
+        <p>Under KVKK Art. 11 you have the right to learn whether your personal data is processed and to request information about it; to learn the purpose of processing and whether it is used accordingly; to know the third parties in Türkiye or abroad to whom it is transferred; to request correction if it is incomplete or inaccurate; to request erasure or destruction under KVKK Art. 7 and notification of these actions to the third parties it was transferred to; to object to a result against you arising solely from automated analysis; and to claim compensation for damage caused by unlawful processing.</p>
+        <p>You can send requests via GitHub at <a href="https://github.com/basaknazik/itudam/issues" target="_blank" rel="noopener">github.com/basaknazik/itudam/issues</a>. That page is public, so please do not include personal data (such as your email address) in your request; simply say you would like to be contacted. Requests are answered free of charge within 30 days at the latest (KVKK Art. 13). If your request is not answered or you are not satisfied with the answer, you may complain to the Turkish Personal Data Protection Board.</p>
+
+        <h2>9. Changes</h2>
+        <p>This notice may be updated when the Site or the applicable law changes. The current version is always published on this page.</p>
+    </section>
+</div>
+</body>
+</html>

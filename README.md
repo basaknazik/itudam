@@ -21,3 +21,6 @@ Siteyi kullanmak için: [www.itudam.com](https://www.itudam.com)
 * HTML5, CSS3, JavaScript (ES6+)
 * Vis.js (Ağ Haritası için)
 * Google Firebase (Authentication & Database)
+
+## 🔒 Gizlilik
+[KVKK Aydınlatma Metni / Privacy Notice](https://www.itudam.com/gizlilik.html)
