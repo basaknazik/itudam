@@ -635,7 +635,7 @@ html_template = """
             prefsWelcome: "👋 Hoş geldin!", prefsTitle: "⚙️ Tercihlerim",
             prefsSub: "Hangi eğitim seviyelerinden, hangi kodlardaki derslere bakmak istiyorsun? Sadece seçtiklerin listelenir; bu ekranı istediğin zaman profiline basarak açıp değiştirebilirsin.",
             prefsStart: "Başla →", prefsSave: "Kaydet", prefsNeedLevel: "En az bir eğitim seviyesi seçmelisin.",
-            myPrograms: "🎓 Programım", progPh: "Bölümünü yaz: cevher, makina, CHZ...",
+            myPrograms: "🎓 Programım", progPh: "Programını yaz: cevher, maden, ehb...",
             progHint: "Programını seçersen sadece senin alabildiğin şubeler listelenir. Çift anadal / yan dal için birden fazla seçebilirsin.",
             tagPh: "Kod yaz: MAK, KIM, FIZ...", tagHint: "Kod eklemezsen bu seviyedeki tüm kodlar görünür.",
             codesCount: n => `${n} kod`, coursesCount: n => `${n} ders`,
@@ -675,7 +675,7 @@ html_template = """
             prefsWelcome: "👋 Welcome!", prefsTitle: "⚙️ My preferences",
             prefsSub: "Which education levels and which subject codes do you want to see courses from? Only your picks are listed; open this screen any time by clicking your profile.",
             prefsStart: "Start →", prefsSave: "Save", prefsNeedLevel: "Pick at least one education level.",
-            myPrograms: "🎓 My program", progPh: "Type your program: mineral, mechanical, CHZ...",
+            myPrograms: "🎓 My program", progPh: "Type your program: mineral, mining, ehb...",
             progHint: "If you pick your program, only the sections you are allowed to take are listed. Pick more than one for a double major / minor.",
             tagPh: "Type a code: MAK, KIM, FIZ...", tagHint: "If you add no codes, all codes of this level are shown.",
             codesCount: n => `${n} codes`, coursesCount: n => `${n} courses`,
@@ -851,11 +851,13 @@ html_template = """
     });
 
     // Türkçe karakterleri ve büyük/küçük harfi yok sayan arama anahtarı
-    const fold = (t) => String(t || '').toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
+    // Büyük/küçük harf, Türkçe karakter (ı/i, ş/s, ğ/g...) ve noktalama farkı gözetmeyen arama anahtarı
+    const fold = (t) => String(t || '').toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD')
+        .replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
     const progName = (code) => { const p = PROGRAMS[code] || {}; return (window.LANG === 'en' ? (p.en || p.tr) : (p.tr || p.en)) || ''; };
     // Sadece en az bir derste kısıt olarak geçen programlar seçilebilir
     const USED_PROGS = new Set(RESTR.flat());
-    const PROG_SEARCH = [...USED_PROGS].map(code => {
+    const PROG_SEARCH = [...new Set([...Object.keys(PROGRAMS), ...USED_PROGS])].map(code => {
         const p = PROGRAMS[code] || {};
         return { code, key: fold([code, p.tr, p.en].join(' ')) };
     });
@@ -871,7 +873,7 @@ html_template = """
                 <div class="pm-hint">${window.t('progHint')}</div>
             </div>`;
         const tagBox = sec.querySelector('.tag-box'), input = tagBox.querySelector('input'), sugg = sec.querySelector('.sugg');
-        const label = (code) => progName(code) ? `${progName(code)} · ${code}` : code;
+        const label = (code) => progName(code) ? `${progName(code)} (${code})` : code;
         function drawTags() {
             tagBox.querySelectorAll('.tag').forEach(t => t.remove());
             DRAFT.programs.forEach(code => {
@@ -887,7 +889,8 @@ html_template = """
             const words = fold(input.value).split(/\\s+/).filter(Boolean);
             if (!words.length) return [];
             return PROG_SEARCH.filter(p => !DRAFT.programs.includes(p.code) && words.every(w => p.key.includes(w)))
-                .sort((a, b) => (!!progName(b.code)) - (!!progName(a.code)) || a.code.localeCompare(b.code)).slice(0, 8).map(p => p.code);
+                .sort((a, b) => (fold(b.code).startsWith(words[0])) - (fold(a.code).startsWith(words[0]))
+                    || (!!progName(b.code)) - (!!progName(a.code)) || a.code.localeCompare(b.code)).slice(0, 10).map(p => p.code);
         }
         function add(code) {
             if (!code || DRAFT.programs.includes(code)) return;
@@ -913,7 +916,7 @@ html_template = """
     function renderPrefLevels() {
         const box = document.getElementById('pm-levels');
         box.innerHTML = '';
-        if (USED_PROGS.size) renderPrefPrograms(box);
+        if (PROG_SEARCH.length) renderPrefPrograms(box);
         LEVELS.forEach(l => {
             const all = SUBJ_BY_LEVEL[l];
             const total = Object.keys(all).length;
