@@ -236,16 +236,6 @@ html_template = """
         .tag-box { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px; background: #2a2a2a; border: 1px solid #444; border-radius: 6px; cursor: text; }
         .tag-box:focus-within { border-color: var(--blue); }
         .tag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 9px; background: rgba(77,184,255,0.12); border: 1px solid rgba(77,184,255,0.5); color: var(--blue); border-radius: 14px; font-size: 12px; font-weight: 600; font-family: 'JetBrains Mono'; }
-        .prog-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-        .prog-tags:empty { display: none; }
-        .pm-fac { margin: 0 0 8px; }
-        .prog-list { max-height: 210px; overflow-y: auto; border: 1px solid #333; border-radius: 6px; background: #1a1a1a; }
-        .prog-item { display: flex; align-items: flex-start; gap: 8px; padding: 7px 10px; font-size: 12px; color: #ccc; cursor: pointer; margin: 0; border-bottom: 1px solid #262626; }
-        .prog-item:last-child { border-bottom: none; }
-        .prog-item:hover { background: #222; }
-        .prog-item.on { background: rgba(157,70,255,0.1); color: #e2d0ff; }
-        .prog-item input { width: auto; margin: 2px 0 0; accent-color: var(--purple); }
-        .prog-item b { color: #888; font-weight: 600; font-family: 'JetBrains Mono'; font-size: 10px; }
         .tag-prog { font-family: 'Inter'; font-weight: 500; border-color: rgba(157,70,255,0.6); background: rgba(157,70,255,0.14); color: #c9a6ff; }
         .tag-prog button { color: #c9a6ff; }
         .tag button { width: 18px; height: 18px; margin: 0; padding: 0; border-radius: 50%; background: transparent; color: var(--blue); font-size: 13px; line-height: 16px; }
@@ -645,7 +635,7 @@ html_template = """
             prefsWelcome: "👋 Hoş geldin!", prefsTitle: "⚙️ Tercihlerim",
             prefsSub: "Hangi eğitim seviyelerinden, hangi kodlardaki derslere bakmak istiyorsun? Sadece seçtiklerin listelenir; bu ekranı istediğin zaman profiline basarak açıp değiştirebilirsin.",
             prefsStart: "Başla →", prefsSave: "Kaydet", prefsNeedLevel: "En az bir eğitim seviyesi seçmelisin.",
-            myPrograms: "🎓 Programım", pickFaculty: "Fakülte / enstitü seç...", otherPrograms: "Diğer",
+            myPrograms: "🎓 Programım", progPh: "Bölümünü yaz: cevher, makina, CHZ...",
             progHint: "Programını seçersen sadece senin alabildiğin şubeler listelenir. Çift anadal / yan dal için birden fazla seçebilirsin.",
             tagPh: "Kod yaz: MAK, KIM, FIZ...", tagHint: "Kod eklemezsen bu seviyedeki tüm kodlar görünür.",
             codesCount: n => `${n} kod`, coursesCount: n => `${n} ders`,
@@ -685,7 +675,7 @@ html_template = """
             prefsWelcome: "👋 Welcome!", prefsTitle: "⚙️ My preferences",
             prefsSub: "Which education levels and which subject codes do you want to see courses from? Only your picks are listed; open this screen any time by clicking your profile.",
             prefsStart: "Start →", prefsSave: "Save", prefsNeedLevel: "Pick at least one education level.",
-            myPrograms: "🎓 My program", pickFaculty: "Select faculty / institute...", otherPrograms: "Other",
+            myPrograms: "🎓 My program", progPh: "Type your program: mineral, mechanical, CHZ...",
             progHint: "If you pick your program, only the sections you are allowed to take are listed. Pick more than one for a double major / minor.",
             tagPh: "Type a code: MAK, KIM, FIZ...", tagHint: "If you add no codes, all codes of this level are shown.",
             codesCount: n => `${n} codes`, coursesCount: n => `${n} courses`,
@@ -863,69 +853,67 @@ html_template = """
     // Türkçe karakterleri ve büyük/küçük harfi yok sayan arama anahtarı
     const fold = (t) => String(t || '').toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
     const progName = (code) => { const p = PROGRAMS[code] || {}; return (window.LANG === 'en' ? (p.en || p.tr) : (p.tr || p.en)) || ''; };
-    // Program listesi: OBS'deki tüm programlar + kısıtlarda geçip listede olmayan kodlar ("Diğer")
+    // Sadece en az bir derste kısıt olarak geçen programlar seçilebilir
     const USED_PROGS = new Set(RESTR.flat());
-    const FACULTIES = {};
-    Object.keys(PROGRAMS).forEach(code => {
-        const g = PROGRAMS[code].g || '__other';
-        (FACULTIES[g] = FACULTIES[g] || []).push(code);
+    const PROG_SEARCH = [...USED_PROGS].map(code => {
+        const p = PROGRAMS[code] || {};
+        return { code, key: fold([code, p.tr, p.en].join(' ')) };
     });
-    const progLabel = (code) => progName(code) ? `${progName(code)} (${code})` : code;
 
-    // Önce fakülte/enstitü seçilir, sonra o fakültedeki programlar işaretlenir (birden fazla olabilir)
     function renderPrefPrograms(box) {
         const sec = document.createElement('div');
         sec.className = 'pm-level on pm-prog';
-        const facs = Object.keys(FACULTIES).filter(g => g !== '__other').sort((a, b) => a.localeCompare(b, 'tr'));
-        if (FACULTIES.__other) facs.push('__other');
         sec.innerHTML = `
             <div class="pm-lv-head" style="cursor:default"><b>${window.t('myPrograms')}</b></div>
             <div class="pm-body">
-                <div class="prog-tags"></div>
-                <select class="pm-fac">
-                    <option value="">${window.t('pickFaculty')}</option>
-                    ${facs.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g === '__other' ? window.t('otherPrograms') : g)}</option>`).join('')}
-                </select>
-                <div class="prog-list"></div>
+                <div class="tag-box"><input type="text" placeholder="${window.t('progPh')}" autocomplete="off" spellcheck="false" style="text-transform:none"></div>
+                <div class="sugg"></div>
                 <div class="pm-hint">${window.t('progHint')}</div>
             </div>`;
-        const tags = sec.querySelector('.prog-tags'), sel = sec.querySelector('.pm-fac'), list = sec.querySelector('.prog-list');
-        function toggle(code) {
-            DRAFT.programs = DRAFT.programs.includes(code) ? DRAFT.programs.filter(x => x !== code) : [...DRAFT.programs, code].sort();
-            drawTags(); drawList();
-        }
+        const tagBox = sec.querySelector('.tag-box'), input = tagBox.querySelector('input'), sugg = sec.querySelector('.sugg');
+        const label = (code) => progName(code) ? `${progName(code)} · ${code}` : code;
         function drawTags() {
-            tags.innerHTML = '';
+            tagBox.querySelectorAll('.tag').forEach(t => t.remove());
             DRAFT.programs.forEach(code => {
                 const tag = document.createElement('span');
                 tag.className = 'tag tag-prog';
-                tag.innerHTML = `${escapeHtml(progLabel(code))}<button type="button" aria-label="kaldır">×</button>`;
-                tag.querySelector('button').onclick = () => toggle(code);
-                tags.appendChild(tag);
+                tag.title = code;
+                tag.innerHTML = `${escapeHtml(label(code))}<button type="button" aria-label="kaldır">×</button>`;
+                tag.querySelector('button').onclick = (e) => { e.stopPropagation(); DRAFT.programs = DRAFT.programs.filter(x => x !== code); drawTags(); drawSugg(); };
+                tagBox.insertBefore(tag, input);
             });
         }
-        function drawList() {
-            const codes = (FACULTIES[sel.value] || []).slice().sort((a, b) => progLabel(a).localeCompare(progLabel(b), 'tr'));
-            list.innerHTML = codes.map(code => `
-                <label class="prog-item ${DRAFT.programs.includes(code) ? 'on' : ''}">
-                    <input type="checkbox" value="${code}" ${DRAFT.programs.includes(code) ? 'checked' : ''}>
-                    <span>${escapeHtml(progName(code) || code)} <b>(${code})</b></span>
-                </label>`).join('');
-            list.querySelectorAll('input').forEach(i => i.onchange = () => toggle(i.value));
-            list.style.display = codes.length ? 'block' : 'none';
+        function matches() {
+            const words = fold(input.value).split(/\\s+/).filter(Boolean);
+            if (!words.length) return [];
+            return PROG_SEARCH.filter(p => !DRAFT.programs.includes(p.code) && words.every(w => p.key.includes(w)))
+                .sort((a, b) => (!!progName(b.code)) - (!!progName(a.code)) || a.code.localeCompare(b.code)).slice(0, 8).map(p => p.code);
         }
-        sel.onchange = drawList;
-        // Seçili bir program varsa onun fakültesiyle aç
-        const first = DRAFT.programs.find(c => PROGRAMS[c]);
-        if (first) sel.value = PROGRAMS[first].g || '__other';
-        drawTags(); drawList();
+        function add(code) {
+            if (!code || DRAFT.programs.includes(code)) return;
+            DRAFT.programs = [...DRAFT.programs, code].sort();
+            input.value = ''; drawTags(); drawSugg(); input.focus();
+        }
+        function drawSugg() {
+            const list = matches();
+            sugg.innerHTML = list.map((code, i) => `<button type="button" class="${i === 0 ? 'hl' : ''}" data-k="${code}" style="font-family:Inter">${escapeHtml(label(code))}</button>`).join('');
+            sugg.querySelectorAll('button').forEach(b => b.onclick = () => add(b.dataset.k));
+        }
+        tagBox.addEventListener('click', () => input.focus());
+        input.addEventListener('input', drawSugg);
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); add(matches()[0]); }
+            else if (e.key === 'Backspace' && !input.value && DRAFT.programs.length) { DRAFT.programs = DRAFT.programs.slice(0, -1); drawTags(); drawSugg(); }
+            else if (e.key === 'Escape') { e.stopPropagation(); window.closePrefs(); }
+        });
+        drawTags();
         box.appendChild(sec);
     }
 
     function renderPrefLevels() {
         const box = document.getElementById('pm-levels');
         box.innerHTML = '';
-        if (Object.keys(PROGRAMS).length) renderPrefPrograms(box);
+        if (USED_PROGS.size) renderPrefPrograms(box);
         LEVELS.forEach(l => {
             const all = SUBJ_BY_LEVEL[l];
             const total = Object.keys(all).length;
