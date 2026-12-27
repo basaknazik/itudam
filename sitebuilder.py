@@ -6,6 +6,9 @@ import os
 INPUT_JSON = "dersler.json"
 OUTPUT_HTML = "index.html"
 
+# Lisans dışındaki seviyelerde ders kodunun sonuna eklenen kısaltma
+SEVIYE_EKI = {"OL": "ÖL", "LS": "", "LU": "YL", "LU2": "YL2"}
+
 def tr_gun_yap(gun_adi):
     if not gun_adi: return None
     g = str(gun_adi).lower().strip()
@@ -41,10 +44,11 @@ def process_data():
         hoca = (item.get("hoca") or "").strip()
         mekan = (item.get("mekan") or "").strip()
         
-        # Lisansüstü dersleri "KOD (YL)" olarak gösterilir
-        is_yl = str(item.get("seviye") or "").upper() == "LU"
-        if is_yl and kod and not kod.endswith("(YL)"):
-            kod = f"{kod} (YL)"
+        # Seviye: OL (Önlisans) / LS (Lisans) / LU (Lisansüstü) / LU2 (Lisansüstü 2. Öğretim)
+        seviye = str(item.get("seviye") or "LS").upper()
+        if seviye not in SEVIYE_EKI: seviye = "LS"
+        if SEVIYE_EKI[seviye] and kod:
+            kod = f"{kod} ({SEVIYE_EKI[seviye]})"
 
         raw_sinif = str(item.get("sinif") or "").strip()
         is_senior = "Detay" in raw_sinif or "Detail" in raw_sinif
@@ -59,12 +63,13 @@ def process_data():
                 "s": [],        
                 "t": "SABIT",
                 "lv4": is_senior,
-                "yl": is_yl
+                "sv": [seviye]
             }
             subj = kod.split(" ")[0]
             if len(subj) > 1: subjects.add(subj)
         else:
             if is_senior: courses_map[crn]["lv4"] = True
+            if seviye not in courses_map[crn]["sv"]: courses_map[crn]["sv"].append(seviye)
 
         raw_gun = item.get("gun")
         gun_tr = tr_gun_yap(raw_gun) 
@@ -186,6 +191,13 @@ html_template = """
         
         #cloud-sync { font-size:10px; color:#666; margin-left:5px; }
         .btn-lang { width: auto; margin: 0; padding: 3px 7px; background: transparent; border: 1px solid #444; color: #aaa; border-radius: 4px; font-size: 10px; font-family: 'JetBrains Mono'; }
+        #settings-panel { display: none; padding: 12px 15px; background: #151515; border-bottom: 1px solid var(--border); }
+        #settings-panel.open { display: block; animation: slideIn 0.15s ease; }
+        .set-title { font-size: 13px; font-weight: 700; color: #ddd; margin-bottom: 8px; }
+        .set-label { font-size: 11px; color: #888; margin-bottom: 6px; }
+        .set-hint { font-size: 10px; color: #666; margin-top: 4px; }
+        #btn-settings.active { border-color: var(--blue); color: var(--blue); }
+        #sel-level.need { border-color: var(--orange); box-shadow: 0 0 0 2px rgba(255,170,0,0.25); }
         .btn-lang:hover { border-color: var(--blue); color: var(--blue); }
 
         /* ---- Mobil ---- */
@@ -237,7 +249,15 @@ html_template = """
                 <span data-i18n="login">Giriş Yap</span>
             </button>
             <button id="btn-lang" class="btn-lang" onclick="toggleLang()" title="Dil / Language">EN</button>
+            <button id="btn-settings" class="btn-lang" onclick="toggleSettings()" data-i18n-title="settings" title="Ayarlar">⚙️</button>
             <span id="logout-btn" onclick="appLogout()" style="display:none" data-i18n="logout">Çıkış</span>
+        </div>
+
+        <div id="settings-panel">
+            <div class="set-title" data-i18n="settingsTitle">⚙️ Ayarlar</div>
+            <div class="set-label" data-i18n="levelsLabel">Görmek istediğim dersler</div>
+            <div id="set-levels"></div>
+            <div class="set-hint" data-i18n="levelsHint">Birden fazla seçersen Akıllı Filtre'de eğitim seçimi çıkar.</div>
         </div>
 
         <div class="header">
@@ -256,6 +276,7 @@ html_template = """
             </div>
 
             <div id="panel-filter" class="panel">
+                <select id="sel-level" style="display:none"></select>
                 <select id="sel-subj"><option value="ALL" data-i18n="all">Tümü</option></select>
                 <label class="checkbox-row"><input type="checkbox" id="chk-clean" checked> <span data-i18n="noConflict">Sadece Çakışmayanlar</span></label>
 
@@ -269,14 +290,10 @@ html_template = """
                     <label class="day-chip" data-i18n-title="unspecTitle" title="Gün/saat bilgisi olmayan dersler"><input type="checkbox" value="__BELIRSIZ__"><span data-i18n="unspec">Belirtilmemiş</span></label>
                 </div>
 
-                <label class="checkbox-row" style="color: var(--orange); font-weight:500;">
+                <label class="checkbox-row" id="row-senior" style="color: var(--orange); font-weight:500;">
                     <input type="checkbox" id="chk-senior"> <span data-i18n="senior">🎓 4. Sınıf / Bitirme Derslerini Göster</span>
                 </label>
                 
-                <label class="checkbox-row" style="color: var(--purple); font-weight:500;">
-                    <input type="checkbox" id="chk-yl"> <span data-i18n="yl">🎓 Yüksek Lisans (YL) Derslerini Göster</span>
-                </label>
-
                 <label class="checkbox-row" style="color: var(--blue);">
                     <input type="checkbox" id="chk-online"> <span data-i18n="online">🌐 Sadece Online Dersler (Virtual/Sanal)</span>
                 </label>
@@ -392,7 +409,10 @@ html_template = """
         let cloudProg = null;
         try {
             const docSnap = await getDoc(doc(db, "users", user.uid));
-            if (docSnap.exists()) cloudProg = window.normalizeProgDays(docSnap.data().program || {});
+            if (docSnap.exists()) {
+                cloudProg = window.normalizeProgDays(docSnap.data().program || {});
+                if (docSnap.data().settings) window.applySettings(docSnap.data().settings, true);
+            }
             window.setSync('ready');
         } catch(e) {
             window.setSync('offline');
@@ -412,7 +432,7 @@ html_template = """
             saveTimeout = setTimeout(async () => {
                 window.setSync('writing');
                 try {
-                    await setDoc(doc(db, "users", user.uid), { program: window.MY_PROG, updated: new Date() });
+                    await setDoc(doc(db, "users", user.uid), { program: window.MY_PROG, settings: window.SETTINGS, updated: new Date() });
                     window.setSync('saved');
                     setTimeout(() => window.setSync('ready'), 2000);
                 } catch(e) {
@@ -456,6 +476,9 @@ html_template = """
             connecting: "Google'a bağlanılıyor...", syncing: "☁️ Senkronize ediliyor...", ready: "☁️ Hazır",
             offline: "⚠️ Offline Mod", pending: "⏳ Kaydedilecek...", writing: "🔄 Buluta yazılıyor...",
             saved: "☁️ Kaydedildi", saveError: "⚠️ Kayıt Hatası", loginError: "Giriş Hatası: ",
+            settings: "Ayarlar", settingsTitle: "⚙️ Ayarlar", levelsLabel: "Görmek istediğim dersler",
+            levelsHint: "Birden fazla seçersen Akıllı Filtre'de eğitim seçimi çıkar.", pickLevel: "Eğitiminizi Seçin...",
+            lvOL: "Önlisans", lvLS: "Lisans", lvLU: "Lisansüstü", lvLU2: "Lisansüstü 2. Öğretim",
             remove: "🗑 Kaldır", sheetHint: "Tıkla: işlemler • Del: kaldır",
             navList: "Dersler", navMap: "Harita", navProgram: "Program",
             days: { "Pazartesi":"Pazartesi","Salı":"Salı","Çarşamba":"Çarşamba","Perşembe":"Perşembe","Cuma":"Cuma" },
@@ -477,6 +500,9 @@ html_template = """
             connecting: "Connecting to Google...", syncing: "☁️ Syncing...", ready: "☁️ Ready",
             offline: "⚠️ Offline", pending: "⏳ Saving soon...", writing: "🔄 Writing to cloud...",
             saved: "☁️ Saved", saveError: "⚠️ Save error", loginError: "Sign-in error: ",
+            settings: "Settings", settingsTitle: "⚙️ Settings", levelsLabel: "Courses I want to see",
+            levelsHint: "If you pick more than one, Smart Filter asks for the education level.", pickLevel: "Select your education level...",
+            lvOL: "Associate", lvLS: "Undergraduate", lvLU: "Graduate", lvLU2: "Graduate (2nd Education)",
             remove: "🗑 Remove", sheetHint: "Click: actions • Del: remove",
             navList: "Courses", navMap: "Map", navProgram: "Schedule",
             days: { "Pazartesi":"Monday","Salı":"Tuesday","Çarşamba":"Wednesday","Perşembe":"Thursday","Cuma":"Friday" },
@@ -513,6 +539,7 @@ html_template = """
         window.LANG = window.LANG === 'tr' ? 'en' : 'tr';
         localStorage.setItem("dam_lang", window.LANG);
         window.applyLang();
+        renderLevelSettings(); renderLevelSelect();
         renderResultList();
         window.refreshUI();
     };
@@ -556,17 +583,99 @@ html_template = """
         return course.s.every(slot => selectedDays.includes(slot.d));
     }
 
+    // ---- Eğitim seviyeleri (profil ayarı) ----
+    const LEVELS = ["OL", "LS", "LU", "LU2"];
+    function loadSettings() {
+        try {
+            const st = JSON.parse(localStorage.getItem("dam_settings") || "{}");
+            const lv = (st.levels || []).filter(l => LEVELS.includes(l));
+            return { levels: lv.length ? lv : [...LEVELS] };   // varsayılan: hepsi işaretli
+        } catch(e) { return { levels: [...LEVELS] }; }
+    }
+    window.SETTINGS = loadSettings();
+    window.applySettings = function(st, fromCloud) {
+        const lv = ((st && st.levels) || []).filter(l => LEVELS.includes(l));
+        if (!lv.length) return;
+        window.SETTINGS = { levels: LEVELS.filter(l => lv.includes(l)) };
+        localStorage.setItem("dam_settings", JSON.stringify(window.SETTINGS));
+        renderLevelSettings(); renderLevelSelect();
+        if (!fromCloud) window.triggerSave();   // girişliyse buluta da yazılır
+    };
+    const inMyLevels = (c) => (c.sv || ["LS"]).some(l => window.SETTINGS.levels.includes(l));
+
+    // Filtrede kullanılacak seviye: tek seviye işaretliyse o; birden fazlaysa menüden seçilen (yoksa null)
+    function activeLevel() {
+        const lv = window.SETTINGS.levels;
+        if (lv.length === 1) return lv[0];
+        const v = document.getElementById('sel-level').value;
+        return lv.includes(v) ? v : null;
+    }
+
+    window.toggleSettings = function() {
+        const open = document.getElementById('settings-panel').classList.toggle('open');
+        document.getElementById('btn-settings').classList.toggle('active', open);
+    };
+
+    function renderLevelSettings() {
+        const box = document.getElementById('set-levels');
+        box.innerHTML = '';
+        LEVELS.forEach(l => {
+            const row = document.createElement('label');
+            row.className = 'checkbox-row';
+            const on = window.SETTINGS.levels.includes(l);
+            row.innerHTML = `<input type="checkbox" value="${l}" ${on ? 'checked' : ''}> ${window.t('lv' + l)}`;
+            const inp = row.querySelector('input');
+            inp.addEventListener('change', () => {
+                const next = [...box.querySelectorAll('input:checked')].map(i => i.value);
+                if (!next.length) { inp.checked = true; return; }   // en az bir seviye kalmalı
+                window.applySettings({ levels: next });
+                if (RESULT_LIST.length) clearResults();
+            });
+            box.appendChild(row);
+        });
+    }
+
+    // Akıllı Filtre'deki eğitim menüsü: sadece birden fazla seviye işaretliyse görünür
+    function renderLevelSelect() {
+        const sel = document.getElementById('sel-level');
+        const lv = window.SETTINGS.levels;
+        const prev = sel.value || localStorage.getItem("dam_level") || "";
+        sel.innerHTML = `<option value="" disabled>${window.t('pickLevel')}</option>` +
+            lv.map(l => `<option value="${l}">${window.t('lv' + l)}</option>`).join('');
+        sel.value = lv.includes(prev) ? prev : "";
+        sel.style.display = lv.length > 1 ? 'block' : 'none';
+        sel.classList.remove('need');
+        renderSubjects();
+    }
+
+    // Bölüm listesi seçili seviyede ders olan branşlardan oluşur
+    function renderSubjects() {
+        const sel = document.getElementById('sel-subj');
+        const prev = sel.value;
+        const lvl = activeLevel();
+        const subs = new Set();
+        RAW_DB.forEach(c => {
+            const sv = c.sv || ["LS"];
+            if (lvl ? sv.includes(lvl) : inMyLevels(c)) subs.add(c.k.split(" ")[0]);
+        });
+        sel.innerHTML = `<option value="ALL">${window.t('all')}</option>` +
+            [...subs].sort().map(x => `<option value="${x}">${x}</option>`).join('');
+        sel.value = subs.has(prev) ? prev : "ALL";
+        // 4. sınıf / bitirme seçeneği sadece lisansta anlamlı
+        document.getElementById('row-senior').style.display = (!lvl || lvl === 'LS') ? 'flex' : 'none';
+    }
+
     function init() {
         window.applyLang();
         window.setSync('local');
-        const sel = document.getElementById('sel-subj');
-        const frag = document.createDocumentFragment();
-        SUBJ_LIST.forEach(s => {
-            const opt = document.createElement('option');
-            opt.value = s; opt.innerText = s;
-            frag.appendChild(opt);
+        renderLevelSettings();
+        renderLevelSelect();
+        document.getElementById('sel-level').addEventListener('change', (e) => {
+            localStorage.setItem("dam_level", e.target.value);
+            e.target.classList.remove('need');
+            renderSubjects();
+            if (RESULT_LIST.length) runFilter();
         });
-        sel.appendChild(frag);
         document.getElementById('db-stat').innerText = `v14 • ${RAW_DB.length}`;
         
         const isSeniorPref = localStorage.getItem("dam_show_senior") === "true";
@@ -579,11 +688,6 @@ html_template = """
             });
         }
         
-        // YL tercihi (varsayılan: açık)
-        const chkYl = document.getElementById('chk-yl');
-        chkYl.checked = localStorage.getItem("dam_show_yl") !== "false";
-        chkYl.addEventListener('change', (e) => { localStorage.setItem("dam_show_yl", e.target.checked); runFilter(); });
-
         // Gün seçimi
         const chkDays = document.getElementById('chk-days');
         const picker = document.getElementById('day-picker');
@@ -739,7 +843,7 @@ html_template = """
             const hits = [];
             for (let i = 0; i < RAW_DB.length; i++) {
                 const c = RAW_DB[i];
-                if (!window.MY_PROG[c.id] && (c.k.includes(val) || c.id.includes(val) || c.n.toUpperCase().includes(val))) {
+                if (!window.MY_PROG[c.id] && inMyLevels(c) && (c.k.includes(val) || c.id.includes(val) || c.n.toUpperCase().includes(val))) {
                     hits.push(c);
                     if (hits.length >= 50) break;
                 }
@@ -749,6 +853,12 @@ html_template = """
     });
 
     window.runFilter = function() {
+        const lvl = activeLevel();
+        if (!lvl) {   // birden fazla seviye işaretli ama seçim yapılmamış
+            const sl = document.getElementById('sel-level');
+            sl.classList.add('need'); sl.focus();
+            return;
+        }
         const subj = document.getElementById('sel-subj').value;
         const clean = document.getElementById('chk-clean').checked;
         const chkSenior = document.getElementById('chk-senior');
@@ -764,11 +874,9 @@ html_template = """
             let hits = [];
             if (subj === "ALL") hits = RAW_DB; else hits = RAW_DB.filter(c => c.k.startsWith(subj));
             
-            hits = hits.filter(c => !window.MY_PROG[c.id]);
+            hits = hits.filter(c => !window.MY_PROG[c.id] && (c.sv || ["LS"]).includes(lvl));
 
-            if (!showSenior) hits = hits.filter(c => c.lv4 !== true);
-
-            if (!document.getElementById('chk-yl').checked) hits = hits.filter(c => !c.yl);
+            if (!showSenior && lvl === 'LS') hits = hits.filter(c => c.lv4 !== true);
 
             if (document.getElementById('chk-days').checked) {
                 const days = getSelectedDays();

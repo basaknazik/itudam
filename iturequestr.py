@@ -45,6 +45,20 @@ def parse_time_float(time_str):
     except:
         return None, None
 
+def seviye_etiketi(value, text):
+    """ OBS seviye seçeneğini kısa etikete çevirir: OL / LS / LU / LU2 (tanınmazsa None). """
+    t = text.lower().replace("i̇", "i")
+    v = value.upper()
+    if "seç" in t or "select" in t: return None
+    ikinci = "2" in t or "ikinci" in t or "second" in t or "evening" in t
+    if "lisansüstü" in t or ("graduate" in t and "under" not in t) or v.startswith("LU"):
+        return "LU2" if ikinci else "LU"
+    if "önlisans" in t or "ön lisans" in t or "associate" in t or v == "OL":
+        return "OL"
+    if "lisans" in t or "undergraduate" in t or v == "LS":
+        return "LS"
+    return None
+
 def seviye_tara(driver, seviye_val, seviye_tag):
     """ Tek bir program seviyesindeki (LS / LU) tüm branşları tarar. """
     dersler = []
@@ -150,21 +164,22 @@ def main():
 
         seviye_select = wait.until(EC.presence_of_element_located((By.ID, "programSeviyeTipiId")))
 
-        # Taranacak seviyeler: Lisans (LS) + Lisansüstü (YL dersleri).
-        # Lisansüstü seçeneğinin değeri sayfadan okunur; bulunamazsa "LU" denenir.
-        seviyeler = [("LS", "LS")]
-        lu_val = None
+        # Taranacak seviyeler: Önlisans (OL), Lisans (LS), Lisansüstü (LU), Lisansüstü 2. Öğretim (LU2).
+        # Değerler sayfadan okunur; seviye, seçeneğin yazısından tanınır.
+        seviyeler = []
         print("📋 Seviye seçenekleri:")
         for opt in Select(seviye_select).options:
             v = (opt.get_attribute("value") or "").strip()
             t = opt.text.strip()
-            tl = t.lower()
             print(f"   value={v!r} text={t!r}")
-            if not v or v == t or "select" in tl or "seç" in tl:  # başlık/placeholder satırı
-                continue
-            if v.upper() == "LU" or tl in ("graduate", "lisansüstü") or "lisansüstü" in tl:
-                lu_val = lu_val or v
-        seviyeler.append((lu_val or "LU", "LU"))
+            if not v or v == t: continue  # başlık / placeholder satırı
+            tag = seviye_etiketi(v, t)
+            if tag and tag not in [x[1] for x in seviyeler]:
+                seviyeler.append((v, tag))
+        if not seviyeler:
+            print("⚠️ Seviyeler tanınamadı, sadece Lisans taranacak.")
+            seviyeler = [("LS", "LS")]
+        print("🎯 Taranacak:", seviyeler)
 
         for seviye_val, seviye_tag in seviyeler:
             print(f"\n⚙️  Seviye seçiliyor: {seviye_val}")
