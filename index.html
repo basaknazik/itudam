@@ -528,7 +528,7 @@
             prefsWelcome: "👋 Hoş geldin!", prefsTitle: "⚙️ Tercihlerim",
             prefsSub: "Hangi eğitim seviyelerinden, hangi kodlardaki derslere bakmak istiyorsun? Sadece seçtiklerin listelenir; bu ekranı istediğin zaman profiline basarak açıp değiştirebilirsin.",
             prefsStart: "Başla →", prefsSave: "Kaydet", prefsNeedLevel: "En az bir eğitim seviyesi seçmelisin.",
-            myPrograms: "🎓 Programım", progPh: "Programını yaz: cevher, maden, ehb...",
+            myPrograms: "🎓 Programım", progPh: "Bölümünü yaz: cevher, makina, CHZ...",
             progHint: "Programını seçersen sadece senin alabildiğin şubeler listelenir. Çift anadal / yan dal için birden fazla seçebilirsin.",
             tagPh: "Kod yaz: MAK, KIM, FIZ...", tagHint: "Kod eklemezsen bu seviyedeki tüm kodlar görünür.",
             codesCount: n => `${n} kod`, coursesCount: n => `${n} ders`,
@@ -568,7 +568,7 @@
             prefsWelcome: "👋 Welcome!", prefsTitle: "⚙️ My preferences",
             prefsSub: "Which education levels and which subject codes do you want to see courses from? Only your picks are listed; open this screen any time by clicking your profile.",
             prefsStart: "Start →", prefsSave: "Save", prefsNeedLevel: "Pick at least one education level.",
-            myPrograms: "🎓 My program", progPh: "Type your program: mineral, mining, ehb...",
+            myPrograms: "🎓 My program", progPh: "Type your program: mineral, mechanical, CHZ...",
             progHint: "If you pick your program, only the sections you are allowed to take are listed. Pick more than one for a double major / minor.",
             tagPh: "Type a code: MAK, KIM, FIZ...", tagHint: "If you add no codes, all codes of this level are shown.",
             codesCount: n => `${n} codes`, coursesCount: n => `${n} courses`,
@@ -766,7 +766,7 @@
                 <div class="pm-hint">${window.t('progHint')}</div>
             </div>`;
         const tagBox = sec.querySelector('.tag-box'), input = tagBox.querySelector('input'), sugg = sec.querySelector('.sugg');
-        const label = (code) => progName(code) ? `${progName(code)} (${code})` : code;
+        const label = (code) => progName(code) ? `${progName(code)} · ${code}` : code;
         function drawTags() {
             tagBox.querySelectorAll('.tag').forEach(t => t.remove());
             DRAFT.programs.forEach(code => {
