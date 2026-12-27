@@ -144,6 +144,7 @@
                     <label class="day-chip"><input type="checkbox" value="Çarşamba"><span>Çar</span></label>
                     <label class="day-chip"><input type="checkbox" value="Perşembe"><span>Per</span></label>
                     <label class="day-chip"><input type="checkbox" value="Cuma"><span>Cum</span></label>
+                    <label class="day-chip" title="Gün/saat bilgisi olmayan dersler"><input type="checkbox" value="__BELIRSIZ__"><span>Belirtilmemiş</span></label>
                 </div>
 
                 <label class="checkbox-row" style="color: var(--orange); font-weight:500;">
@@ -343,9 +344,9 @@
     function escapeHtml(t) { return String(t ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
 
     // Gün filtresi: dersin TÜM oturumları seçili günlerdeyse ders listelenir.
-    // Saati olmayan (zamansız/online) dersler gün seçimi açıkken gösterilmez.
+    // Saati olmayan (zamansız/online) dersler sadece "Belirtilmemiş" seçiliyse gösterilir.
     function matchesDayFilter(course, selectedDays) {
-        if (!course.s || course.s.length === 0) return false;
+        if (!course.s || course.s.length === 0) return selectedDays.includes('__BELIRSIZ__');
         return course.s.every(slot => selectedDays.includes(slot.d));
     }
 
