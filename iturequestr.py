@@ -22,6 +22,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 BASE_URL = "https://obs.itu.edu.tr/public/DersProgram"
 OUTPUT_JSON = "dersler.json"
 PROGRAM_JSON = "programlar.json"
+BINA_JSON = "binalar.json"
 OBS = "https://obs.itu.edu.tr"
 
 # --- YARDIMCI FONKSİYONLAR ---
@@ -131,18 +132,20 @@ def seviye_tara(driver, seviye_val, seviye_tag):
 
                     gunler = clean_text(cols[6])
                     saatler = clean_text(cols[7])
+                    binalar = clean_text(cols[5])   # 6. sütun: her oturumun binası (MED, MKB, undeclared...)
                     base = {"crn": crn, "kod": kod, "isim": isim, "hoca": hoca, "programlar": programlar,
                             "mekan": mekan, "sinif": sinif, "seviye": seviye_tag}
 
                     if not gunler:
-                        dersler.append({**base, "gun": None, "bas": None, "bit": None})
+                        dersler.append({**base, "gun": None, "bas": None, "bit": None, "bina": binalar[0] if binalar else ""})
                         count += 1
                     else:
                         for i in range(max(len(gunler), len(saatler))):
                             g = gunler[i] if i < len(gunler) else gunler[-1]
                             s_raw = saatler[i] if i < len(saatler) else (saatler[-1] if saatler else "")
                             bas, bit = parse_time_float(s_raw)
-                            dersler.append({**base, "gun": g, "bas": bas, "bit": bit})
+                            b = binalar[i] if i < len(binalar) else (binalar[-1] if binalar else "")
+                            dersler.append({**base, "gun": g, "bas": bas, "bit": bit, "bina": b})
                             count += 1
                 except Exception: continue
 
@@ -182,6 +185,27 @@ def program_listesi_cek(driver):
     print(f"📚 {len(sonuc)} program kodu okundu.")
     if sonuc:
         with open(PROGRAM_JSON, "w", encoding="utf-8") as f:
+            json.dump(sonuc, f, ensure_ascii=False, indent=1)
+
+def bina_listesi_cek(driver):
+    """ OBS bina kodu listesini binalar.json'a yazar: { "MED": "Merkezi Derslik Binası", ... } """
+    sonuc = {}
+    try:
+        driver.get(f"{OBS}/public/GenelTanimlamalar/BinaKodlariList")
+        time.sleep(1)
+        soup = BeautifulSoup(driver.page_source, "html.parser")
+        for tr in soup.select("table tr"):
+            tds = tr.find_all("td")
+            if len(tds) < 2: continue
+            kod, ad = tds[0].get_text(strip=True), tds[1].get_text(" ", strip=True)
+            if not kod: continue
+            # Aynı kod birden fazla satırda olabiliyor (DZB: C, B, DG...): ilk ad yeterli değilse boş bırak
+            sonuc[kod] = "" if kod in sonuc else ad
+    except Exception as e:
+        print(f"⚠️ Bina listesi alınamadı: {e}")
+    print(f"🏢 {len(sonuc)} bina kodu okundu.")
+    if sonuc:
+        with open(BINA_JSON, "w", encoding="utf-8") as f:
             json.dump(sonuc, f, ensure_ascii=False, indent=1)
 
 def main():
@@ -232,6 +256,7 @@ def main():
 
         # Program kodu listeleri (dil ayarını değiştirdiği için en sona bırakıldı)
         program_listesi_cek(driver)
+        bina_listesi_cek(driver)
 
     except Exception as e:
         print(f"\n🔥 Genel Hata: {e}")

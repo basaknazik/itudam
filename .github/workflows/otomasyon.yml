@@ -48,6 +48,6 @@ jobs:
       run: |
             git config --global user.name 'Ders Robotu'
             git config --global user.email 'actions@github.com'
-            git add dersler.json index.html programlar.json 2>/dev/null || git add dersler.json index.html
+            git add dersler.json index.html; git add programlar.json 2>/dev/null || true; git add binalar.json 2>/dev/null || true
             git commit -m "Otomatik Güncelleme: $(date +'%Y-%m-%d %H:%M')" || exit 0
             git push origin HEAD:main --force

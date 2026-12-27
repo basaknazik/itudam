@@ -11,6 +11,7 @@
 * **Bulut Kayıt (isteğe bağlı):** Google ile giriş yaparak programınızı cihazlar arası senkronize edebilirsiniz.
 * **Tüm Eğitim Seviyeleri:** Önlisans, Lisans, Lisansüstü ve Lisansüstü 2. Öğretim dersleri.
 * **Programa Göre Filtre:** Tercihlerden programınızı (ör. Cevher Hazırlama Mühendisliği) seçerseniz yalnızca o programın alabildiği şubeler listelenir (OBS'deki "Major Restriction" sütunu).
+* **Bina Filtresi:** Tercihlerden bina seçerseniz yalnızca o binalardaki dersler listelenir (binası açıklanmamış dersler her zaman görünür). Ders saatlerinin yanında bina kodu da yazar.
 * **Kişisel Tercihler:** İlk girişte (ve profilinize tıklayınca) her eğitim seviyesi için görmek istediğiniz bölüm kodlarını seçersiniz; sadece onlar listelenir. Birden fazla seviye seçerseniz Akıllı Filtre'de eğitim seçimi çıkar.
 * **Gün Seçimi:** Akıllı filtrede sadece seçtiğiniz günlerdeki dersleri listeleyin.
 * **Türkçe / English:** Üst bardaki düğmeyle dil değiştirilebilir; ilk açılışta tarayıcı diline göre seçilir.

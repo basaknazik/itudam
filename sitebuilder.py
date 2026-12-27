@@ -6,6 +6,7 @@ import os
 INPUT_JSON = "dersler.json"
 OUTPUT_HTML = "index.html"
 PROGRAM_JSON = "programlar.json"
+BINA_JSON = "binalar.json"
 
 # Tanınan eğitim seviyeleri: Önlisans / Lisans / Lisansüstü / Lisansüstü 2. Öğretim
 SEVIYE_EKI = {"OL": "ÖL", "LS": "", "LU": "YL", "LU2": "YL2"}
@@ -26,15 +27,16 @@ def tr_gun_yap(gun_adi):
 def process_data():
     if not os.path.exists(INPUT_JSON):
         print(f"❌ HATA: {INPUT_JSON} bulunamadı!")
-        return None, None, None, None
+        return None, None, None, None, None
 
     with open(INPUT_JSON, "r", encoding="utf-8") as f:
         try: raw_data = json.load(f)
-        except: return None, None, None, None
+        except: return None, None, None, None, None
 
     courses_map = {}
     subjects = set()
     restr_index = {}   # aynı program listesi tek kez saklanır: tuple -> sıra no
+    used_buildings = set()
 
     for item in raw_data:
         raw_crn = str(item.get("crn") or "").strip()
@@ -75,6 +77,13 @@ def process_data():
             if is_senior: courses_map[crn]["lv4"] = True
             if seviye not in courses_map[crn]["sv"]: courses_map[crn]["sv"].append(seviye)
 
+        # Bina (oturum başına). "undeclared"/boş = bölümce açıklanacak
+        bina = str(item.get("bina") or "").strip()
+        if bina and bina.lower() not in ("undeclared", "--", "-"):
+            bl = courses_map[crn].setdefault("bn", [])
+            if bina not in bl: bl.append(bina)
+            used_buildings.add(bina)
+
         raw_gun = item.get("gun")
         gun_tr = tr_gun_yap(raw_gun) 
         bas = item.get("bas")
@@ -84,7 +93,9 @@ def process_data():
             try:
                 b_val = float(bas)
                 e_val = float(bit)
-                courses_map[crn]["s"].append({ "d": gun_tr, "b": b_val, "e": e_val })
+                slot = { "d": gun_tr, "b": b_val, "e": e_val }
+                if bina: slot["bi"] = bina
+                courses_map[crn]["s"].append(slot)
             except: pass 
 
     restr_list = [list(t) for t, _ in sorted(restr_index.items(), key=lambda x: x[1])]
@@ -99,7 +110,16 @@ def process_data():
         for code in t: programs.setdefault(code, {"tr": "", "en": "", "g": ""})
     programs = {k: {"tr": v.get("tr", ""), "en": v.get("en", ""), "g": v.get("g", "")} for k, v in programs.items()}
 
+    # Bina adları (binalar.json); sadece derslerde geçen binalar seçenek olur
+    bina_adlari = {}
+    if os.path.exists(BINA_JSON):
+        try:
+            with open(BINA_JSON, "r", encoding="utf-8") as f: bina_adlari = json.load(f)
+        except Exception: bina_adlari = {}
+    buildings = {b: bina_adlari.get(b, "") for b in sorted(used_buildings)}
+
     return (json.dumps(list(courses_map.values()), ensure_ascii=False, separators=(",", ":")),
+            json.dumps(buildings, ensure_ascii=False, separators=(",", ":")),
             json.dumps(sorted(list(subjects)), ensure_ascii=False),
             json.dumps(restr_list, ensure_ascii=False, separators=(",", ":")),
             json.dumps(programs, ensure_ascii=False, separators=(",", ":")))
@@ -603,7 +623,8 @@ html_template = """
     const RAW_DB = {db_placeholder};
     const SUBJ_LIST = {subj_placeholder};
     const RESTR = {restr_placeholder};     // [["CHZ_LS","MAD_LS",...], ...]  ders.r = buradaki sıra
-    const PROGRAMS = {prog_placeholder};   // { "CHZ_LS": { tr, en, g }, ... }
+    const PROGRAMS = {prog_placeholder};
+    const BUILDINGS = {bld_placeholder};  // { "MED": "Merkezi Derslik Binası", ... } (derslerde geçenler)   // { "CHZ_LS": { tr, en, g }, ... }
     
     window.MY_PROG = {};
     let RESULT_LIST = [];
@@ -635,6 +656,8 @@ html_template = """
             prefsWelcome: "👋 Hoş geldin!", prefsTitle: "⚙️ Tercihlerim",
             prefsSub: "Hangi eğitim seviyelerinden, hangi kodlardaki derslere bakmak istiyorsun? Sadece seçtiklerin listelenir; bu ekranı istediğin zaman profiline basarak açıp değiştirebilirsin.",
             prefsStart: "Başla →", prefsSave: "Kaydet", prefsNeedLevel: "En az bir eğitim seviyesi seçmelisin.",
+            myBuildings: "🏢 Binalar", bldPh: "Bina yaz: MED, makina, maçka...",
+            bldHint: "Seçmezsen tüm binalar görünür. Seçersen sadece bu binalardaki dersler listelenir; binası açıklanmamış (undeclared) dersler her zaman görünür.",
             myPrograms: "🎓 Programım", progPh: "Bölümünü yaz: cevher, makina, CHZ...",
             progHint: "Programını seçersen sadece senin alabildiğin şubeler listelenir. Çift anadal / yan dal için birden fazla seçebilirsin.",
             tagPh: "Kod yaz: MAK, KIM, FIZ...", tagHint: "Kod eklemezsen bu seviyedeki tüm kodlar görünür.",
@@ -675,6 +698,8 @@ html_template = """
             prefsWelcome: "👋 Welcome!", prefsTitle: "⚙️ My preferences",
             prefsSub: "Which education levels and which subject codes do you want to see courses from? Only your picks are listed; open this screen any time by clicking your profile.",
             prefsStart: "Start →", prefsSave: "Save", prefsNeedLevel: "Pick at least one education level.",
+            myBuildings: "🏢 Buildings", bldPh: "Type a building: MED, makina, maçka...",
+            bldHint: "If you pick none, all buildings are shown. If you pick some, only courses in those buildings are listed; courses whose building is undeclared are always shown.",
             myPrograms: "🎓 My program", progPh: "Type your program: mineral, mechanical, CHZ...",
             progHint: "If you pick your program, only the sections you are allowed to take are listed. Pick more than one for a double major / minor.",
             tagPh: "Type a code: MAK, KIM, FIZ...", tagHint: "If you add no codes, all codes of this level are shown.",
@@ -785,7 +810,8 @@ html_template = """
         const subjects = {};
         LEVELS.forEach(l => subjects[l] = [...new Set(((st.subjects || {})[l] || []).map(x => String(x).toUpperCase()))].sort());
         const programs = [...new Set((st.programs || []).map(x => String(x).toUpperCase()))].sort();
-        return { levels: levels.length ? levels : [...LEVELS], subjects, programs };
+        const buildings = [...new Set((st.buildings || []).map(String))].sort();
+        return { levels: levels.length ? levels : [...LEVELS], subjects, programs, buildings };
     }
     function loadSettings() {
         try { return normalizeSettings(JSON.parse(localStorage.getItem("dam_settings") || "{}")); }
@@ -807,13 +833,19 @@ html_template = """
         if (!(c.sv || ["LS"]).includes(lvl) || !window.SETTINGS.levels.includes(lvl)) return false;
         const codes = window.SETTINGS.subjects[lvl];
         if (codes.length && !codes.includes(subjOf(c))) return false;
-        return canTake(c);
+        return canTake(c) && inMyBuildings(c);
     }
     // Program kısıtı: program seçilmemişse ya da şubede kısıt yoksa herkes alabilir
     function canTake(c) {
         const mine = window.SETTINGS.programs;
         if (!mine.length || c.r === undefined) return true;
         return RESTR[c.r].some(p => mine.includes(p));
+    }
+    // Bina: seçim yoksa hepsi; varsa dersin bütün (belli olan) binaları seçili olmalı. "undeclared" hep geçer.
+    function inMyBuildings(c) {
+        const mine = window.SETTINGS.buildings;
+        if (!mine.length || !c.bn) return true;
+        return c.bn.every(b => mine.includes(b));
     }
     const inMyLevels = (c) => window.SETTINGS.levels.some(l => allowedIn(c, l));
 
@@ -862,51 +894,57 @@ html_template = """
         return { code, key: fold([code, p.tr, p.en].join(' ')) };
     });
 
-    function renderPrefPrograms(box) {
+    const BLD_SEARCH = Object.keys(BUILDINGS).map(code => ({ code, key: fold(code + ' ' + BUILDINGS[code]) }));
+    const bldName = (code) => BUILDINGS[code] || '';
+
+    // Arama kutulu etiket seçici (Programım ve Binalar aynı parçayı kullanır)
+    //   key: DRAFT içindeki alan, search: [{code, key}], nameOf: kod -> ad
+    function renderPrefPicker(box, { key, title, ph, hint, search, nameOf, cls }) {
         const sec = document.createElement('div');
-        sec.className = 'pm-level on pm-prog';
+        sec.className = `pm-level on ${cls}`;
         sec.innerHTML = `
-            <div class="pm-lv-head" style="cursor:default"><b>${window.t('myPrograms')}</b></div>
+            <div class="pm-lv-head" style="cursor:default"><b>${title}</b></div>
             <div class="pm-body">
-                <div class="tag-box"><input type="text" placeholder="${window.t('progPh')}" autocomplete="off" spellcheck="false" style="text-transform:none"></div>
+                <div class="tag-box"><input type="text" placeholder="${ph}" autocomplete="off" spellcheck="false" style="text-transform:none"></div>
                 <div class="sugg"></div>
-                <div class="pm-hint">${window.t('progHint')}</div>
+                <div class="pm-hint">${hint}</div>
             </div>`;
         const tagBox = sec.querySelector('.tag-box'), input = tagBox.querySelector('input'), sugg = sec.querySelector('.sugg');
-        const label = (code) => progName(code) ? `${progName(code)} · ${code}` : code;
+        const label = (code) => nameOf(code) ? `${nameOf(code)} · ${code}` : code;
+        const sel = () => DRAFT[key];
         function drawTags() {
             tagBox.querySelectorAll('.tag').forEach(t => t.remove());
-            DRAFT.programs.forEach(code => {
+            sel().forEach(code => {
                 const tag = document.createElement('span');
                 tag.className = 'tag tag-prog';
                 tag.title = code;
                 tag.innerHTML = `${escapeHtml(label(code))}<button type="button" aria-label="kaldır">×</button>`;
-                tag.querySelector('button').onclick = (e) => { e.stopPropagation(); DRAFT.programs = DRAFT.programs.filter(x => x !== code); drawTags(); drawSugg(); };
+                tag.querySelector('button').onclick = (e) => { e.stopPropagation(); DRAFT[key] = sel().filter(x => x !== code); drawTags(); drawSugg(); };
                 tagBox.insertBefore(tag, input);
             });
         }
         function matches() {
             const words = fold(input.value).split(/\\s+/).filter(Boolean);
             if (!words.length) return [];
-            return PROG_SEARCH.filter(p => !DRAFT.programs.includes(p.code) && words.every(w => p.key.includes(w)))
+            return search.filter(p => !sel().includes(p.code) && words.every(w => p.key.includes(w)))
                 .sort((a, b) => (fold(b.code).startsWith(words[0])) - (fold(a.code).startsWith(words[0]))
-                    || (!!progName(b.code)) - (!!progName(a.code)) || a.code.localeCompare(b.code)).slice(0, 10).map(p => p.code);
+                    || (!!nameOf(b.code)) - (!!nameOf(a.code)) || a.code.localeCompare(b.code)).slice(0, 10).map(p => p.code);
         }
         function add(code) {
-            if (!code || DRAFT.programs.includes(code)) return;
-            DRAFT.programs = [...DRAFT.programs, code].sort();
+            if (!code || sel().includes(code)) return;
+            DRAFT[key] = [...sel(), code].sort();
             input.value = ''; drawTags(); drawSugg(); input.focus();
         }
         function drawSugg() {
             const list = matches();
-            sugg.innerHTML = list.map((code, i) => `<button type="button" class="${i === 0 ? 'hl' : ''}" data-k="${code}" style="font-family:Inter">${escapeHtml(label(code))}</button>`).join('');
+            sugg.innerHTML = list.map((code, i) => `<button type="button" class="${i === 0 ? 'hl' : ''}" data-k="${escapeHtml(code)}" style="font-family:Inter">${escapeHtml(label(code))}</button>`).join('');
             sugg.querySelectorAll('button').forEach(b => b.onclick = () => add(b.dataset.k));
         }
         tagBox.addEventListener('click', () => input.focus());
         input.addEventListener('input', drawSugg);
         input.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') { e.preventDefault(); add(matches()[0]); }
-            else if (e.key === 'Backspace' && !input.value && DRAFT.programs.length) { DRAFT.programs = DRAFT.programs.slice(0, -1); drawTags(); drawSugg(); }
+            else if (e.key === 'Backspace' && !input.value && sel().length) { DRAFT[key] = sel().slice(0, -1); drawTags(); drawSugg(); }
             else if (e.key === 'Escape') { e.stopPropagation(); window.closePrefs(); }
         });
         drawTags();
@@ -916,7 +954,10 @@ html_template = """
     function renderPrefLevels() {
         const box = document.getElementById('pm-levels');
         box.innerHTML = '';
-        if (PROG_SEARCH.length) renderPrefPrograms(box);
+        if (PROG_SEARCH.length) renderPrefPicker(box, { key: 'programs', title: window.t('myPrograms'), ph: window.t('progPh'),
+            hint: window.t('progHint'), search: PROG_SEARCH, nameOf: progName, cls: 'pm-prog' });
+        if (BLD_SEARCH.length) renderPrefPicker(box, { key: 'buildings', title: window.t('myBuildings'), ph: window.t('bldPh'),
+            hint: window.t('bldHint'), search: BLD_SEARCH, nameOf: bldName, cls: 'pm-bld' });
         LEVELS.forEach(l => {
             const all = SUBJ_BY_LEVEL[l];
             const total = Object.keys(all).length;
@@ -1364,7 +1405,7 @@ html_template = """
         return el;
     }
     function slotText(c, sep) {
-        return (c.s || []).length ? c.s.map(sl => `${window.t('daysShort')[sl.d] || sl.d} ${fmtTime(sl.b)}–${fmtTime(sl.e)}`).join(sep) : window.t('noTime');
+        return (c.s || []).length ? c.s.map(sl => `${window.t('daysShort')[sl.d] || sl.d} ${fmtTime(sl.b)}–${fmtTime(sl.e)}${sl.bi ? ' · ' + sl.bi : ''}`).join(sep) : window.t('noTime');
     }
 
     function renderResultList() {
@@ -1541,12 +1582,13 @@ html_template = """
 """
 
 def build():
-    data_json, subj_json, restr_json, prog_json = process_data()
+    data_json, bld_json, subj_json, restr_json, prog_json = process_data()
     if not data_json: return
 
     with open(OUTPUT_HTML, "w", encoding="utf-8") as f:
         f.write(html_template.replace("{db_placeholder}", data_json).replace("{subj_placeholder}", subj_json)
-                .replace("{restr_placeholder}", restr_json).replace("{prog_placeholder}", prog_json))
+                .replace("{restr_placeholder}", restr_json).replace("{prog_placeholder}", prog_json)
+                .replace("{bld_placeholder}", bld_json))
     
     print(f"✅ {OUTPUT_HTML} oluşturuldu!")
 
