@@ -5,7 +5,8 @@
 ## 🌟 Özellikler
 * **Akıllı Filtre:** Sadece programınızdaki boşluklara uyan dersleri listeler.
 * **Görsel Takvim:** Dersleri haftalık tabloda renkli ve çakışma kontrollü gösterir.
-* **CRN Sihirbazı:** Seçilen derslerin CRN'lerini tek tıkla OBS'ye doldurur.
+* **Desteler ve Öncelik:** Aynı dersin birden fazla şubesini (CRN) eklerseniz deste olur; deste içindeki sırayı ve dersler arası önceliği sürükleyerek ayarlarsınız.
+* **CRN Sihirbazı:** CRN'leri OBS'ye öncelik sırasıyla doldurur: önce her dersin 1. tercihi, sonra yedekler.
 * **Girişsiz Kullanım:** Site giriş yapmadan kullanılabilir; program tarayıcıda saklanır.
 * **Bulut Kayıt (isteğe bağlı):** Google ile giriş yaparak programınızı cihazlar arası senkronize edebilirsiniz.
 * **Tüm Eğitim Seviyeleri:** Önlisans, Lisans, Lisansüstü ve Lisansüstü 2. Öğretim dersleri.

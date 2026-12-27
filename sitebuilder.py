@@ -59,7 +59,6 @@ def process_data():
                 "i": hoca,
                 "m": mekan,
                 "s": [],        
-                "t": "SABIT",
                 "lv4": is_senior,
                 "sv": [seviye]
             }
@@ -92,6 +91,7 @@ html_template = """
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ITU DAM</title>
     <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.7/Sortable.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     
     <style>
@@ -243,6 +243,39 @@ html_template = """
         .btn-lang:hover { border-color: var(--blue); color: var(--blue); }
 
         /* ---- Mobil ---- */
+        /* ---- Desteler (aynı ders kodunun şubeleri) ---- */
+        .deck { background: #252526; margin-bottom: 8px; border-radius: 6px; border-left: 3px solid var(--blue); overflow: hidden; animation: slideIn 0.2s ease; }
+        .deck.multi { box-shadow: 3px 3px 0 -1px #2c2c2e, 3px 3px 0 0 #3a3a3a, 6px 6px 0 -1px #262628, 6px 6px 0 0 #333; margin-right: 6px; margin-bottom: 14px; }
+        .deck.CONFLICT { border-left-color: var(--red); }
+        .deck-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: rgba(255,255,255,0.03); border-bottom: 1px solid #333; }
+        .drag { cursor: grab; color: #666; font-size: 14px; line-height: 1; user-select: none; touch-action: none; padding: 2px; }
+        .drag:hover { color: var(--blue); }
+        .deck-rank { font-family: 'JetBrains Mono'; font-size: 10px; color: #888; background: #151515; border-radius: 3px; padding: 1px 5px; }
+        .deck-title { flex: 1; min-width: 0; }
+        .deck-title .c-name { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .deck-count { font-size: 10px; font-weight: bold; color: var(--blue); border: 1px solid rgba(77,184,255,0.5); border-radius: 10px; padding: 1px 7px; white-space: nowrap; }
+        .crn-list { padding: 4px 0; }
+        .crn-row { display: flex; align-items: center; gap: 8px; padding: 5px 10px; font-size: 11px; border-left: 2px solid transparent; }
+        .crn-row + .crn-row { border-top: 1px dashed #333; }
+        .crn-row.first { background: rgba(77,184,255,0.06); }
+        .crn-row.CONFLICT { background: rgba(255,77,77,0.1); border-left-color: var(--red); }
+        .crn-pref { font-size: 9px; font-weight: bold; color: #777; min-width: 42px; text-transform: uppercase; }
+        .crn-row.first .crn-pref { color: var(--blue); }
+        .crn-info { flex: 1; min-width: 0; }
+        .crn-info .c-prof { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .crn-time { font-family: 'JetBrains Mono'; font-size: 9px; color: #888; }
+        .crn-row .btn-del { font-size: 15px; padding: 0 2px; width: auto; margin: 0; }
+        .sortable-ghost { opacity: 0.35; }
+        .sortable-chosen { box-shadow: 0 6px 18px rgba(0,0,0,0.6); }
+        .c-add.join { color: var(--orange); }
+        .box.ALT { background: transparent; border: 1px dashed #5a5a5a; border-left: 3px dashed var(--orange); opacity: 0.75; }
+        .box.ALT.CONFLICT { border-color: var(--red); }
+        .box.deck-top { box-shadow: 3px 3px 0 0 #1c2a37, 3px 3px 0 1px #3a5068; }
+        .box .box-badge { display: inline-block; font-size: 8px; font-weight: bold; padding: 0 4px; border-radius: 6px; background: rgba(77,184,255,0.25); color: #cfe9ff; margin-left: 3px; }
+        .box.hl { outline: 2px solid var(--blue); opacity: 1; z-index: 90 !important; }
+        .tip-deck { font-family: 'JetBrains Mono'; font-size: 10px; color: #aaa; margin-top: 6px; line-height: 1.6; }
+        .tip-deck b { color: var(--blue); }
+
         #mobile-nav, #node-sheet { display: none; }
         #node-sheet.open { display: block; position: fixed; width: 270px; z-index: 300; background: #252526; border: 1px solid #444; border-left: 3px solid var(--blue); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.7); overflow: hidden; animation: slideIn 0.15s ease; }
         body.sheet-open div.vis-tooltip { display: none !important; }
@@ -563,7 +596,9 @@ html_template = """
             senior: "🎓 4. Sınıf / Bitirme Derslerini Göster",
             online: "🌐 Sadece Online Dersler (Virtual/Sanal)", list: "🔍 LİSTELE", loading: "İşleniyor...",
             results: "SONUÇLAR", clear: "TEMİZLE X", myProgram: "PROGRAMIM", empty: "Henüz ders eklenmedi.",
-            add: "+ EKLE", SABIT: "SABİT", ADAY: "ADAY", conflict: "ÇAKIŞMA", noTime: "Saat bilgisi yok",
+            add: "+ EKLE", addToDeck: "+ DESTEYE", pref: n => n === 1 ? "1. tercih" : `${n - 1}. yedek`,
+            sections: n => `${n} şube`, removeFirst: "🗑 1. tercihi kaldır", dragDeck: "Sürükle: ders önceliği", dragCrn: "Sürükle: şube tercihi",
+            crnOrderTitle: "OBS'ye yazılma sırası: ", conflict: "ÇAKIŞMA", noTime: "Saat bilgisi yok",
             crnReady: n => `⚡ ${n} CRN Hazır`, listEmpty: "⚠️ Liste Boş",
             dragW: "Sürükle: genişliği ayarla • Çift tık: sıfırla", dragH: "Sürükle: yüksekliği ayarla • Çift tık: sıfırla",
             local: "💾 Yerel", localTitle: "Giriş yapmadan program sadece bu tarayıcıda saklanır.",
@@ -599,7 +634,9 @@ html_template = """
             senior: "🎓 Show senior / graduation courses",
             online: "🌐 Online courses only (Virtual)", list: "🔍 LIST", loading: "Working...",
             results: "RESULTS", clear: "CLEAR X", myProgram: "MY SCHEDULE", empty: "No courses added yet.",
-            add: "+ ADD", SABIT: "FIXED", ADAY: "CANDIDATE", conflict: "CONFLICT", noTime: "No time info",
+            add: "+ ADD", addToDeck: "+ TO DECK", pref: n => n === 1 ? "1st choice" : `backup ${n - 1}`,
+            sections: n => `${n} sections`, removeFirst: "🗑 Remove 1st choice", dragDeck: "Drag: course priority", dragCrn: "Drag: section preference",
+            crnOrderTitle: "Order filled into OBS: ", conflict: "CONFLICT", noTime: "No time info",
             crnReady: n => `⚡ ${n} CRNs ready`, listEmpty: "⚠️ List empty",
             dragW: "Drag to resize width • Double-click to reset", dragH: "Drag to resize height • Double-click to reset",
             local: "💾 Local", localTitle: "Without signing in, your schedule is saved only in this browser.",
@@ -1028,22 +1065,19 @@ html_template = """
 
     function openNodeSheet(id, confs, x, y) {
         const c = window.MY_PROG[id]; if (!c) return;
+        const deck = getDecks().find(d => d[0].id === id) || [c];
         const sheet = document.getElementById('node-sheet');
-        const isConf = confs.includes(c.id);
+        const isConf = confs.has(c.id);
         sheet.innerHTML = '';
-        sheet.appendChild(buildTooltip(c, isConf));
+        sheet.appendChild(buildTooltip(deck, confs));
         const actions = document.createElement('div');
         actions.className = 'sheet-actions';
-        actions.innerHTML = `<button class="sa-toggle ${c.t}">${window.t(c.t)}</button><button class="sa-remove">${window.t('remove')}</button>`;
-        actions.querySelector('.sa-toggle').onclick = () => {
-            window.toggleType(id);
-            openNodeSheet(id, analyzeConflicts(), x, y);  // ağ yeniden çizildi, kartı tazele
-        };
+        actions.innerHTML = `<button class="sa-remove">${window.t(deck.length > 1 ? 'removeFirst' : 'remove')}</button>`;
         actions.querySelector('.sa-remove').onclick = () => { hideNodeSheet(); window.remove(id); };
         sheet.appendChild(actions);
-        sheet.style.borderLeftColor = isConf ? 'var(--red)' : (c.t === 'SABIT' ? 'var(--blue)' : 'var(--orange)');
+        sheet.style.borderLeftColor = isConf ? 'var(--red)' : 'var(--blue)';
         // Masaüstünde tıklanan noktanın yanına yerleştir, ekrandan taşırma
-        const W = 270, H = 190;
+        const W = 270, H = 230;
         sheet.style.left = Math.max(8, Math.min(x + 14, window.innerWidth - W - 8)) + 'px';
         sheet.style.top = Math.max(8, Math.min(y + 14, window.innerHeight - H - 8)) + 'px';
         sheet.classList.add('open');
@@ -1135,14 +1169,9 @@ html_template = """
             }
 
             if (clean) {
-                 const fixed = Object.values(window.MY_PROG); 
-                 if (fixed.length > 0) {
-                     hits = hits.filter(cand => {
-                         for (let s1 of cand.s) for (let f of fixed) for (let s2 of f.s) 
-                             if (s1.d === s2.d && Math.max(s1.b, s2.b) < Math.min(s1.e, s2.e)) return false;
-                         return true;
-                     });
-                 }
+                 // Destelerin 1. tercihleriyle çakışmayanlar (aynı dersin başka şubesi her zaman gösterilir)
+                 const tops = getDecks().map(d => d[0]);
+                 if (tops.length > 0) hits = hits.filter(cand => !tops.some(t => t.k !== cand.k && overlaps(cand, t)));
             }
             
             showResults(hits.slice(0, 1000));
@@ -1162,10 +1191,36 @@ html_template = """
         document.getElementById('inp-search').value = "";
     }
 
+    // ================= Program: desteler ve öncelik sırası =================
+    // Her dersin "o" alanı global sıra numarasıdır. Aynı ders koduna (c.k) sahip CRN'ler bir DESTE oluşturur.
+    // Destelerin sırası = ders önceliği (destenin en küçük o'su), deste içi sıra = şube tercihi.
+    const overlaps = (a, b) => a.s.some(s1 => b.s.some(s2 => s1.d === s2.d && Math.max(s1.b, s2.b) < Math.min(s1.e, s2.e)));
+
+    function getDecks() {
+        const list = Object.values(window.MY_PROG).sort((a, b) => (a.o ?? 1e9) - (b.o ?? 1e9));
+        const map = new Map();
+        list.forEach(c => { if (!map.has(c.k)) map.set(c.k, []); map.get(c.k).push(c); });
+        return [...map.values()];
+    }
+    function renumber(decks) {
+        let i = 0;
+        decks.forEach(d => d.forEach(c => { window.MY_PROG[c.id].o = i++; }));
+    }
+
+    // OBS'ye yazılacak CRN sırası: tur tur — önce her destenin 1. tercihi (ders önceliğine göre),
+    // sonra 2. tercihler... Böylece kutu sınırı dolsa bile her ders en az bir kez denenir.
+    function buildCrnOrder(decks) {
+        const out = [];
+        const maxLen = Math.max(0, ...decks.map(d => d.length));
+        for (let r = 0; r < maxLen; r++) decks.forEach(d => { if (d[r]) out.push(d[r].id); });
+        return out;
+    }
+
     window.add = function(id) {
         const c = RAW_DB.find(x => x.id === id);
         if (c) {
-            window.MY_PROG[id] = JSON.parse(JSON.stringify(c));
+            const maxO = Math.max(-1, ...Object.values(window.MY_PROG).map(x => x.o ?? -1));
+            window.MY_PROG[id] = { ...JSON.parse(JSON.stringify(c)), o: maxO + 1 };   // aynı kod varsa destesinin sonuna girer
             RESULT_LIST = RESULT_LIST.filter(x => x.id !== id);
             if(RESULT_LIST.length === 0) window.clearResults(); else renderResultList();
             window.refreshUI();
@@ -1173,39 +1228,41 @@ html_template = """
         }
     }
 
-    window.remove = function(id) { 
-        delete window.MY_PROG[id]; 
-        window.refreshUI(); 
-        window.triggerSave(); 
-    }
-
-    window.toggleType = function(id) {
-        if (window.MY_PROG[id]) { 
-            window.MY_PROG[id].t = window.MY_PROG[id].t === "SABIT" ? "ADAY" : "SABIT"; 
-            window.refreshUI(); 
-            window.triggerSave(); 
-        }
+    window.remove = function(id) {
+        delete window.MY_PROG[id];
+        renumber(getDecks());
+        window.refreshUI();
+        window.triggerSave();
     }
 
     window.refreshUI = function() {
-        renderProgramList();
-        const confs = analyzeConflicts();
-        drawNetwork(confs);
-        drawSchedule(confs);
-        updateBookmarklet();
-        const n = Object.keys(window.MY_PROG).length;
-        document.getElementById('mnav-count').innerText = n ? n : '';
+        // Eski kayıtlarda sıra yoksa eklenme sırasına göre ver
+        if (Object.values(window.MY_PROG).some(c => c.o === undefined)) {
+            Object.values(window.MY_PROG).forEach((c, i) => { if (c.o === undefined) c.o = 1000 + i; });
+            renumber(getDecks());
+        }
+        const decks = getDecks();
+        const confs = analyzeConflicts(decks);
+        renderProgramList(decks, confs);
+        drawNetwork(decks, confs);
+        drawSchedule(decks, confs);
+        updateBookmarklet(decks);
+        document.getElementById('mnav-count').innerText = decks.length ? decks.length : '';
     }
 
     function createCard(c, context) {
         const el = document.createElement('div');
-        el.className = `card ${context === 'RESULT' ? 'RESULT' : c.t}`;
+        el.className = 'card RESULT';
         el.id = `card-${c.id}`;
-        let headerContent = `<div><span class="c-code">${c.k}</span> <span class="c-crn">${c.id}</span></div>` + 
-            (context === 'RESULT' ? `<button class="c-action c-add" onclick="add('${c.id}')">${window.t('add')}</button>` : `<button class="c-action c-del" onclick="remove('${c.id}')">×</button>`);
-        let footerContent = context === 'RESULT' ? '' : `<div class="card-footer-row"><button class="btn-toggle" onclick="toggleType('${c.id}')">${window.t(c.t)}</button></div>`;
-        el.innerHTML = `<div class="card-header-row">${headerContent}</div><div class="card-body-row"><div class="c-name">${c.n}</div><div class="c-prof">👨‍🏫 ${c.i}</div></div>${footerContent}`;
+        const joins = Object.values(window.MY_PROG).some(x => x.k === c.k);
+        el.innerHTML = `<div class="card-header-row"><div><span class="c-code">${c.k}</span> <span class="c-crn">${c.id}</span></div>
+            <button class="c-action c-add ${joins ? 'join' : ''}" onclick="add('${c.id}')">${window.t(joins ? 'addToDeck' : 'add')}</button></div>
+            <div class="card-body-row"><div class="c-name">${c.n}</div><div class="c-prof">👨‍🏫 ${c.i}</div>
+            <div class="crn-time">${slotText(c, ' · ')}</div></div>`;
         return el;
+    }
+    function slotText(c, sep) {
+        return (c.s || []).length ? c.s.map(sl => `${window.t('daysShort')[sl.d] || sl.d} ${fmtTime(sl.b)}–${fmtTime(sl.e)}`).join(sep) : window.t('noTime');
     }
 
     function renderResultList() {
@@ -1213,31 +1270,64 @@ html_template = """
         RESULT_LIST.forEach(c => div.appendChild(createCard(c, 'RESULT')));
     }
 
-    function renderProgramList() {
+    let DECK_SORTABLES = [];
+    function renderProgramList(decks, confs) {
         const div = document.getElementById('list-program'); div.innerHTML = "";
-        const list = Object.values(window.MY_PROG).sort((a,b) => a.k.localeCompare(b.k));
-        if (list.length === 0) div.innerHTML = `<div class="empty-state">${window.t('empty')}</div>`;
-        list.forEach(c => div.appendChild(createCard(c, 'PROGRAM')));
+        DECK_SORTABLES.forEach(x => x.destroy()); DECK_SORTABLES = [];
+        if (decks.length === 0) { div.innerHTML = `<div class="empty-state">${window.t('empty')}</div>`; return; }
+        decks.forEach((deck, di) => {
+            const top = deck[0];
+            const el = document.createElement('div');
+            el.className = 'deck' + (deck.length > 1 ? ' multi' : '') + (confs.has(top.id) ? ' CONFLICT' : '');
+            el.dataset.k = top.k;
+            el.innerHTML = `
+                <div class="deck-head">
+                    <span class="drag deck-drag" title="${window.t('dragDeck')}">⠿</span>
+                    <span class="deck-rank">#${di + 1}</span>
+                    <div class="deck-title"><span class="c-code">${escapeHtml(top.k)}</span><div class="c-name">${escapeHtml(top.n)}</div></div>
+                    ${deck.length > 1 ? `<span class="deck-count">${window.t('sections', deck.length)}</span>` : ''}
+                </div>
+                <div class="crn-list"></div>`;
+            const list = el.querySelector('.crn-list');
+            deck.forEach((c, i) => {
+                const row = document.createElement('div');
+                row.className = 'crn-row' + (i === 0 ? ' first' : '') + (confs.has(c.id) ? ' CONFLICT' : '');
+                row.id = `card-${c.id}`;
+                row.dataset.id = c.id;
+                row.innerHTML = `
+                    ${deck.length > 1 ? `<span class="drag crn-drag" title="${window.t('dragCrn')}">⠿</span><span class="crn-pref">${window.t('pref', i + 1)}</span>` : ''}
+                    <span class="c-crn" style="margin:0">${c.id}</span>
+                    <div class="crn-info"><div class="c-prof">👨‍🏫 ${escapeHtml(c.i || '-')}</div><div class="crn-time">${slotText(c, ' · ')}</div></div>
+                    <button class="btn-del" onclick="remove('${c.id}')">×</button>`;
+                list.appendChild(row);
+            });
+            if (deck.length > 1) DECK_SORTABLES.push(Sortable.create(list, { handle: '.crn-drag', animation: 150, onEnd: onReorder }));
+            div.appendChild(el);
+        });
+        DECK_SORTABLES.push(Sortable.create(div, { handle: '.deck-drag', animation: 150, onEnd: onReorder }));
     }
 
-    function analyzeConflicts() {
-        const confs = []; const arr = Object.values(window.MY_PROG);
-        document.querySelectorAll('.card').forEach(e => e.classList.remove('CONFLICT'));
-        for (let i = 0; i < arr.length; i++) for (let j = i + 1; j < arr.length; j++) {
-            let hit = false;
-            for (let s1 of arr[i].s) for (let s2 of arr[j].s) 
-                if (s1.d === s2.d && Math.max(s1.b, s2.b) < Math.min(s1.e, s2.e)) hit = true;
-            if (hit) {
-                confs.push(arr[i].id, arr[j].id);
-                const c1 = document.getElementById(`card-${arr[i].id}`);
-                const c2 = document.getElementById(`card-${arr[j].id}`);
-                if(c1) c1.classList.add('CONFLICT'); if(c2) c2.classList.add('CONFLICT');
-            }
-        }
-        return [...new Set(confs)];
+    // Sürükleme bitince yeni sırayı DOM'dan oku
+    function onReorder() {
+        const decks = [...document.querySelectorAll('#list-program .deck')].map(d =>
+            [...d.querySelectorAll('.crn-row')].map(r => window.MY_PROG[r.dataset.id]).filter(Boolean));
+        renumber(decks);
+        setTimeout(() => { window.refreshUI(); window.triggerSave(); }, 0);
     }
 
-    function drawSchedule(confs) {
+    // Gerçek çakışma: destelerin 1. tercihleri arasında. Yedek şube başka bir destenin 1. tercihiyle çakışıyorsa o yedek işaretlenir.
+    // Aynı destedeki şubeler birbirinin alternatifi olduğu için çakışma sayılmaz.
+    function analyzeConflicts(decks) {
+        const confs = new Set(); const tops = decks.map(d => d[0]);
+        for (let i = 0; i < tops.length; i++) for (let j = i + 1; j < tops.length; j++)
+            if (overlaps(tops[i], tops[j])) { confs.add(tops[i].id); confs.add(tops[j].id); }
+        decks.forEach((d, di) => d.slice(1).forEach(alt => {
+            if (tops.some((t, ti) => ti !== di && overlaps(alt, t))) confs.add(alt.id);
+        }));
+        return confs;
+    }
+
+    function drawSchedule(decks, confs) {
         const grid = document.getElementById('grid'); grid.innerHTML = '<div class="g-head"></div>';
         DAYS.forEach(d => grid.innerHTML += `<div class="g-head">${window.t('days')[d]}</div>`);
         for(let i=0; i<26; i++) {
@@ -1245,47 +1335,47 @@ html_template = """
             if(m==="00") grid.innerHTML += `<div class="g-time" style="grid-row:${row}">${h}:${m}</div>`;
             grid.innerHTML += `<div class="g-line" style="grid-row:${row}"></div>`;
         }
+        // 1. tercihler dolu kutu, yedek şubeler kesikli "hayalet" kutu; aynı destenin kutuları birlikte vurgulanır
         let allSlots = [];
-        Object.values(window.MY_PROG).forEach(c => { c.s.forEach(s => allSlots.push({...s, ...c})); });
-        allSlots.sort((a,b) => (a.b - b.b) || a.id.localeCompare(b.id));
+        decks.forEach(d => d.forEach((c, rank) => c.s.forEach(s => allSlots.push({ ...s, c, rank, size: d.length }))));
+        allSlots.sort((a, b) => (a.rank > 0) - (b.rank > 0) || (a.b - b.b) || a.c.id.localeCompare(b.c.id));
         let placed = [];
         allSlots.forEach(slot => {
+            const c = slot.c;
             const dayIdx = DAYS.indexOf(slot.d); if(dayIdx === -1) return;
             let overlap = 0;
             placed.forEach(p => { if(p.d === slot.d && Math.max(p.b, slot.b) < Math.min(p.e, slot.e)) overlap++; });
             const start = Math.round((slot.b - 8) * 2) + 2, end = Math.round((slot.e - 8) * 2) + 2, col = dayIdx + 2;
-            const isConf = confs.includes(slot.id);
             const div = document.createElement('div');
-            div.className = `box ${slot.t} ${isConf ? 'CONFLICT' : ''}`;
+            div.className = `box ${slot.rank > 0 ? 'ALT' : (slot.size > 1 ? 'deck-top' : '')} ${confs.has(c.id) ? 'CONFLICT' : ''}`;
+            div.dataset.k = c.k;
             div.style.gridRow = `${start} / ${end}`; div.style.gridColumn = col;
             div.style.marginLeft = (overlap * 10) + "px"; div.style.marginTop = (overlap * 10) + "px";
-            div.style.width = `calc(100% - ${overlap * 10}px)`; div.style.zIndex = 10 + overlap;
-            
-            // DÜZELTME: onclick kutudan kaldırıldı, X işaretine eklendi.
-            div.title = "Ders";
+            div.style.width = `calc(100% - ${overlap * 10}px)`; div.style.zIndex = (slot.rank > 0 ? 5 : 10) + overlap;
+            div.title = `${c.k} · ${c.id} · ${window.t('pref', slot.rank + 1)}`;
+            const badge = slot.rank > 0 ? `<span class="box-badge">${window.t('pref', slot.rank + 1)}</span>`
+                        : (slot.size > 1 ? `<span class="box-badge">×${slot.size}</span>` : '');
             div.innerHTML = `
-                <div class="box-close" onclick="event.stopPropagation(); window.remove('${slot.id}')">×</div>
-                <div style="font-weight:bold; margin-right:10px">${slot.k} <span style="font-size:9px; color:#ddd; opacity:0.8">(${slot.id})</span></div>
-                <div style="opacity:0.8">${slot.n.substring(0,15)}</div>
-            `;
-            
+                <div class="box-close" onclick="event.stopPropagation(); window.remove('${c.id}')">×</div>
+                <div style="font-weight:bold; margin-right:10px">${c.k}${badge} <span style="font-size:9px; color:#ddd; opacity:0.8">(${c.id})</span></div>
+                <div style="opacity:0.8">${c.n.substring(0,15)}</div>`;
+            div.addEventListener('mouseenter', () => grid.querySelectorAll('.box').forEach(b => b.classList.toggle('hl', b.dataset.k === c.k && slot.size > 1)));
+            div.addEventListener('mouseleave', () => grid.querySelectorAll('.box.hl').forEach(b => b.classList.remove('hl')));
             grid.appendChild(div); placed.push(slot);
         });
     }
 
-    function drawNetwork(confs) {
-        const nodes = [], edges = []; const arr = Object.values(window.MY_PROG);
-        arr.forEach(c => {
-            const isConf = confs.includes(c.id), isSabit = c.t === "SABIT";
-            let bg = isConf ? (isSabit ? "#ff4d4d" : "#ffaa00") : (isSabit ? "#2e7d32" : "#4caf50");
-            nodes.push({ id: c.id, label: c.k, title: buildTooltip(c, isConf), color: { background: bg, border: "#fff" }, shape: isSabit ? "ellipse" : "circle", font:{color:"white", face:"Inter"} });
+    function drawNetwork(decks, confs) {
+        const nodes = [], edges = [];
+        const tops = decks.map(d => d[0]);
+        decks.forEach(d => {
+            const c = d[0], isConf = confs.has(c.id);
+            nodes.push({ id: c.id, label: c.k + (d.length > 1 ? `  ×${d.length}` : ''), title: buildTooltip(d, confs),
+                color: { background: isConf ? "#ff4d4d" : "#2e7d32", border: "#fff" }, shape: "ellipse",
+                borderWidth: d.length > 1 ? 3 : 1, font: { color: "white", face: "Inter" } });
         });
-        for(let i=0; i<arr.length; i++) for(let j=i+1; j<arr.length; j++) {
-            let hit = false;
-            for (let s1 of arr[i].s) for (let s2 of arr[j].s) 
-                if (s1.d === s2.d && Math.max(s1.b, s2.b) < Math.min(s1.e, s2.e)) hit = true;
-            if (hit) edges.push({from:arr[i].id, to:arr[j].id, color:{color:"#ff4d4d"}, dashes:true});
-        }
+        for (let i = 0; i < tops.length; i++) for (let j = i + 1; j < tops.length; j++)
+            if (overlaps(tops[i], tops[j])) edges.push({ from: tops[i].id, to: tops[j].id, color: { color: "#ff4d4d" }, dashes: true });
         if(window.NETWORK) window.NETWORK.destroy();
         if (SHEET_ID && !window.MY_PROG[SHEET_ID]) hideNodeSheet();
         window.NETWORK = new vis.Network(document.getElementById('network'), {nodes:new vis.DataSet(nodes), edges:new vis.DataSet(edges)}, {physics:{stabilization:false}, interaction:{hover:true, tooltipDelay:120}});
@@ -1293,10 +1383,10 @@ html_template = """
         window.NETWORK.on('hoverNode', (p) => {
             const tip = document.querySelector('#network .vis-tooltip');
             const c = window.MY_PROG[p.node];
-            if (tip && c) tip.className = 'vis-tooltip tip-' + (confs.includes(c.id) ? 'CONFLICT' : c.t);
+            if (tip && c) tip.className = 'vis-tooltip tip-' + (confs.has(c.id) ? 'CONFLICT' : 'SABIT');
         });
         window.NETWORK.on('blurNode', hideNetTooltip);
-        // Baloncuğa tıklayınca (mobilde dokununca) işlem kartı: ders bilgisi + Kaldır / SABİT-ADAY
+        // Baloncuğa tıklayınca (mobilde dokununca) işlem kartı: deste bilgisi + Kaldır
         window.NETWORK.on('click', (p) => {
             const c = p.nodes.length ? window.MY_PROG[p.nodes[0]] : null;
             if (!c) { hideNodeSheet(); return; }
@@ -1314,29 +1404,32 @@ html_template = """
     document.getElementById('network').addEventListener('mouseleave', hideNetTooltip);
 
     // Baloncuğun üstüne gelince gösterilen ders kartı (sol menüdeki kartla aynı bilgiler)
-    function buildTooltip(c, isConf) {
+    function buildTooltip(deck, confs) {
+        const c = deck[0], isConf = confs.has(c.id);
         const el = document.createElement('div');
-        const color = isConf ? 'var(--red)' : (c.t === 'SABIT' ? 'var(--blue)' : 'var(--orange)');
-        const slots = (c.s || []).length
-            ? c.s.map(sl => `${window.t('daysShort')[sl.d] || sl.d} ${fmtTime(sl.b)}–${fmtTime(sl.e)}`).join('<br>')
-            : window.t('noTime');
+        const color = isConf ? 'var(--red)' : 'var(--blue)';
+        const alts = deck.length > 1
+            ? `<div class="tip-deck">${deck.map((x, i) => `${i === 0 ? '<b>' : ''}${window.t('pref', i + 1)}: ${x.id} · ${escapeHtml(x.i || '-')}${i === 0 ? '</b>' : ''}`).join('<br>')}</div>` : '';
         el.innerHTML = `
             <div class="card-header-row"><div><span class="c-code">${escapeHtml(c.k)}</span> <span class="c-crn">${escapeHtml(c.id)}</span></div>
-                <span class="tip-badge" style="color:${color}">${isConf ? window.t('conflict') : window.t(c.t)}</span></div>
+                <span class="tip-badge" style="color:${color}">${isConf ? window.t('conflict') : (deck.length > 1 ? window.t('sections', deck.length) : '✓')}</span></div>
             <div class="card-body-row">
                 <div class="c-name">${escapeHtml(c.n)}</div>
                 <div class="c-prof">👨‍🏫 ${escapeHtml(c.i || '-')}</div>
-                <div class="tip-slots">${slots}</div>
+                <div class="tip-slots">${slotText(c, '<br>')}</div>
+                ${alts}
             </div>`;
         return el;
     }
 
-    function updateBookmarklet() {
-        const list = Object.values(window.MY_PROG).filter(c => c.t === "SABIT").map(c => `"${c.id}"`).join(",");
+    function updateBookmarklet(decks) {
+        const order = buildCrnOrder(decks);
+        const list = order.map(id => `"${id}"`).join(",");
         const code = `javascript: !function(){var e=[${list}];let t=document.querySelectorAll("input[type='number']"),n=0;t.forEach(t=>{(function e(t){let n=window.getComputedStyle(t);if("none"===n.display||"hidden"===n.visibility)return!1;let l=t.parentElement;for(;l;){let i=window.getComputedStyle(l);if("none"===i.display||"hidden"===i.visibility)return!1;l=l.parentElement}return!0})(t)&&n<e.length&&(t.value=e[n],t.dispatchEvent(new Event("input",{bubbles:!0})),n++)}),setTimeout(function(){let e=document.querySelector('button[type="submit"]:not([disabled])');e&&e.click(),setTimeout(function(){let e=document.querySelector(".card-footer.d-flex.justify-content-end");if(e){let t=e.getElementsByTagName("button");t.length>1&&t[1].click()}},50)},50)}();`;
         const btn = document.getElementById('bm-link');
         btn.href = code;
-        btn.innerText = list.length ? window.t('crnReady', Object.values(window.MY_PROG).filter(c=>c.t==="SABIT").length) : window.t('listEmpty');
+        btn.innerText = order.length ? window.t('crnReady', order.length) : window.t('listEmpty');
+        btn.title = order.length ? window.t('crnOrderTitle') + order.join(' → ') : '';
     }
 
     init();
