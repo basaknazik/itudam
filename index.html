@@ -516,6 +516,7 @@
             senior: "🎓 4. Sınıf / Bitirme Derslerini Göster",
             online: "🌐 Sadece Online Dersler (Virtual/Sanal)", list: "🔍 LİSTELE", loading: "İşleniyor...",
             results: "SONUÇLAR", clear: "TEMİZLE X", myProgram: "PROGRAMIM", empty: "Henüz ders eklenmedi.",
+            noResults: "Sonuç bulunamadı, arama kriterlerinizi değiştirmeyi deneyin.",
             add: "+ EKLE", addToDeck: "+ DESTEYE", pref: n => n === 1 ? "1. tercih" : `${n - 1}. yedek`,
             sections: n => `${n} şube`, removeFirst: "🗑 1. tercihi kaldır", dragDeck: "Sürükle: ders önceliği", dragCrn: "Sürükle: şube tercihi",
             crnOrderTitle: "OBS'ye yazılma sırası: ", conflict: "ÇAKIŞMA", noTime: "Saat bilgisi yok",
@@ -558,6 +559,7 @@
             senior: "🎓 Show senior / graduation courses",
             online: "🌐 Online courses only (Virtual)", list: "🔍 LIST", loading: "Working...",
             results: "RESULTS", clear: "CLEAR X", myProgram: "MY SCHEDULE", empty: "No courses added yet.",
+            noResults: "No results found, try changing your search criteria.",
             add: "+ ADD", addToDeck: "+ TO DECK", pref: n => n === 1 ? "1st choice" : `backup ${n - 1}`,
             sections: n => `${n} sections`, removeFirst: "🗑 Remove 1st choice", dragDeck: "Drag: course priority", dragCrn: "Drag: section preference",
             crnOrderTitle: "Order filled into OBS: ", conflict: "CONFLICT", noTime: "No time info",
@@ -1284,6 +1286,8 @@
     function renderResultList() {
         const div = document.getElementById('list-results'); div.innerHTML = "";
         RESULT_LIST.forEach(c => div.appendChild(createCard(c, 'RESULT')));
+        // Arama/filtre hiç ders bulamadıysa
+        if (!RESULT_LIST.length) div.innerHTML = `<div class="empty-state">${window.t('noResults')}</div>`;
     }
 
     let DECK_SORTABLES = [];
